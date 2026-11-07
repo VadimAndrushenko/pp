@@ -31,7 +31,7 @@ export function AddToCartControl({ dish, variant = "full", compact = false }: { 
       >
         <Minus className={compact ? "w-3 h-3" : "w-3.5 h-3.5"} strokeWidth={2.6} />
       </button>
-      <span key={qty} className="animate-pop-in font-display text-lg font-bold text-text-primary min-w-7 text-center">{qty}</span>
+      <span key={qty} className="animate-pop-in font-display text-lg font-bold text-white min-w-7 text-center">{qty}</span>
       <button
         onClick={() => increment(dish.name)}
         aria-label="Добавить одну порцию"

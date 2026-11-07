@@ -1,5 +1,7 @@
 import Image from "next/image"
 import { Card } from "@/components/ui/card"
+import { Section } from "@/components/ui/section"
+import { SectionHeading } from "@/components/ui/section-heading"
 import { Gem, Cherry } from "lucide-react"
 import Slider from "@/components/ui/Slider"
 
@@ -7,33 +9,40 @@ const hookahPrice = ["/images/hookah/light.webp", "/images/hookah/medium.webp", 
 
 export function HookahPrices() {
   return (
-    <section className="section-py">
-      <div className="max-md:-mx-5 max-md:px-5">
-        <Slider title="Стоимость кальяна в ресторане" cols={{ base: 1, sm: 2, lg: 3 }} className="mb-4 w-full">
+    <Section className="pt-0">
+      <SectionHeading
+        eyebrow="цены"
+        title="Стоимость"
+        accent="кальянa"
+        className="mb-5 lg:mb-6"
+      />
+
+      <div className="mb-4 w-full">
+        <Slider title="" cols={{ base: 1, sm: 2, lg: 3 }} className="w-full">
           {hookahPrice.map((src) => (
-            <div key={src} className="rounded-card border border-border overflow-hidden">
-              <Image src={src} alt="" width={400} height={400} className="w-full h-auto" />
+            <div key={src} className="overflow-hidden rounded-card border border-border-soft">
+              <Image src={src} alt="Кальян" width={400} height={400} className="h-auto w-full" />
             </div>
           ))}
         </Slider>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
         <Card className="flex items-center gap-4 p-5">
-          <Gem className="w-8 h-8 shrink-0 text-accent"  strokeWidth={1.5} />
+          <Gem className="h-8 w-8 shrink-0 text-accent" strokeWidth={1.5} />
           <div>
-            <p className="text-sm font-display uppercase tracking-wider text-text-primary">Колба со льдом</p>
-            <p className="text-2xl font-display font-bold text-accent" >+150.000₫</p>
+            <p className="font-display text-sm uppercase tracking-wider text-white">Колба со льдом</p>
+            <p className="font-display text-2xl font-bold text-accent">+150.000₫</p>
           </div>
         </Card>
         <Card className="flex items-center gap-4 p-5">
-          <Cherry className="w-8 h-8 shrink-0 text-accent"  strokeWidth={1.5} />
+          <Cherry className="h-8 w-8 shrink-0 text-accent" strokeWidth={1.5} />
           <div>
-            <p className="text-sm font-display uppercase tracking-wider text-text-primary">Фруктовая чаша</p>
-            <p className="text-2xl font-display font-bold text-accent" >+200.000₫</p>
+            <p className="font-display text-sm uppercase tracking-wider text-white">Фруктовая чаша</p>
+            <p className="font-display text-2xl font-bold text-accent">+200.000₫</p>
           </div>
         </Card>
       </div>
-    </section>
+    </Section>
   )
 }

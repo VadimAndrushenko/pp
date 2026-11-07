@@ -5,6 +5,8 @@ import Image from "next/image"
 import type { GalleryVideo } from "@/types"
 import { Card } from "@/components/ui/card"
 import { VideoLightbox } from "@/components/ui/video-lightbox"
+import { Section } from "@/components/ui/section"
+import { SectionHeading } from "@/components/ui/section-heading"
 import { Play } from "lucide-react"
 
 interface AlbumGroup {
@@ -50,9 +52,9 @@ function VideoThumb({ video, onClick }: { video: GalleryVideo; onClick: () => vo
           </div>
         </div>
       </div>
-      <div className="border-t border-border bg-surface p-3">
-        <p className="font-display uppercase leading-tight text-text-primary">{video.title}</p>
-        <p className="text-xs text-text-muted">{video.dateLabel}</p>
+      <div className="border-t border-border-soft bg-surface p-3">
+        <p className="font-display uppercase leading-tight text-white">{video.title}</p>
+        <p className="text-xs text-white/45">{video.dateLabel}</p>
       </div>
     </Card>
   )
@@ -85,21 +87,21 @@ export function VideoAlbums({ videos }: { videos: GalleryVideo[] }) {
   }, [albums])
 
   return (
-    <section id="videos" className="section-py">
-      <h2 className="section-heading font-display font-bold uppercase text-text-primary mb-2">
-        Видео отчёты
-      </h2>
-      <p className="text-sm font-display uppercase tracking-wider mb-6 mt-2 text-accent">
-        Все видео с наших мероприятий
-      </p>
+    <Section id="videos" className="scroll-mt-24">
+      <SectionHeading
+        eyebrow="архив мероприятий"
+        title="Видео"
+        accent="отчёты"
+        description="Все видеозаписи с наших событий — по датам и альбомам."
+      />
 
       <div className="flex flex-col gap-10">
         {albums.map((album) => (
           <div key={album.dateKey} id={`album-${album.dateKey}`}>
-            <h3 className="section-heading font-display font-bold uppercase text-text-primary mb-6">
+            <h3 className="mb-6 font-display text-2xl font-bold uppercase tracking-tight text-white sm:text-3xl">
               {album.dateLabel}
             </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {album.videos.map((video, index) => (
                 <VideoThumb
                   key={video.id}
@@ -123,6 +125,6 @@ export function VideoAlbums({ videos }: { videos: GalleryVideo[] }) {
           onClose={() => setActiveAlbum(null)}
         />
       )}
-    </section>
+    </Section>
   )
 }

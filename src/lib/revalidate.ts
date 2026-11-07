@@ -2,9 +2,7 @@ const BASE_PATHS = [
   "/",
   "/banquet",
   "/booking",
-  "/community",
   "/contacts",
-  "/currency",
   "/delivery",
   "/events",
   "/find-us",
@@ -14,10 +12,8 @@ const BASE_PATHS = [
   "/hookah",
   "/hookah/out",
   "/hotel",
-  "/island-info",
   "/menu",
   "/promotions",
-  "/vip",
 ] as const
 
 /**

@@ -1,6 +1,8 @@
 import Link from "next/link"
 import { CalendarDays, ChevronRight } from "lucide-react"
 import { EventsPreview } from "./events-preview"
+import { Section } from "@/components/ui/section"
+import { SectionHeading } from "@/components/ui/section-heading"
 import type { EventItem } from "@/types"
 
 interface EventDayScheduleProps {
@@ -26,55 +28,32 @@ export function EventDaySchedule({ events, currentSlug }: EventDayScheduleProps)
   return (
     <>
       {hasMoreToday && (
-        <section className="section-py">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-            <h2 className="section-heading font-display font-bold uppercase tracking-tight text-text-primary">
-              Ещё в {first.dayOfWeek}
-            </h2>
-            <span className="flex items-center gap-2 font-display text-xs uppercase tracking-wider text-text-muted">
-              <CalendarDays className="h-4 w-4 text-accent" strokeWidth={2} />
-              {first.month} {first.date} · {dayEvents.length} {pluralEvents(dayEvents.length)}
-            </span>
-          </div>
+        <Section className="pt-0">
+          <SectionHeading
+            title={`Ещё в ${first.dayOfWeek}`}
+            action={
+              <span className="flex items-center gap-2 font-display text-xs uppercase tracking-wider text-white/45">
+                <CalendarDays className="h-4 w-4 text-accent" strokeWidth={2} />
+                {first.month} {first.date} · {dayEvents.length} {pluralEvents(dayEvents.length)}
+              </span>
+            }
+            className="mb-5 lg:mb-6"
+          />
 
-          <div className="neon-card flex flex-col gap-2 rounded-card border border-border bg-surface p-4 sm:p-6">
-              {dayEvents.map((event) => {
-                const isCurrent = event.slug === currentSlug
+          <div className="flex flex-col gap-2 rounded-card border border-border-soft bg-surface/40 p-4 sm:p-5">
+            {dayEvents.map((event) => {
+              const isCurrent = event.slug === currentSlug
 
-                if (isCurrent) {
-                  return (
-                    <div
-                      key={event.id}
-                      className="flex items-center gap-3 rounded-md border border-accent/40 bg-accent/10 px-3 py-3"
-                    >
-                      <span className="shrink-0 font-display text-xs font-semibold uppercase tracking-wider text-accent">
-                        {event.time}
-                      </span>
-                      <span className="min-w-0 truncate font-display text-sm font-bold uppercase leading-tight text-text-secondary">
-                        {event.title}
-                      </span>
-                      {event.admission === "free" && (
-                        <span className="hidden shrink-0 rounded-sm border border-accent/30 px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-accent sm:inline-flex">
-                          Вход свободный
-                        </span>
-                      )}
-                      <span className="ml-auto shrink-0 rounded-sm bg-accent px-2 py-0.5 font-display text-[9px] font-bold uppercase tracking-wider text-black">
-                        Вы смотрите
-                      </span>
-                    </div>
-                  )
-                }
-
+              if (isCurrent) {
                 return (
-                  <Link
+                  <div
                     key={event.id}
-                    href={`/events/${event.slug}`}
-                    className="group/chip flex items-center gap-3 rounded-md border border-border/50 bg-black/30 px-3 py-3 transition-colors duration-200 hover:border-accent/60 hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+                    className="flex items-center gap-3 rounded-xl border border-accent/40 bg-accent/10 px-3 py-3"
                   >
                     <span className="shrink-0 font-display text-xs font-semibold uppercase tracking-wider text-accent">
                       {event.time}
                     </span>
-                    <span className="min-w-0 truncate font-display text-sm font-bold uppercase leading-tight text-text-primary transition-colors duration-200 group-hover/chip:text-accent">
+                    <span className="min-w-0 truncate font-display text-sm font-bold uppercase leading-tight text-white/70">
                       {event.title}
                     </span>
                     {event.admission === "free" && (
@@ -82,15 +61,39 @@ export function EventDaySchedule({ events, currentSlug }: EventDayScheduleProps)
                         Вход свободный
                       </span>
                     )}
-                    <ChevronRight
-                      className="ml-auto h-4 w-4 shrink-0 text-text-secondary transition-colors duration-200 group-hover/chip:text-accent"
-                      strokeWidth={2}
-                    />
-                  </Link>
+                    <span className="ml-auto shrink-0 rounded-sm bg-accent px-2 py-0.5 font-display text-[9px] font-bold uppercase tracking-wider text-black">
+                      Вы смотрите
+                    </span>
+                  </div>
                 )
-              })}
-            </div>
-        </section>
+              }
+
+              return (
+                <Link
+                  key={event.id}
+                  href={`/events/${event.slug}`}
+                  className="group/chip flex items-center gap-3 rounded-xl border border-border-soft/60 bg-black/30 px-3 py-3 transition-colors duration-200 hover:border-accent/60 hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+                >
+                  <span className="shrink-0 font-display text-xs font-semibold uppercase tracking-wider text-accent">
+                    {event.time}
+                  </span>
+                  <span className="min-w-0 truncate font-display text-sm font-bold uppercase leading-tight text-white transition-colors duration-200 group-hover/chip:text-accent">
+                    {event.title}
+                  </span>
+                  {event.admission === "free" && (
+                    <span className="hidden shrink-0 rounded-sm border border-accent/30 px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-accent sm:inline-flex">
+                      Вход свободный
+                    </span>
+                  )}
+                  <ChevronRight
+                    className="ml-auto h-4 w-4 shrink-0 text-white/45 transition-colors duration-200 group-hover/chip:text-accent"
+                    strokeWidth={2}
+                  />
+                </Link>
+              )
+            })}
+          </div>
+        </Section>
       )}
 
       {restOfWeek.length > 0 && (

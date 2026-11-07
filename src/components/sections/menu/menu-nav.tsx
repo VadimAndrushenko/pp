@@ -9,7 +9,7 @@ export function MenuNav({ sections }: { sections: MenuSection[] }) {
           <a
             key={section.id}
             href={`#${section.id}`}
-            className="whitespace-nowrap px-5 py-2.5 rounded-sm font-display uppercase tracking-wider text-sm border border-border text-text-secondary transition-all duration-200 hover:text-accent hover:border-accent"
+            className="whitespace-nowrap rounded-full border border-border-soft bg-surface/50 px-5 py-2.5 font-display text-sm uppercase tracking-wider text-white/70 transition-all duration-200 hover:border-accent hover:text-accent"
           >
             {section.title}
           </a>

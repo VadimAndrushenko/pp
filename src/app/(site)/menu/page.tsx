@@ -1,5 +1,6 @@
-import { Breadcrumb } from "@/components/layout/breadcrumb"
 import { MenuCategoryCard } from "@/components/ui/menu-category-card"
+import { PageHero } from "@/components/ui/page-hero"
+import { SectionHeading } from "@/components/ui/section-heading"
 import type { MenuData } from "@/config/menu-data"
 import { allMenuData } from "@/config/menu-data"
 import { getMenuCategories } from "@/lib/payload/menu"
@@ -112,36 +113,38 @@ export default async function MenuPage() {
 
   return (
     <>
-      <Breadcrumb />
+      <PageHero
+        breadcrumb={[{ label: "Меню" }]}
+        title="Меню"
+        accent="ресторана"
+        description="Завтраки, основные блюда, напитки и кальяны. Выберите раздел — внутри полное меню с ценами и составом."
+      />
 
-      <h1 className="text-5xl lg:text-6xl max-sm:text-4xl font-display font-bold uppercase tracking-tight text-text-primary mb-5 max-sm:mb-3">
-        Меню
-      </h1>
-
-      {menuBlocks.map((block) => (
-        <div key={block.title}>
-          <h2 className=" font-display uppercase tracking-widest text-accent text-2xl max-sm:text-xl mb-3 max-sm:mb-2">
-            {block.title}
-          </h2>
-          <div className="
-            grid grid-cols-4 max-lg:grid-cols-3 gap-2 mb-7 max-sm:grid-cols-2 max-sm:gap-1.5 max-sm:mb-4
-          ">
-            {block.items.map((item, i) => {
-              const menuNumber = menuNumbers.get(item.id)
-              return (
-                <MenuCategoryCard
-                  key={item.id}
-                  item={item}
-                  icon={block.icon(item)}
-                  href={block.href?.(item)}
-                  priority={block.priority?.(item, i)}
-                  index={menuNumber != null ? menuNumber - 1 : undefined}
-                />
-              )
-            })}
+      <div className="space-y-10 pb-6">
+        {menuBlocks.map((block) => (
+          <div key={block.title}>
+            <SectionHeading
+              title={block.title}
+              className="mb-5 lg:mb-6"
+            />
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+              {block.items.map((item, i) => {
+                const menuNumber = menuNumbers.get(item.id)
+                return (
+                  <MenuCategoryCard
+                    key={item.id}
+                    item={item}
+                    icon={block.icon(item)}
+                    href={block.href?.(item)}
+                    priority={block.priority?.(item, i)}
+                    index={menuNumber != null ? menuNumber - 1 : undefined}
+                  />
+                )
+              })}
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </>
   )
 }

@@ -45,7 +45,6 @@ export function transliterate(value: string): string {
 export function slugify(value: string): string {
   return (
     transliterate(value)
-      // eslint-disable-next-line no-control-regex
       .replace(/[^a-z0-9\s-]/g, "")
       .replace(/[\s]+/g, "-")
       .replace(/-+/g, "-")

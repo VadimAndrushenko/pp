@@ -1,33 +1,29 @@
 import Image from "next/image"
-// import Link from "next/link"
+import { Section } from "@/components/ui/section"
+import { SectionHeading } from "@/components/ui/section-heading"
 
 const deliveryImages = ["/images/hookah/delivery-1.webp", "/images/hookah/delivery-2.webp"]
 
 export function HookahDelivery() {
   return (
-    <section className="section-py">
-      <h2 className="section-heading font-display font-bold uppercase tracking-tight text-text-primary mb-6">
-        Выездной кальян на дом или мероприятие
-      </h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {deliveryImages.map((src, i) => (
-          <div key={i} className="rounded-card border border-border overflow-hidden">
+    <Section className="pt-0">
+      <SectionHeading
+        eyebrow="выездной кальян"
+        title="На дом или"
+        accent="мероприятие"
+        description="Привезём, соберём и запустим кальян на месте. Работаем по всему острову."
+        className="mb-5 lg:mb-6"
+      />
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+        {deliveryImages.map((src) => (
+          <div key={src} className="overflow-hidden rounded-card border border-border-soft">
             <div className="relative w-full">
-              <Image src={src} alt="" width={400} height={400} className="w-full h-auto" />
+              <Image src={src} alt="Выездной кальян" width={400} height={400} className="h-auto w-full" />
             </div>
           </div>
         ))}
       </div>
-      {/*
-      <div className="mt-6 flex justify-center">
-        <Link
-          href="/hookah/out"
-          className="inline-flex items-center justify-center gap-2 font-display uppercase tracking-wider transition-all duration-200 border border-accent text-accent hover:bg-accent hover:text-white px-8 py-4 rounded-card text-base"
-        >
-          Подробнее о выездном кальяне
-        </Link>
-      </div>
-      */}
-    </section>
+    </Section>
   )
 }

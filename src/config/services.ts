@@ -65,13 +65,6 @@ export const services: ServiceItem[] = [
     href: "/gallery",
   },
   {
-    id: "currency",
-    icon: "banknote",
-    title: "Обмен рублей",
-    description: "Выгодный курс, быстро и безопасно",
-    href: "/currency",
-  },
-  {
     id: "faq",
     icon: "message-circle-question",
     title: "Задать вопрос",
@@ -84,19 +77,5 @@ export const services: ServiceItem[] = [
     title: "Отель",
     description: "Комфортное проживание на Фукуоке",
     href: "/hotel",
-  },
-  {
-    id: "community",
-    icon: "users",
-    title: "Сообщество",
-    description: "Люди, знакомства, мероприятия, общение",
-    href: "/community",
-  },
-  {
-    id: "island-info",
-    icon: "globe",
-    title: "Инфо-Фукуок",
-    description: "Вся полезная информация об острове",
-    href: "/island-info",
   },
 ]

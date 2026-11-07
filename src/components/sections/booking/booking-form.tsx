@@ -100,10 +100,10 @@ export function BookingForm() {
 
   if (status === "sent") {
     return (
-      <div className="relative overflow-hidden rounded-3xl border border-accent/40 bg-gradient-to-br from-accent/10 via-white/[0.02] to-transparent p-8 text-center md:p-12">
+      <div className="relative overflow-hidden rounded-card border border-accent/40 bg-gradient-to-br from-accent/10 via-white/[0.02] to-transparent p-8 text-center md:p-12">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-3xl shadow-[inset_0_0_60px_color-mix(in_srgb,var(--color-accent)_18%,transparent)]"
+          className="pointer-events-none absolute inset-0 rounded-card shadow-[inset_0_0_60px_color-mix(in_srgb,var(--color-accent)_18%,transparent)]"
         />
         <div className="relative">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent shadow-[0_0_30px_color-mix(in_srgb,var(--color-accent)_50%,transparent)]">
@@ -129,7 +129,7 @@ export function BookingForm() {
       onChange={(e) => updateValidity(e.currentTarget)}
       data-testid="booking-form"
       noValidate
-      className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.03] via-transparent to-accent/[0.05] p-5 shadow-card-glow backdrop-blur-sm sm:p-8"
+      className="relative overflow-hidden rounded-card border border-white/10 bg-gradient-to-br from-white/[0.03] via-transparent to-accent/[0.05] p-5 shadow-card-glow backdrop-blur-sm sm:p-8"
     >
       {/* Декоративные пятна-глоу в углах карточки */}
       <div

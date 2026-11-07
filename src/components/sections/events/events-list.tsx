@@ -1,11 +1,12 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { Fragment, useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { CalendarDays, ChevronRight, Clock, Sparkles, Ticket } from "lucide-react"
 import type { EventItem } from "@/types"
+import { Section } from "@/components/ui/section"
 
 const DAY_FILTERS = [
   { param: "all", label: "Все дни" },
@@ -59,35 +60,52 @@ export function EventsList({ events }: { events: EventItem[] }) {
   return (
     <>
       {/* DAY FILTER */}
-      <section className="relative">
-        <div className="mx-auto max-w-7xl px-4 md:px-8">
-          <div className="flex flex-wrap gap-2 md:gap-3">
-            {DAY_FILTERS.map(({ param, label }) => {
+      <Section className="pb-0 pt-0">
+        <div className="relative w-full overflow-hidden rounded-card border border-white/10 bg-gradient-to-br from-white/[0.06] via-surface/45 to-surface/20 px-2 py-1.5 pb-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-md sm:px-2.5 sm:py-2 sm:pb-2.5">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent"
+          />
+
+          <div
+            role="group"
+            aria-label="Фильтр событий по дням"
+            className="flex snap-x snap-mandatory gap-1 overflow-x-auto overscroll-x-contain scroll-smooth pb-1.5 pr-1 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.12)_transparent] [&::-webkit-scrollbar]:h-0.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/10 [&::-webkit-scrollbar-thumb:hover]:bg-accent/30 sm:gap-2 sm:pb-2 lg:gap-2.5"
+          >
+            {DAY_FILTERS.map(({ param, label }, index) => {
               const active = param === activeParam
               return (
-                <button
-                  key={param}
-                  type="button"
-                  onClick={() => selectDay(param)}
-                  aria-pressed={active}
-                  className={[
-                    "px-4 md:px-5 py-2 md:py-2.5 rounded-full text-sm sm:text-xs md:text-base font-medium uppercase tracking-wider transition-all",
-                    active
-                      ? "bg-accent text-black shadow-[0_0_25px_color-mix(in_srgb,var(--color-accent)_55%,transparent)]"
-                      : "bg-white/[0.03] text-white/70 border border-white/10 hover:border-accent/60 hover:text-white",
-                  ].join(" ")}
-                >
-                  {label}
-                </button>
+                <Fragment key={param}>
+                  {index === 1 && (
+                    <span
+                      aria-hidden
+                      className="mx-1 h-7 w-px shrink-0 self-center bg-white/20 sm:mx-2"
+                    />
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => selectDay(param)}
+                    aria-pressed={active}
+                    className={[
+                      "shrink-0 snap-start whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide transition-all duration-300 sm:px-3.5 sm:py-1.5 sm:text-[11px] md:px-4 md:py-2 md:text-xs",
+                      active
+                        ? "border-accent bg-accent text-black shadow-[0_0_24px_color-mix(in_srgb,var(--color-accent)_45%,transparent)]"
+                        : param === "all"
+                          ? "border-white/20 bg-white/[0.04] text-white/75 hover:border-accent/60 hover:text-white"
+                          : "border-transparent text-white/55 hover:bg-white/[0.06] hover:text-white",
+                    ].join(" ")}
+                  >
+                    {label}
+                  </button>
+                </Fragment>
               )
             })}
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* GRID */}
-      <section className="relative py-10 md:py-14">
-        <div className="mx-auto max-w-7xl px-4 md:px-8">
+      <Section className="pt-5 lg:pt-6">
           {visibleEvents.length === 0 ? (
             <EmptyState onReset={() => selectDay("all")} />
           ) : (
@@ -97,8 +115,7 @@ export function EventsList({ events }: { events: EventItem[] }) {
               ))}
             </div>
           )}
-        </div>
-      </section>
+      </Section>
     </>
   )
 }
@@ -112,7 +129,7 @@ function EventCard({ event }: { event: EventItem }) {
   return (
     <Link
       href={`/events/${event.slug}`}
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] transition-[translate,transform,box-shadow,border-color] duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[var(--accent-border)]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-card border border-border-soft bg-surface/40 transition-[translate,transform,box-shadow,border-color] duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[var(--accent-border)]"
       style={
         {
           "--accent": accent,
@@ -123,7 +140,7 @@ function EventCard({ event }: { event: EventItem }) {
       }
     >
       <div
-        className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 rounded-card opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         style={{ boxShadow: "0 0 40px 0 var(--accent-glow), inset 0 0 40px 0 var(--accent-soft)" }}
       />
 
@@ -161,7 +178,7 @@ function EventCard({ event }: { event: EventItem }) {
               Вход свободный
             </span>
           ) : (
-            <span className={`rounded-full bg-white/10 border border-white/25 text-white ${CHIP}`}>
+            <span className={`rounded-full bg-surface/60 border border-border-soft text-white ${CHIP}`}>
               <Ticket className="mr-1 max-sm:mr-0.5 inline h-3.5 w-3.5 max-sm:h-3 max-sm:w-3" /> Платно
             </span>
           )}
@@ -203,7 +220,7 @@ function EventCard({ event }: { event: EventItem }) {
         )}
 
         {/* meta */}
-        <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-4 pb-2 max-sm:pb-1 md:pb-3">
+        <div className="mt-5 flex items-center justify-between border-t border-border-soft/60 pt-4 pb-2 max-sm:pb-1 md:pb-3">
           <div className="flex items-center gap-2 max-sm:gap-1 text-xs max-sm:text-[8px] text-white/60">
             <CalendarDays className="h-4 w-4 max-sm:h-3 max-sm:w-3 text-accent" />
             <span className="uppercase tracking-wider">
@@ -229,7 +246,7 @@ function EventCard({ event }: { event: EventItem }) {
 
 function EmptyState({ onReset }: { onReset: () => void }) {
   return (
-    <div className="mx-auto max-w-xl rounded-3xl border border-white/10 bg-white/[0.02] p-10 text-center">
+    <div className="mx-auto max-w-xl rounded-card border border-border-soft bg-surface/40 p-10 text-center">
       <Sparkles className="mx-auto h-10 w-10 text-accent" />
       <h3 className="mt-4 text-2xl font-black uppercase">Пока пусто</h3>
       <p className="mt-2 text-white/60">

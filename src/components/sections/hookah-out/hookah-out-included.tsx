@@ -6,6 +6,9 @@ import {
   ToolsIcon,
   ChatPersonIcon,
 } from "@/components/sections/hookah-out/icons"
+import { FeatureCard } from "@/components/ui/feature-card"
+import { Section } from "@/components/ui/section"
+import { SectionHeading } from "@/components/ui/section-heading"
 
 const items = [
   { icon: HookahIcon, label: "Кальян" },
@@ -16,46 +19,25 @@ const items = [
   { icon: ChatPersonIcon, label: "Инструктаж и советы" },
 ]
 
-// сколько колонок в сетке на каждом брейкпоинте — единственный источник правды,
-// разделители считаются от этих же чисел, так что не могут разъехаться с раскладкой
-const COLS = { base: 2, sm: 3, lg: 6 }
-
-function dividerClass(index: number, total: number) {
-  const showAt = (cols: number) => index % cols !== cols - 1 && index < total - 1
-
-  const base = showAt(COLS.base)
-  const sm = showAt(COLS.sm)
-  const lg = showAt(COLS.lg)
-
-  const classes = [base ? "block" : "hidden"]
-  if (sm !== base) classes.push(sm ? "sm:block" : "sm:hidden")
-  if (lg !== sm) classes.push(lg ? "lg:block" : "lg:hidden")
-  return classes.join(" ")
-}
-
 export function HookahOutIncluded() {
   return (
-    <div className="section-heading section-py">
-      <h2 className="text-center font-display font-bold uppercase tracking-wide text-text-primary mb-8">
-        Что входит в услугу
-      </h2>
+    <Section className="pt-0">
+      <SectionHeading
+        eyebrow="полный комплект"
+        title="Что входит"
+        accent="в услугу"
+        className="mb-5 lg:mb-6"
+      />
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-10">
-        {items.map(({ icon: Icon, label }, i) => (
-          <div key={label} className="section-heading relative flex flex-col items-center gap-3 px-6 text-center max-sm:px-3">
-            <Icon
-              className="text-accent"
-              strokeWidth={1.5}
-            />
-            <p className="font-medium leading-tight">
-              {label}
-            </p>
-            <div
-              className={`absolute top-0 right-0 w-px h-full bg-border ${dividerClass(i, items.length)}`}
-            />
-          </div>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
+        {items.map(({ icon: Icon, label }) => (
+          <FeatureCard
+            key={label}
+            icon={<Icon className="h-7 w-7" strokeWidth={1.6} />}
+            title={label}
+          />
         ))}
       </div>
-    </div>
+    </Section>
   )
 }

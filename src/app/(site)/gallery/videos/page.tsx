@@ -13,7 +13,12 @@ export default async function GalleryVideosPage() {
 
   return (
     <>
-      <Breadcrumb items={[{ label: "Как у нас", href: "/gallery" }, { label: "Видео отчёты" }]} />
+      <Breadcrumb
+        items={[
+          { label: "Как у нас", href: "/gallery" },
+          { label: "Видеоотчёты" },
+        ]}
+      />
       <VideoAlbums videos={videos} />
     </>
   )

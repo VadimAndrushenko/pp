@@ -2,8 +2,11 @@
 
 import { useState, useEffect, useCallback } from "react"
 import Image from "next/image"
-import { ArrowRight, X, Truck, Package } from "lucide-react"
+import { ArrowRight, X } from "lucide-react"
 import { Card } from "@/components/ui/card"
+import { OrderDialog } from "@/components/ui/order-dialog"
+import { Section } from "@/components/ui/section"
+import { SectionHeading } from "@/components/ui/section-heading"
 import { useSiteLinks } from "@/components/site-links-provider"
 
 function IconGrab({ className, color }: { className?: string; color: string }) {
@@ -71,6 +74,7 @@ type Phase = "idle" | "entering" | "open" | "leaving"
 export function ServicesSection() {
   const links = useSiteLinks()
   const [phase, setPhase] = useState<Phase>("idle")
+  const [orderOpen, setOrderOpen] = useState(false)
 
   const open = useCallback(() => setPhase("entering"), [])
   const close = useCallback(() => setPhase("leaving"), [])
@@ -101,8 +105,13 @@ export function ServicesSection() {
   }, [])
 
   return (
-    <section className="section-py">
-      <h2 className="section-heading mb-6 font-display">Заказать</h2>
+    <Section className="pt-0">
+      <SectionHeading
+        eyebrow="выберите формат"
+        title="Заказать"
+        accent="доставку"
+        className="mb-5 lg:mb-6"
+      />
       <div className="grid grid-cols-2 gap-11 max-lg:gap-6 max-sm:gap-3">
         {services.map((s, i) => (
           <div key={i}>
@@ -175,6 +184,8 @@ export function ServicesSection() {
                     <Tag
                       key={m.key}
                       href={href ?? undefined}
+                      onClick={!href ? () => setOrderOpen(true) : undefined}
+                      aria-haspopup={!href ? "dialog" : undefined}
                       className="group/method relative flex-1 flex flex-col items-center gap-4 rounded-xl border-2 px-6 py-8 text-center transition-all duration-300 hover:-translate-y-1 max-sm:px-4 max-sm:py-6 max-[420px]:w-full overflow-hidden"
                       style={{ 
                         borderColor: m.color,
@@ -221,6 +232,14 @@ export function ServicesSection() {
           </div>
         </div>
       )}
-    </section>
+
+      {orderOpen && (
+        <OrderDialog
+          onClose={() => setOrderOpen(false)}
+          title="Заказать доставку"
+          description="Выберите удобный мессенджер — уточним адрес, состав заказа и время доставки."
+        />
+      )}
+    </Section>
   )
 }

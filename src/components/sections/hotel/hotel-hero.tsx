@@ -1,15 +1,19 @@
+import { BedDouble, Wifi, Coffee } from "lucide-react"
+import { PageHero } from "@/components/ui/page-hero"
+
 export function HotelHero() {
   return (
-    <div className="section-py">
-      <h1 className="text-4xl max-md:text-3xl font-display font-bold uppercase tracking-tight text-text-primary">
-        Отель
-      </h1>
-      <p className="text-sm font-display uppercase tracking-wider text-accent" >
-        Комфортное проживание на Фукуоке
-      </p>
-      <p className="text-sm text-text-secondary">
-        Уютные номера рядом с рестораном. Идеальное место для отдыха.
-      </p>
-    </div>
+    <PageHero
+      breadcrumb={[{ label: "Отель" }]}
+      eyebrow="комфорт рядом с рестораном"
+      title="Отель"
+      accent="на Фукуоке"
+      description="Уютные номера в нескольких шагах от ресторана. Идеальное место, чтобы отдохнуть после насыщенного дня на острове."
+      facts={[
+        { icon: <BedDouble className="h-4 w-4" strokeWidth={1.75} />, label: "Номера", value: "Уютные" },
+        { icon: <Wifi className="h-4 w-4" strokeWidth={1.75} />, label: "Связь", value: "Wi-Fi" },
+        { icon: <Coffee className="h-4 w-4" strokeWidth={1.75} />, label: "Утро", value: "Завтрак" },
+      ]}
+    />
   )
 }

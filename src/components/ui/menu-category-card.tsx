@@ -43,12 +43,12 @@ export function MenuCategoryCard({ item, icon, href, priority, index, large, sho
   return (
     <Link
       href={link}
-      className={`relative overflow-hidden rounded-card block group cursor-pointer transition-all duration-300 hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] hover:-translate-y-1 hover:border-accent active:scale-[0.98] border border-border ${
+      className={`relative overflow-hidden rounded-card block group cursor-pointer transition-all duration-300 hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] hover:-translate-y-1 hover:border-accent active:scale-[0.98] border border-border-soft ${
         large ? "h-[300px] max-md:h-[280px]" : "h-52 max-sm:h-40"
       }`}
     >
       {typeof index === "number" && (
-        <span className="absolute top-2.5 right-3 z-10 font-display text-lg max-sm:text-xs whitespace-nowrap rounded-sm border border-border/60 bg-black/40 px-2 py-0.5 backdrop-blur-sm">
+        <span className="absolute top-2.5 right-3 z-10 font-display text-lg max-sm:text-xs whitespace-nowrap rounded-sm border border-border-soft/60 bg-black/40 px-2 py-0.5 backdrop-blur-sm">
           <span className="text-accent/80">{"|"}</span>
           <span className="text-white">{index + 1}</span>
           <span className="text-accent/80">{"|"}</span>
@@ -77,7 +77,7 @@ export function MenuCategoryCard({ item, icon, href, priority, index, large, sho
             </span>
           )}
           {dishCount > 0 && (
-            <span className={`font-display uppercase tracking-widest text-text-secondary border border-border/40 rounded-sm px-1.5 py-0.5 bg-black/30 whitespace-nowrap ${
+            <span className={`font-display uppercase tracking-widest text-white/65 border border-border-soft/40 rounded-sm px-1.5 py-0.5 bg-black/30 whitespace-nowrap ${
               large ? "text-xs" : "text-[10px]"
             }`}>
               {dishCount} блюд
@@ -90,7 +90,7 @@ export function MenuCategoryCard({ item, icon, href, priority, index, large, sho
           {item.title}
         </h3>
         {showSubtitle && item.subtitle && (
-          <p className="font-body text-text-secondary text-sm mt-2 leading-relaxed break-words drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] line-clamp-3">
+          <p className="font-body text-white/65 text-sm mt-2 leading-relaxed break-words drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] line-clamp-3">
             {item.subtitle}
           </p>
         )}

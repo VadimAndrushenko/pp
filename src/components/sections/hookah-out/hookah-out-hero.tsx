@@ -1,34 +1,26 @@
-import Image from "next/image"
-import { Truck, Award, Users, PackageCheck, Clock } from "lucide-react"
-
-const features = [
-  { icon: Truck, label: "Быстрая доставка" },
-  { icon: Award, label: "Премиальное качество" },
-  { icon: Users, label: "Профессиональные кальянщики" },
-  { icon: PackageCheck, label: "Полный комплект оборудования" },
-  { icon: Clock, label: "Работаем 24/7" },
-]
+import { Truck, Clock, Flame, Leaf } from "lucide-react"
+import { PageHero } from "@/components/ui/page-hero"
 
 export function HookahOutHero() {
   return (
-    <div className="relative flex items-center section-py min-h-[320px] max-md:min-h-[auto] min-[550px]:max-md:min-h-[250px]">
-      <div className="space-y-2.5 w-[40%] max-lg:w-[60%]">
-        <h1 className="text-9xl font-display font-bold uppercase tracking-tight text-text-primary mb-7 max-md:mb-0 max-lg:text-7xl max-md:text-5xl max-sm:text-5xl">
-          <span className="block text-text-primary">Выездной</span>
-          <span className="block text-accent">кальян</span>
-        </h1>
-        <p className="text-3xl tracking-wide font-medium text-text-secondary max-lg:text-2xl max-md:text-lg max-sm:text-base">
-          Привезём полностью готовый кальян в отель, на виллу или в апартаменты. Всё для вашего комфорта и отдыха!
-        </p>
-      </div>
-      <div className="absolute bottoom-11 right-0 w-[100%] h-[150%] rounded-card -z-10 min-[460px]:max-sm:h-[170%]">
-        <Image
-          src="/images/hookah/shisha.webp"
-          alt="Кальян"
-          fill
-          className="lg:object-contain max-lg:object-cover"
-        />
-      </div>
-    </div>
+    <PageHero
+      breadcrumb={[{ label: "Кальяны", href: "/hookah" }, { label: "Выездной кальян" }]}
+      eyebrow="привезём и всё подготовим"
+      title="Выездной"
+      accent="кальян"
+      description="Привезём полностью готовый кальян в отель, на виллу или в апартаменты. Всё для вашего комфорта и отдыха!"
+      facts={[
+        { icon: <Flame className="h-4 w-4" strokeWidth={1.75} />, label: "Табак", value: "Must Have, Darkside" },
+        { icon: <Leaf className="h-4 w-4" strokeWidth={1.75} />, label: "Вкусы", value: "40+" },
+        { icon: <Clock className="h-4 w-4" strokeWidth={1.75} />, label: "Готовность", value: "5–7 мин" },
+        { icon: <Truck className="h-4 w-4" strokeWidth={1.75} />, label: "Доставка", value: "45–60 мин" },
+        { icon: <Clock className="h-4 w-4" strokeWidth={1.75} />, label: "Работаем", value: "24/7" },
+      ]}
+      media={{
+        src: "/images/hookah/delivery-cover.webp",
+        alt: "Выездной кальян",
+        priority: true,
+      }}
+    />
   )
 }

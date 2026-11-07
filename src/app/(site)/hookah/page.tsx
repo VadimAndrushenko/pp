@@ -1,4 +1,3 @@
-import { Breadcrumb } from "@/components/layout/breadcrumb"
 import { HookahHero } from "@/components/sections/hookah/hero"
 import { HookahMenuCards } from "@/components/sections/hookah/menu-cards"
 import { HookahFeatures } from "@/components/sections/hookah/features"
@@ -7,19 +6,16 @@ import { HookahDelivery } from "@/components/sections/hookah/delivery"
 import { CTABanner } from "@/components/ui/cta-banner"
 
 export const revalidate = 5400
-// import { HookahVIP } from "@/components/sections/hookah/vip"
 
 export default function HookahPage() {
   return (
     <>
-      <Breadcrumb />
       <HookahHero />
       <HookahMenuCards />
       <HookahFeatures />
       <HookahPrices />
       <HookahDelivery />
       <CTABanner />
-      {/* <HookahVIP /> */}
     </>
   )
 }

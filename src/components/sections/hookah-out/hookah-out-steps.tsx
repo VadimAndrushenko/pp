@@ -1,4 +1,6 @@
 import { ArrowRight } from "lucide-react"
+import { Section } from "@/components/ui/section"
+import { SectionHeading } from "@/components/ui/section-heading"
 
 const steps = [
   "Напишите нам в Telegram или WhatsApp",
@@ -10,28 +12,31 @@ const steps = [
 
 export function HookahOutSteps() {
   return (
-    <div className="section-heading section-py">
-      <h2 className="text-center font-display font-bold uppercase tracking-wide text-text-primary mb-8">
-        Как заказать
-      </h2>
+    <Section className="pt-0">
+      <SectionHeading
+        eyebrow="всё просто"
+        title="Как"
+        accent="заказать"
+        className="mb-5 lg:mb-6"
+      />
 
-      <div className="flex items-start justify-between max-xl:flex-wrap max-xl:justify-center max-xl:gap-x-4 max-xl:gap-y-8">
+      <div className="flex flex-wrap items-start justify-center gap-x-4 gap-y-8 xl:flex-nowrap xl:justify-between">
         {steps.map((label, i) => (
           <div key={label} className="flex items-start">
-            <div className="section-heading flex flex-col items-center gap-4 w-48 max-xl:w-40 max-sm:w-32 text-center">
-              <span className="flex items-center justify-center w-20 h-20 max-xl:w-16 max-xl:h-16 max-sm:w-14 max-sm:h-14 rounded-xl bg-accent text-white font-display font-bold text-3xl max-xl:text-2xl max-sm:text-xl">
+            <div className="flex w-36 flex-col items-center gap-3 text-center sm:w-44">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent font-display text-2xl font-bold text-black sm:h-16 sm:w-16">
                 {i + 1}
               </span>
-              <p className="text-text-primary font-medium leading-tight">
+              <p className="text-sm font-medium leading-snug text-white/70">
                 {label}
               </p>
             </div>
             {i < steps.length - 1 && (
-              <ArrowRight className="w-10 h-10 max-xl:w-8 max-xl:h-8 max-sm:w-6 max-sm:h-6 text-accent-dim mt-7 max-xl:mt-6 max-sm:mt-5 shrink-0 max-sm:hidden" />
+              <ArrowRight className="mt-6 hidden h-6 w-6 shrink-0 text-accent-dim xl:block" />
             )}
           </div>
         ))}
       </div>
-    </div>
+    </Section>
   )
 }

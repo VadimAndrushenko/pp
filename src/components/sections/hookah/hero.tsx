@@ -1,27 +1,25 @@
-import Image from "next/image"
+import { Flame, Leaf, Clock, Wallet } from "lucide-react"
+import { PageHero } from "@/components/ui/page-hero"
 
 export function HookahHero() {
   return (
-    <div className="relative flex items-center section-py min-h-[320px] max-md:min-h-[auto] min-[550px]:max-md:min-h-[250px]">
-      <div className="space-y-2.5 w-[40%] max-lg:w-[60%]">
-        <h1 className="text-9xl font-display font-bold uppercase tracking-tight text-text-primary mb-7 max-md:mb-0 max-lg:text-7xl max-md:text-5xl max-sm:text-5xl">
-          Кальяны
-        </h1>
-        <p className="text-5xl text-accent font-display uppercase tracking-wider mb-5 max-md:mb-0 max-lg:text-3xl max-md:text-xl max-sm:text-lg">
-          Более 40 вкусов на выбор
-        </p>
-        <p className="text-3xl tracking-wide font-medium text-text-secondary max-lg:text-2xl max-md:text-lg max-sm:text-base">
-          Премиальные кальяны в ресторане и с выездом на дом или мероприятие.
-        </p>
-      </div>
-      <div className="absolute bottoom-11 right-0 w-[100%] h-[150%] rounded-card -z-10 min-[460px]:max-sm:h-[170%]">
-        <Image
-          src="/images/hookah/shisha.webp"
-          alt="Кальян"
-          fill
-          className="lg:object-contain max-lg:object-cover"
-        />
-      </div>
-    </div>
+    <PageHero
+      breadcrumb={[{ label: "Кальяны" }]}
+      eyebrow="более 40 вкусов"
+      title="Кальяны"
+      accent="в ресторане и с выездом"
+      description="Премиальные кальяны, авторские миксы и колба со льдом. Готовим за 5–7 минут — в зале, на террасе или у вас дома."
+      facts={[
+        { icon: <Flame className="h-4 w-4" strokeWidth={1.75} />, label: "Табак", value: "Must Have, Darkside" },
+        { icon: <Leaf className="h-4 w-4" strokeWidth={1.75} />, label: "Вкусы", value: "40+" },
+        { icon: <Clock className="h-4 w-4" strokeWidth={1.75} />, label: "Готовность", value: "5–7 мин" },
+        { icon: <Wallet className="h-4 w-4" strokeWidth={1.75} />, label: "Цена", value: "349–509k₫" },
+      ]}
+      media={{
+        src: "/images/hookah/shisha.webp",
+        alt: "Кальян",
+        priority: true,
+      }}
+    />
   )
 }

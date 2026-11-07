@@ -21,7 +21,7 @@ const run = async () => {
   try {
     for (const table of TABLES) {
       for (const [column, type] of Object.entries(COLUMN_TYPES)) {
-        const { rowCount } = await client.query(
+        await client.query(
           `ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS ${column} ${type}`,
         )
         console.log(`   ${table}.${column} (${type})`)

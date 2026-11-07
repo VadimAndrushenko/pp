@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 
-import { BookingButton } from "@/components/ui/booking-button"
-import { Breadcrumb } from "@/components/layout/breadcrumb"
+import { PartyPopper } from "lucide-react"
+
+import { CtaPanel } from "@/components/ui/cta-panel"
 import { EventHero } from "@/components/sections/events/event-hero"
 import { EventDescription } from "@/components/sections/events/event-description"
 import { EventProgram } from "@/components/sections/events/event-program"
@@ -102,7 +103,6 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
       {accentCss && (
         <style dangerouslySetInnerHTML={{ __html: `:root:root{${accentCss}}` }} />
       )}
-      <Breadcrumb items={[{ label: "События", href: "/events" }, { label: event.title }]} />
       <EventStructuredData event={schemaEvent} links={links} />
       <EventHero
         event={event}
@@ -115,13 +115,14 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
       <EventProgram heading={details.featuresHeading} features={details.features} />
       <EventBanner />
       <EventInfo time={event.time} dayOfWeek={event.dayOfWeek} />
-      <section className="section-py">
-        <BookingButton
-          href={links.bookingForm}
-          label="ЗАБРОНИРОВАТЬ СТОЛ"
-          className="text-black lg:py-6 lg:text-2xl"
-        />
-      </section>
+      <CtaPanel
+        icon={<PartyPopper className="h-6 w-6" strokeWidth={1.75} />}
+        eyebrow="хотите быть в центре событий?"
+        title="Забронируйте стол"
+        description="Забронируем место у сцены и подскажем, что ждёт в этот вечер."
+        primary={{ href: links.bookingForm, label: "Забронировать стол" }}
+        secondary={{ href: "/events", label: "Вся афиша" }}
+      />
       <EventDaySchedule events={allEvents} currentSlug={event.slug} />
     </div>
   )

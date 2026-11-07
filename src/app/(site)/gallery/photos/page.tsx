@@ -13,7 +13,12 @@ export default async function GalleryPhotosPage() {
 
   return (
     <>
-      <Breadcrumb items={[{ label: "Как у нас", href: "/gallery" }, { label: "Фото отчёты" }]} />
+      <Breadcrumb
+        items={[
+          { label: "Как у нас", href: "/gallery" },
+          { label: "Фотоотчёты" },
+        ]}
+      />
       <PhotoAlbums photos={photos} />
     </>
   )

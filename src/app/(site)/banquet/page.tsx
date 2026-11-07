@@ -1,4 +1,3 @@
-import { Breadcrumb } from "@/components/layout/breadcrumb"
 import { BanquetHero } from "@/components/sections/banquet/hero"
 import { BanquetFeatures, BanquetOccasions } from "@/components/sections/banquet/features"
 import { BanquetCta } from "@/components/sections/banquet/cta"
@@ -14,7 +13,6 @@ export const metadata = {
 export default function BanquetPage() {
   return (
     <>
-      <Breadcrumb items={[{ label: "Аренда и выступления" }]} />
       <BanquetHero />
       <BanquetFeatures />
       <BanquetOccasions />

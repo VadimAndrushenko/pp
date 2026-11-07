@@ -5,7 +5,7 @@ import { cn } from "@/components/lib/utils"
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "outline" | "solid" | "ghost"
-  size?: "sm" | "md" | "lg" | "full"
+  size?: "sm" | "md" | "lg" | "xl" | "full"
   as?: "button" | "a"
   href?: string
 }
@@ -30,22 +30,23 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const [isHovered, setIsHovered] = useState(false)
 
     const base =
-      "inline-flex items-center justify-center gap-2 font-display uppercase tracking-wider select-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+      "inline-flex items-center justify-center gap-2 rounded-full font-display font-bold uppercase tracking-wider select-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
 
     const variants = {
       outline:
-        "border border-border text-text-primary bg-transparent hover:bg-accent hover:border-accent hover:text-white",
+        "border border-border-soft text-white bg-transparent hover:bg-accent hover:border-accent hover:text-black",
       solid:
-        "bg-accent text-white border border-accent hover:bg-accent-hover",
+        "bg-accent text-black border border-accent hover:bg-accent-hover hover:text-black",
       ghost:
-        "text-text-secondary hover:text-accent",
+        "text-white/70 hover:text-accent",
     }
 
     const sizes = {
-      sm: "text-xs py-2 px-4 rounded-sm",
-      md: "text-sm py-3 px-6 rounded-sm",
-      lg: "text-base py-4 px-8 rounded-card",
-      full: "text-sm py-4 px-6 rounded-card w-full",
+      sm: "text-xs py-2 px-4",
+      md: "text-sm py-3 px-6",
+      lg: "text-base py-4 px-8",
+      xl: "text-base md:text-lg py-5 px-10",
+      full: "text-sm py-4 px-6 w-full",
     }
 
     const classes = cn(base, variants[variant], sizes[variant === "ghost" ? "sm" : size], className)

@@ -24,7 +24,7 @@ export function Footer({
 }: FooterProps) {
   return (
     <footer
-      className="relative border-t border-border"
+      className="relative border-t border-border-soft"
       data-testid="site-footer"
     >
       <div
@@ -82,10 +82,10 @@ export function Footer({
           </div>
 
           {/* Колонка 2 — Телефон + часы */}
-          <address className="not-italic flex min-w-0 flex-col justify-center gap-4 border-t border-border pt-6 sm:gap-2 sm:border-t-0 sm:px-4 sm:pt-0 lg:px-8">
+          <address className="not-italic flex min-w-0 flex-col justify-center gap-4 border-t border-border-soft pt-6 sm:gap-2 sm:border-t-0 sm:px-4 sm:pt-0 lg:px-8">
             <a
               href={links.phoneHref}
-              className="link-accent flex items-center gap-2 text-lg font-semibold text-text-primary sm:gap-2 sm:text-sm lg:gap-3 lg:text-xl"
+              className="link-accent flex items-center gap-2 text-lg font-semibold text-white sm:gap-2 sm:text-sm lg:gap-3 lg:text-xl"
               data-testid="footer-phone"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent/40 text-accent sm:h-8 sm:w-8 lg:h-10 lg:w-10">
@@ -94,7 +94,7 @@ export function Footer({
               <span>{links.phone}</span>
             </a>
 
-            <div className="flex items-center gap-2 text-sm text-text-secondary sm:text-xs lg:gap-3 lg:text-base">
+            <div className="flex items-center gap-2 text-sm text-white/65 sm:text-xs lg:gap-3 lg:text-base">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent/40 text-accent sm:h-8 sm:w-8 lg:h-10 lg:w-10">
                 <Clock className="h-4 w-4 sm:h-4 sm:w-4 lg:h-5 lg:w-5" strokeWidth={2} />
               </span>
@@ -112,7 +112,7 @@ export function Footer({
             href={links.googleMaps}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-accent flex min-w-0 items-start gap-2 border-t border-border pt-6 text-sm leading-relaxed text-text-secondary sm:border-t-0 sm:gap-2 sm:px-4 sm:pt-0 sm:text-xs lg:gap-3 lg:pl-8 lg:text-base"
+            className="link-accent flex min-w-0 items-start gap-2 border-t border-border-soft pt-6 text-sm leading-relaxed text-white/65 sm:border-t-0 sm:gap-2 sm:px-4 sm:pt-0 sm:text-xs lg:gap-3 lg:pl-8 lg:text-base"
             data-testid="footer-address"
           >
             <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent/40 text-accent sm:h-8 sm:w-8 lg:h-10 lg:w-10">
@@ -128,7 +128,7 @@ export function Footer({
           data-testid="footer-copyright"
         >
           <span className="h-px flex-1 bg-gradient-to-r from-transparent to-border" />
-          <p className="shrink-0 text-xs sm:text-sm tracking-[0.2em] uppercase text-text-muted">
+          <p className="shrink-0 text-xs sm:text-sm tracking-[0.2em] uppercase text-white/45">
             © {new Date().getFullYear()} POIDEM POZHREM
           </p>
           <span className="h-px flex-1 bg-gradient-to-l from-transparent to-border" />

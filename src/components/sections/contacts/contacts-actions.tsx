@@ -1,43 +1,95 @@
 import Link from "next/link"
-import { Phone, MessageCircle } from "lucide-react"
+import { ArrowUpRight, Calendar, MapPin, Truck } from "lucide-react"
 import { getSiteSettings } from "@/lib/data/settings"
+import { OrderTrigger } from "@/components/ui/order-button"
+import { Section } from "@/components/ui/section"
+import { SectionHeading } from "@/components/ui/section-heading"
 
 export async function ContactsActions() {
   const { links } = await getSiteSettings()
+
+  const actions = [
+    {
+      href: links.bookingForm,
+      icon: Calendar,
+      kicker: "бронирование",
+      title: "Забронировать столик",
+      description: "Оставьте заявку — подтвердим бронь в мессенджере.",
+      order: false,
+    },
+    {
+      href: links.delivery,
+      icon: Truck,
+      kicker: "доставка",
+      title: "Заказать доставку",
+      description: "Еда, напитки и кальяны по всему острову.",
+      order: true,
+    },
+    {
+      href: "/find-us",
+      icon: MapPin,
+      kicker: "маршрут",
+      title: "Как нас найти",
+      description: "Holiday Center, 2 этаж — покажем дорогу по шагам.",
+      order: false,
+    },
+  ]
+
   return (
-    <section className="section-py">
-      <div className="grid grid-cols-2 gap-4 max-md:grid-cols-1">
-        <Link
-          href={links.bookingForm}
-          className="group relative overflow-hidden rounded-card bg-gradient-to-br from-surface to-black p-5 border border-border shadow-card-glow hover:border-accent hover:shadow-card-glow-hover hover:-translate-y-1 transition-all duration-500"
-        >
-          <div className="absolute top-0 left-0 h-[2px] w-full bg-gradient-to-r from-accent-dim to-transparent group-hover:from-accent transition-all duration-500" />
-          <div className="flex items-start gap-4">
-            <div className="shrink-0 flex items-center justify-center w-11 h-11 max-sm:w-9 max-sm:h-9 rounded-full bg-accent/10 ring-1 ring-border group-hover:bg-accent/20 group-hover:ring-accent transition-all duration-500">
-              <Phone className="w-5 h-5 text-accent" />
-            </div>
-            <div>
-              <span className="font-display uppercase tracking-widest text-xs text-text-muted">Быстрое бронирование</span>
-              <p className="font-bold text-lg text-text-primary">Забронировать столик</p>
-            </div>
-          </div>
-        </Link>
-        <Link
-          href="/delivery"
-          className="group relative overflow-hidden rounded-card bg-gradient-to-br from-surface to-black p-5 border border-border shadow-card-glow hover:border-accent hover:shadow-card-glow-hover hover:-translate-y-1 transition-all duration-500"
-        >
-          <div className="absolute top-0 left-0 h-[2px] w-full bg-gradient-to-r from-accent-dim to-transparent group-hover:from-accent transition-all duration-500" />
-          <div className="flex items-start gap-4">
-            <div className="shrink-0 flex items-center justify-center w-11 h-11 max-sm:w-9 max-sm:h-9 rounded-full bg-accent/10 ring-1 ring-border group-hover:bg-accent/20 group-hover:ring-accent transition-all duration-500">
-              <MessageCircle className="w-5 h-5 text-accent" />
-            </div>
-            <div>
-              <span className="font-display uppercase tracking-widest text-xs text-text-muted">Еда, напитки и кальян</span>
-              <p className="font-bold text-lg text-text-primary">Заказать доставку</p>
-            </div>
-          </div>
-        </Link>
+    <Section className="pt-0">
+      <SectionHeading
+        eyebrow="быстрые действия"
+        title="Что хотите"
+        accent="сделать?"
+        className="mb-5 lg:mb-6"
+      />
+
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4">
+        {actions.map(({ href, icon: Icon, kicker, title, description, order }, index) => {
+          const className = `group relative flex min-h-[11rem] w-full flex-col justify-between overflow-hidden rounded-card border border-border-soft bg-surface/50 p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-card-glow-hover sm:p-5 md:min-h-[12rem] md:p-6 ${index === actions.length - 1 ? "col-span-2 md:col-span-1" : ""}`
+
+          const content = (
+            <>
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-accent/10 opacity-60 blur-3xl transition-opacity duration-300 group-hover:opacity-100"
+              />
+
+              <span className="relative flex items-start justify-between gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent ring-1 ring-inset ring-accent/15 md:h-12 md:w-12">
+                  <Icon className="h-4 w-4 md:h-5 md:w-5" strokeWidth={1.75} />
+                </span>
+                <ArrowUpRight className="h-4 w-4 text-white/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent md:h-5 md:w-5" />
+              </span>
+
+              <span className="relative mt-5 block md:mt-8">
+                <span className="eyebrow block tracking-[0.16em] md:tracking-[0.35em]">{kicker}</span>
+                <span className="mt-1 block font-display text-sm font-bold uppercase leading-tight tracking-wide text-white transition-colors group-hover:text-accent md:text-xl">
+                  {title}
+                </span>
+                <span className="mt-1.5 block text-[10px] leading-snug text-white/55 md:mt-2 md:text-sm">
+                  {description}
+                </span>
+              </span>
+            </>
+          )
+
+          return order ? (
+            <OrderTrigger
+              key={title}
+              className={className}
+              dialogTitle={title}
+              dialogDescription="Выберите удобный мессенджер — уточним адрес, состав заказа и время доставки."
+            >
+              {content}
+            </OrderTrigger>
+          ) : (
+            <Link key={title} href={href} className={className}>
+              {content}
+            </Link>
+          )
+        })}
       </div>
-    </section>
+    </Section>
   )
 }

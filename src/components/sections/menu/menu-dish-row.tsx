@@ -54,7 +54,7 @@ export function MenuDishRow({ dish, index }: { dish: MenuDish; index?: number })
 
   return (
     <div
-      className={`relative isolate group py-6 px-5 max-sm:py-4 max-sm:px-3 lg:min-h-[13.625rem] rounded-lg border border-border/35 transition-all duration-300 ${
+      className={`relative isolate group py-6 px-5 max-sm:py-4 max-sm:px-3 lg:min-h-[13.625rem] rounded-lg border border-border-soft/35 transition-all duration-300 ${
         outOfStock
           ? "bg-black/55"
           : "bg-surface/25 hover:bg-surface/40 hover:border-accent/40 hover:shadow-[0_0_20px_rgba(0,0,0,0.25)]"
@@ -78,8 +78,8 @@ export function MenuDishRow({ dish, index }: { dish: MenuDish; index?: number })
           <h3
             className={`font-display uppercase tracking-wide text-3xl max-sm:text-xl transition-colors duration-200 ${
               outOfStock
-                ? "text-text-muted group-hover:text-text-muted"
-                : "text-text-primary group-hover:text-accent"
+                ? "text-white/45 group-hover:text-white/45"
+                : "text-white group-hover:text-accent"
             }`}
           >
             {dish.name}
@@ -92,9 +92,9 @@ export function MenuDishRow({ dish, index }: { dish: MenuDish; index?: number })
             </span>
           )}
         </div>
-        <span className="flex-1 border-b border-dotted border-text-muted/50 translate-y-[-0.3em] hidden lg:block" />
+        <span className="flex-1 border-b border-dotted border-white/30/50 translate-y-[-0.3em] hidden lg:block" />
         <div
-          className={`flex items-baseline gap-3 whitespace-nowrap max-lg:mt-3 max-lg:pt-2.5 max-lg:border-t max-lg:border-border/50 max-lg:items-center ${
+          className={`flex items-baseline gap-3 whitespace-nowrap max-lg:mt-3 max-lg:pt-2.5 max-lg:border-t max-lg:border-border-soft/50 max-lg:items-center ${
             outOfStock ? "opacity-50" : ""
           }`}
         >
@@ -111,7 +111,7 @@ export function MenuDishRow({ dish, index }: { dish: MenuDish; index?: number })
           )}
           {hasDiscount ? (
             <span className="flex flex-col items-start leading-tight order-3 max-lg:order-1">
-              <span className="font-display text-xl max-sm:text-base text-text-muted/70 line-through whitespace-nowrap">
+              <span className="font-display text-xl max-sm:text-base text-white/45 line-through whitespace-nowrap">
                 {original.toLocaleString("de-DE")}{" "}
                 <span className="text-accent/70">VND</span>
               </span>
@@ -139,28 +139,28 @@ export function MenuDishRow({ dish, index }: { dish: MenuDish; index?: number })
           {dish.description && (
             <p className="max-sm:text-sm leading-relaxed lg:leading-loose">
               <span className="font-display uppercase tracking-wider text-accent text-base max-sm:text-sm">Описание: </span>
-              <span className="text-text-muted text-base max-sm:text-sm">{dish.description}</span>
+              <span className="text-white/45 text-base max-sm:text-sm">{dish.description}</span>
             </p>
           )}
 
           {dish.subtitle && (
             <p className="max-sm:text-sm leading-relaxed lg:leading-loose">
               <span className="font-display uppercase tracking-wider text-accent text-base max-sm:text-sm">На выбор: </span>
-              <span className="text-text-muted text-base max-sm:text-sm">{dish.subtitle}</span>
+              <span className="text-white/45 text-base max-sm:text-sm">{dish.subtitle}</span>
             </p>
           )}
 
           {dish.base && (
             <p className="max-sm:text-sm leading-relaxed lg:leading-loose">
               <span className="font-display uppercase tracking-wider text-accent text-base max-sm:text-sm">Основа на выбор: </span>
-              <span className="text-text-muted text-base max-sm:text-sm">{dish.base}</span>
+              <span className="text-white/45 text-base max-sm:text-sm">{dish.base}</span>
             </p>
           )}
 
           {dish.composition && (
             <p className="max-sm:text-sm leading-relaxed lg:leading-loose">
               <span className="font-display uppercase tracking-wider text-accent text-base max-sm:text-sm">Состав: </span>
-              <span className="text-text-muted text-base max-sm:text-sm">{dish.composition}</span>
+              <span className="text-white/45 text-base max-sm:text-sm">{dish.composition}</span>
             </p>
           )}
         </div>
@@ -172,7 +172,7 @@ export function MenuDishRow({ dish, index }: { dish: MenuDish; index?: number })
       </div>
 
       {dish.badges && dish.badges.length > 0 && (
-        <div className="mt-6 pt-4 border-t border-border/30 pr-16 flex flex-wrap gap-2.5">
+        <div className="mt-6 pt-4 border-t border-border-soft/30 pr-16 flex flex-wrap gap-2.5">
           {dish.badges.map((badge) => (
             <MenuDishBadge key={badge} label={badge} />
           ))}

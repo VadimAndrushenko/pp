@@ -1,4 +1,5 @@
-import { Card } from "@/components/ui/card"
+import { Section } from "@/components/ui/section"
+import { SectionHeading } from "@/components/ui/section-heading"
 
 const zones = [
   {
@@ -46,8 +47,7 @@ function PinShape({ opacity = 1 }: { opacity?: number }) {
 
 function RouteIcon() {
   return (
-    <svg viewBox="0 0 160 160" className="h-28 w-28 sm:h-32 sm:w-32" fill="none">
-      {/* пунктирный маршрут между точками */}
+    <svg viewBox="0 0 160 160" className="h-24 w-24 sm:h-28 sm:w-28" fill="none">
       <path
         d="M44 146c48-4 -6-30 26-46 32-16 -18-34 8-56 10-9 16-13 20-16"
         className="stroke-accent"
@@ -57,13 +57,9 @@ function RouteIcon() {
         fill="none"
         opacity="0.9"
       />
-
-      {/* большой пин, ближняя точка */}
       <g transform="translate(6 108) scale(2.05)">
         <PinShape />
       </g>
-
-      {/* маленький пин, дальняя точка */}
       <g transform="translate(88 14) scale(1.35)">
         <PinShape />
       </g>
@@ -73,21 +69,22 @@ function RouteIcon() {
 
 export function DeliveryZones() {
   return (
-    <section className="section-py">
-      <Card
-        className="neon-card flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-10 rounded-card px-6 py-8 sm:px-10 sm:py-9 border-[1.5px] border-solid border-accent"
-      >
-        <div className="flex shrink-0 items-center justify-center">
+    <Section className="pt-0">
+      <SectionHeading
+        eyebrow="куда привезём"
+        title="Зоны доставки"
+        accent="и стоимость"
+        className="mb-5 lg:mb-6"
+      />
+
+      <div className="accent-panel flex flex-col items-center gap-6 p-6 sm:flex-row sm:items-start sm:gap-10 sm:p-8">
+        <div className="pointer-events-none absolute inset-0 rounded-card shadow-[inset_0_0_60px_color-mix(in_srgb,var(--color-accent)_12%,transparent)]" />
+
+        <div className="relative flex shrink-0 items-center justify-center">
           <RouteIcon />
         </div>
 
-        <div className="w-full flex-1">
-          <h2
-            className="section-heading mb-6 text-center font-display font-bold uppercase tracking-tight sm:text-left text-accent"
-          >
-            Зоны доставки и стоимость
-          </h2>
-
+        <div className="relative w-full flex-1">
           <div className="grid grid-cols-1 divide-y divide-white/10 text-center sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:text-left">
             {zones.map((z, i) => (
               <div
@@ -96,18 +93,18 @@ export function DeliveryZones() {
                   i < zones.length - 1 ? "sm:pr-8" : ""
                 }`}
               >
-                <h3 className="mb-2 font-display text-base font-bold uppercase tracking-wide text-text-primary sm:text-lg">
+                <h3 className="mb-2 font-display text-base font-bold uppercase tracking-wide text-white sm:text-lg">
                   {z.title}
                 </h3>
-                <p className="mb-1 text-xl font-semibold text-text-primary sm:text-2xl">
+                <p className="mb-1 text-xl font-semibold text-white sm:text-2xl">
                   {z.price} <span className="text-success">đ</span>
                 </p>
-                <p className="text-sm text-text-secondary">{z.time}</p>
+                <p className="text-sm text-white/55">{z.time}</p>
               </div>
             ))}
           </div>
         </div>
-      </Card>
-    </section>
+      </div>
+    </Section>
   )
 }

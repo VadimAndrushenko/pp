@@ -1,4 +1,5 @@
 import { AppIcon } from "@/components/ui/app-icon"
+import { Section } from "@/components/ui/section"
 
 interface EventInfoProps {
   time: string
@@ -7,34 +8,52 @@ interface EventInfoProps {
 
 export function EventInfo({ time, dayOfWeek }: EventInfoProps) {
   const items = [
-    { icon: "clock", label: "СТАРТ", value: time },
-    { icon: "calendar", label: "ДЕНЬ", value: dayOfWeek.toUpperCase() },
-    { icon: "map-pin", label: "МЕСТО", value: "POIDEM POZHREM" },
-    { icon: "shield-check", label: "ВОЗРАСТ", value: "18+" },
+    { icon: "clock", label: "Старт", value: time },
+    { icon: "calendar", label: "День", value: dayOfWeek.toUpperCase() },
+    { icon: "map-pin", label: "Место", value: "POIDEM POZHREM" },
+    { icon: "shield-check", label: "Возраст", value: "18+" },
   ]
 
   return (
-    <div className="section-py">
-      <div className="neon-card grid grid-cols-2 gap-y-4 rounded-card border border-border py-5 sm:grid-cols-4 lg:py-8">
-      {items.map((item, i) => (
-          <div
-            key={item.label}
-            className={`flex flex-col items-center gap-1 px-2 text-center lg:gap-2 ${
-              i % 2 === 1 ? "border-l border-border" : ""
-            } ${i >= 2 ? "border-t border-border sm:border-t-0 pt-2 " : ""} ${
-              i > 0 ? "sm:border-l sm:border-border" : ""
-            }`}
-          >
-            <AppIcon name={item.icon} className="h-5 w-5 text-accent lg:h-8 lg:w-8" strokeWidth={1.5} />
-            <span className="text-[10px] uppercase tracking-wide text-text-secondary lg:text-sm">
-              {item.label}
-            </span>
-            <span className="font-display font-bold text-xs uppercase text-text-primary lg:text-xl">
-              {item.value}
-            </span>
-          </div>
-        ))}
+    <Section className="pt-0">
+      <div className="relative isolate overflow-hidden rounded-card border border-white/10 bg-[#080808] p-3 sm:p-4">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:38px_38px]"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent"
+        />
+
+        <div className="relative z-10 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+          {items.map((item) => (
+            <div
+              key={item.label}
+              className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-gradient-to-br from-white/[0.055] via-white/[0.025] to-transparent p-3.5 sm:p-4 lg:p-5"
+            >
+              <div className="flex items-center gap-2">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-accent/90 sm:h-8 sm:w-8">
+                  <AppIcon name={item.icon} className="h-3.5 w-3.5 lg:h-4 lg:w-4" strokeWidth={1.75} />
+                </span>
+                <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/40 sm:text-[10px]">
+                  {item.label}
+                </span>
+              </div>
+
+              <p
+                className={`mt-3 font-display font-extrabold uppercase leading-tight text-white ${
+                  item.label === "Место"
+                    ? "text-[12px] sm:text-[13px] lg:text-base"
+                    : "text-base sm:text-lg lg:text-xl"
+                }`}
+              >
+                {item.value}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </Section>
   )
 }

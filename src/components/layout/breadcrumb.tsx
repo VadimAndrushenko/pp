@@ -20,7 +20,7 @@ export function Breadcrumb({ items = [] }: { items?: BreadcrumbItem[] }) {
         >
           <Link
             href="/"
-            className="group inline-flex items-center gap-1 text-text-secondary transition-all duration-300 hover:text-accent hover:drop-shadow-accent hover:scale-105"
+            className="group inline-flex items-center gap-1 text-white/65 transition-all duration-300 hover:text-accent hover:drop-shadow-accent hover:scale-105"
           >
             <ArrowLeft className="w-4 aspect-square shrink-0 transition-all duration-300 group-hover:-translate-x-1" />
             <span className="relative">
@@ -32,13 +32,13 @@ export function Breadcrumb({ items = [] }: { items?: BreadcrumbItem[] }) {
             const isLast = i === items.length - 1
             return (
               <span key={item.label} className="flex items-center gap-x-1.5">
-                <span className="text-text-muted">•</span>
+                <span className="text-white/45">•</span>
                 {isLast ? (
                   <span className="text-accent">{item.label}</span>
                 ) : (
                   <Link
                     href={item.href ?? '/'}
-                    className="group relative text-text-secondary transition-all duration-300 hover:text-accent hover:drop-shadow-accent hover:scale-105"
+                    className="group relative text-white/65 transition-all duration-300 hover:text-accent hover:drop-shadow-accent hover:scale-105"
                   >
                     <span className="relative">
                       {item.label}

@@ -5,6 +5,8 @@ import Image from "next/image"
 import type { GalleryPhoto } from "@/types"
 import { Card } from "@/components/ui/card"
 import { Lightbox } from "@/components/ui/lightbox"
+import { Section } from "@/components/ui/section"
+import { SectionHeading } from "@/components/ui/section-heading"
 
 interface AlbumGroup {
   dateKey: string
@@ -41,8 +43,8 @@ function PhotoThumb({ photo, onOpen }: { photo: GalleryPhoto; onOpen: () => void
           className="object-cover object-center"
         />
       </div>
-      <div className="border-t border-border bg-surface p-3">
-        <p className="font-display uppercase leading-tight text-text-primary">{photo.title}</p>
+      <div className="border-t border-border-soft bg-surface p-3">
+        <p className="font-display uppercase leading-tight text-white">{photo.title}</p>
       </div>
     </Card>
   )
@@ -75,21 +77,21 @@ export function PhotoAlbums({ photos }: { photos: GalleryPhoto[] }) {
   }, [albums])
 
   return (
-    <section id="photos" className="section-py">
-      <h2 className="section-heading font-display font-bold uppercase text-text-primary mb-2">
-        Фото отчёты
-      </h2>
-      <p className="text-sm font-display uppercase tracking-wider mb-6 mt-2 text-accent">
-        Все фото с наших мероприятий
-      </p>
+    <Section id="photos" className="scroll-mt-24">
+      <SectionHeading
+        eyebrow="архив мероприятий"
+        title="Фото"
+        accent="отчёты"
+        description="Все фотографии с наших событий — по датам и альбомам."
+      />
 
       <div className="flex flex-col gap-10">
         {albums.map((album) => (
           <div key={album.dateKey} id={`album-${album.dateKey}`}>
-            <h3 className="section-heading font-display font-bold uppercase text-text-primary mb-6">
+            <h3 className="mb-6 font-display text-2xl font-bold uppercase tracking-tight text-white sm:text-3xl">
               {album.dateLabel}
             </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {album.photos.map((photo, index) => (
                 <PhotoThumb
                   key={photo.id}
@@ -113,6 +115,6 @@ export function PhotoAlbums({ photos }: { photos: GalleryPhoto[] }) {
           onClose={() => setActiveAlbum(null)}
         />
       )}
-    </section>
+    </Section>
   )
 }

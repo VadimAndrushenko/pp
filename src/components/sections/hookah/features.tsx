@@ -1,4 +1,6 @@
-import { Card } from "@/components/ui/card"
+import { FeatureCard } from "@/components/ui/feature-card"
+import { Section } from "@/components/ui/section"
+import { SectionHeading } from "@/components/ui/section-heading"
 import { Gem, Leaf, Snowflake, Clock, RefreshCw, ShieldCheck, type LucideIcon } from "lucide-react"
 
 interface Feature {
@@ -18,22 +20,24 @@ const features: Feature[] = [
 
 export function HookahFeatures() {
   return (
-    <section className="section-py">
-      <h2 className="section-heading font-display font-bold uppercase tracking-tight text-text-primary mb-6 lg:mb-10 max-sm:mb-4">
-        Почему у нас лучшие кальяны?
-      </h2>
-      <div className="grid grid-cols-3 lg:grid-cols-6 max-md:grid-cols-2 gap-3 lg:gap-4 max-sm:gap-2">
-        {features.map((feature, i) => {
-          const Icon = feature.icon
-          return (
-            <Card key={i} className="flex flex-col items-center text-center gap-2 lg:gap-3 p-4 lg:p-6 max-sm:gap-1 max-sm:p-3">
-              <Icon className="w-16 h-16 max-sm:w-10 max-sm:h-10 text-accent"  strokeWidth={1.5} />
-              <h3 className="text-2xl font-display uppercase text-text-primary leading-tight max-sm:text-base">{feature.title}</h3>
-              <p className="text-lg text-text-secondary leading-tight max-sm:text-xs">{feature.description}</p>
-            </Card>
-          )
-        })}
+    <Section className="pt-0">
+      <SectionHeading
+        eyebrow="наши принципы"
+        title="Почему у нас"
+        accent="лучшие кальяны"
+        className="mb-5 lg:mb-6"
+      />
+
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4">
+        {features.map((feature) => (
+          <FeatureCard
+            key={feature.title}
+            icon={<feature.icon className="h-5 w-5" strokeWidth={1.75} />}
+            title={feature.title}
+            description={feature.description}
+          />
+        ))}
       </div>
-    </section>
+    </Section>
   )
 }

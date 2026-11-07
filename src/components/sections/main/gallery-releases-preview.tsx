@@ -4,6 +4,8 @@ import Link from "next/link"
 import Slider from "@/components/ui/Slider"
 import { ArrowRight, Play, Calendar } from "lucide-react"
 import type { GalleryReleaseItem } from "@/lib/transformData/galleryReleasesTransform"
+import { Section } from "@/components/ui/section"
+import { SectionHeading } from "@/components/ui/section-heading"
 
 interface GalleryReleasesPreviewProps {
   title?: string
@@ -25,21 +27,22 @@ export function GalleryReleasesPreview({
   linkLabel = "Смотреть всё",
 }: GalleryReleasesPreviewProps) {
   return (
-    <section className="section-py">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="section-heading font-display font-bold uppercase tracking-tight text-text-primary">
-          {title}
-        </h2>
-        {linkHref && (
-          <Link
-            href={linkHref}
-            className="text-xs font-display uppercase tracking-wider flex items-center gap-1 link-underline shrink-0 text-accent"
-          >
-            {linkLabel}
-            <ArrowRight className="w-3 h-3" />
-          </Link>
-        )}
-      </div>
+    <Section className="pt-0">
+      <SectionHeading
+        title={title}
+        action={
+          linkHref ? (
+            <Link
+              href={linkHref}
+              className="link-underline inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-display text-xs uppercase tracking-wider text-accent"
+            >
+              {linkLabel}
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          ) : undefined
+        }
+        className="mb-5 lg:mb-6"
+      />
 
       <Slider cols={{ base: 1, [410]: 2, sm: 2, md: 3, lg: 4, xl: 5 }} gap="1rem">
         {items.map((item) => {
@@ -63,10 +66,10 @@ export function GalleryReleasesPreview({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
 
                 <div className="absolute top-2 left-2 bg-black/80 rounded-md px-2 py-1.5 text-center min-w-[44px]">
-                  <div className="text-base font-display font-bold leading-none text-text-primary">
+                  <div className="text-base font-display font-bold leading-none text-white">
                     {day}
                   </div>
-                  <div className="text-[9px] uppercase tracking-wide text-text-muted mt-0.5">
+                  <div className="text-[9px] uppercase tracking-wide text-white/45 mt-0.5">
                     {month}
                   </div>
                 </div>
@@ -81,11 +84,11 @@ export function GalleryReleasesPreview({
               </div>
 
               <div className="pt-3 pb-3 px-2 text-center">
-                <h3 className="text-sm font-display font-bold uppercase leading-snug text-text-primary line-clamp-2 min-h-[2.2em]">
+                <h3 className="text-sm font-display font-bold uppercase leading-snug text-white line-clamp-2 min-h-[2.2em]">
                   {item.title}
                 </h3>
                 {item.dateLabel && (
-                  <div className="flex items-center justify-center gap-1 mt-1.5 text-xs text-text-muted uppercase tracking-wide">
+                  <div className="flex items-center justify-center gap-1 mt-1.5 text-xs text-white/45 uppercase tracking-wide">
                     <Calendar className="w-3 h-3 shrink-0" />
                     <span>{item.dateLabel}</span>
                   </div>
@@ -95,6 +98,6 @@ export function GalleryReleasesPreview({
           )
         })}
       </Slider>
-    </section>
+    </Section>
   )
 }

@@ -19,10 +19,10 @@ export function ServiceCard({ icon, title, description, href, className }: Servi
         strokeWidth={1.5}
       />
       <div className="flex-1 min-w-0">
-        <h3 className="text-sm font-display uppercase tracking-wider text-text-primary group-hover:text-accent transition-colors duration-200 mb-1">
+        <h3 className="text-sm font-display uppercase tracking-wider text-white group-hover:text-accent transition-colors duration-200 mb-1">
           {title}
         </h3>
-        <p className="text-xs text-text-secondary leading-relaxed">
+        <p className="text-xs text-white/55 leading-relaxed">
           {description}
         </p>
       </div>

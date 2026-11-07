@@ -1,35 +1,27 @@
-function BurstLines({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 120 120"
-      className={`${className} drop-shadow-accent-dim`}
-      fill="none"
-      aria-hidden="true"
-    >
-      <line x1="14" y1="30" x2="55" y2="22" className="stroke-accent" strokeWidth="5" strokeLinecap="round" />
-      <line x1="14" y1="45" x2="50" y2="41" className="stroke-accent" strokeWidth="2.5" strokeLinecap="round" />
-      <line x1="14" y1="60" x2="58" y2="60" className="stroke-accent" strokeWidth="5" strokeLinecap="round" />
-      <line x1="14" y1="75" x2="50" y2="79" className="stroke-accent" strokeWidth="2.5" strokeLinecap="round" />
-      <line x1="14" y1="90" x2="55" y2="98" className="stroke-accent" strokeWidth="5" strokeLinecap="round" />
-    </svg>
-  )
-}
+import { Clock, MapPin, Phone } from "lucide-react"
+import { PageHero } from "@/components/ui/page-hero"
+import { getSiteSettings } from "@/lib/data/settings"
 
-export function ContactsHero() {
+export async function ContactsHero() {
+  const { links, workingHours } = await getSiteSettings()
+
   return (
-    <section className="section-py">
-      <div className="text-center">
-        <div className="mx-auto flex max-w-3xl items-center justify-center gap-4 max-sm:gap-2">
-          <BurstLines className="h-[120px] w-[120px] shrink-0 scale-x-[-1] max-lg:h-20 max-lg:w-20 max-sm:h-16 max-sm:w-16" />
-          <h1 className="font-display font-extrabold uppercase text-8xl text-text-primary max-lg:text-7xl max-sm:text-5xl">
-            КОНТАКТЫ
-          </h1>
-          <BurstLines className="h-[120px] w-[120px] shrink-0 max-lg:h-20 max-lg:w-20 max-sm:h-16 max-sm:w-16" />
-        </div>
-        <p className="mt-2 font-display font-bold uppercase text-5xl text-accent max-lg:text-4xl max-sm:text-2xl">
-          МЫ ВСЕГДА НА СВЯЗИ!
-        </p>
-      </div>
-    </section>
+    <PageHero
+      breadcrumb={[{ label: "Контакты" }]}
+      eyebrow="на связи 24/7"
+      title="Контакты"
+      accent="POIDEM POZHREM"
+      description="Позвоните, напишите в мессенджер или просто приходите в гости. Мы работаем круглосуточно и всегда рады помочь."
+      facts={[
+        { icon: <Clock className="h-4 w-4" strokeWidth={1.75} />, label: "Работаем", value: workingHours.daily.hours },
+        { icon: <MapPin className="h-4 w-4" strokeWidth={1.75} />, label: "Адрес", value: "Holiday Center, 2 этаж" },
+        { icon: <Phone className="h-4 w-4" strokeWidth={1.75} />, label: "Телефон", value: links.phone },
+      ]}
+      media={{
+        src: "/images/contacts/facade.webp",
+        alt: "Ресторан POIDEM POZHREM в Holiday Center",
+        priority: true,
+      }}
+    />
   )
 }

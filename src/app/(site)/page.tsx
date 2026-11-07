@@ -10,7 +10,6 @@ import { site } from "@/config/site"
 import { getHomeContent } from "@/lib/payload/homeContent"
 import { getEvents } from "@/lib/payload/events"
 import { getGalleryReports, getGalleryVideos } from "@/lib/payload/gallery"
-import { getSiteSettings } from "@/lib/data/settings"
 import { transformEvents, sortEventsByStart } from "@/lib/transformData/eventsTransform"
 import { selectGalleryReleases } from "@/lib/transformData/galleryReleasesTransform"
 import { transformHomeContent } from "@/lib/transformData/homeContentTransform"
@@ -30,8 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [settings, eventsData, reportsData, videosData, homeData] = await Promise.all([
-    getSiteSettings(),
+  const [eventsData, reportsData, videosData, homeData] = await Promise.all([
     getEvents().then(transformEvents),
     getGalleryReports(),
     getGalleryVideos(),
@@ -50,10 +48,16 @@ export default async function HomePage() {
 
   return (
     <>
-      <HeroSection site={settings.site} hero={homeData.hero} />
+      <HeroSection hero={homeData.hero} />
       <QuickNav items={homeData.quickNav} />
       <RestaurantVideo />
-      <EventsPreview events={events} cardVariant="cell" title={sectionTitles.events} />
+      <EventsPreview
+        events={events}
+        cardVariant="cell"
+        title={sectionTitles.events}
+        linkHref="/events"
+        linkLabel="Смотреть всё"
+      />
       <GalleryReleasesPreview
         title={sectionTitles.gallery}
         items={releases}

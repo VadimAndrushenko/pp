@@ -58,12 +58,12 @@ const DEFAULT_CHECKOUT_FORM: CheckoutForm = {
 const CHECKOUT_STORAGE_KEY = "pp-checkout"
 
 const FIELD_CLS =
-  "w-full px-4 py-3.5 rounded-xl bg-bg/70 border border-border/50 text-base text-text-primary placeholder:text-text-muted outline-none transition-all duration-300 focus:border-accent focus:shadow-[0_0_14px_color-mix(in_srgb,var(--color-accent)_25%,transparent)]"
+  "w-full px-4 py-3.5 rounded-xl bg-bg/70 border border-border-soft/50 text-base text-white placeholder:text-white/45 outline-none transition-all duration-300 focus:border-accent focus:shadow-[0_0_14px_color-mix(in_srgb,var(--color-accent)_25%,transparent)]"
 
-const LABEL_CLS = "block font-display uppercase tracking-wider text-sm text-text-secondary mb-2"
+const LABEL_CLS = "block font-display uppercase tracking-wider text-sm text-white/65 mb-2"
 
 const ICON_BTN_CLS =
-  "flex items-center justify-center w-9 h-9 rounded-full border border-border/50 text-text-secondary transition-all duration-200 hover:text-accent hover:border-accent hover:shadow-[0_0_12px_color-mix(in_srgb,var(--color-accent)_35%,transparent)]"
+  "flex items-center justify-center w-9 h-9 rounded-full border border-border-soft/50 text-white/65 transition-all duration-200 hover:text-accent hover:border-accent hover:shadow-[0_0_12px_color-mix(in_srgb,var(--color-accent)_35%,transparent)]"
 
 interface AllDish {
   key: string
@@ -112,7 +112,7 @@ const SearchResultCard = memo(function SearchResultCard({
   const outOfStock = !!dish.outOfStock
   return (
     <div
-      className={`relative rounded-card border border-border/30 transition-colors duration-300 ${
+      className={`relative rounded-card border border-border-soft/30 transition-colors duration-300 ${
         outOfStock ? "bg-black/55" : "bg-bg/60 hover:border-accent/50"
       }`}
     >
@@ -131,8 +131,8 @@ const SearchResultCard = memo(function SearchResultCard({
             <span
               className={`font-display uppercase tracking-wide text-sm leading-snug break-words ${
                 outOfStock
-                  ? "text-text-muted"
-                  : "text-text-primary"
+                  ? "text-white/45"
+                  : "text-white"
               }`}
             >
               {dish.name}
@@ -148,7 +148,7 @@ const SearchResultCard = memo(function SearchResultCard({
             <span className="px-1.5 py-0.5 rounded-sm text-[9px] font-display uppercase tracking-wider bg-accent/15 text-accent border border-accent/30">
               {menuGroup}
             </span>
-            <span className="text-xs text-text-muted truncate">{sectionTitle}</span>
+            <span className="text-xs text-white/45 truncate">{sectionTitle}</span>
             {dish.weight && (
               <span className="text-xs text-accent font-display uppercase tracking-wider">
                 {dish.weight}
@@ -172,12 +172,12 @@ const SearchResultCard = memo(function SearchResultCard({
         </button>
         <div className="flex flex-col items-end gap-1.5 shrink-0">
           {prices.hasDiscount && (
-            <span className="font-display text-xs text-text-muted/70 line-through whitespace-nowrap">
+            <span className="font-display text-xs text-white/45 line-through whitespace-nowrap">
               {prices.original.toLocaleString("de-DE")} VND
             </span>
           )}
           <span className="font-display text-base whitespace-nowrap">
-            <span className="text-text-primary">{prices.final.toLocaleString("de-DE")}</span>{" "}
+            <span className="text-white">{prices.final.toLocaleString("de-DE")}</span>{" "}
             <span className="text-accent text-xs">VND</span>
           </span>
           <div className="w-32 max-sm:w-28">
@@ -186,13 +186,13 @@ const SearchResultCard = memo(function SearchResultCard({
         </div>
       </div>
       {expanded && (
-        <div className="animate-fade-up px-3.5 pb-3.5 space-y-2 border-t border-border/20 mt-3 pt-3 text-sm leading-relaxed">
+        <div className="animate-fade-up px-3.5 pb-3.5 space-y-2 border-t border-border-soft/20 mt-3 pt-3 text-sm leading-relaxed">
           {dish.description && (
             <p>
               <span className="font-display uppercase tracking-wider text-accent text-xs">
                 Описание:{" "}
               </span>
-              <span className="text-text-muted text-sm">{dish.description}</span>
+              <span className="text-white/45 text-sm">{dish.description}</span>
             </p>
           )}
           {dish.subtitle && (
@@ -200,7 +200,7 @@ const SearchResultCard = memo(function SearchResultCard({
               <span className="font-display uppercase tracking-wider text-accent text-xs">
                 На выбор:{" "}
               </span>
-              <span className="text-text-muted text-sm">{dish.subtitle}</span>
+              <span className="text-white/45 text-sm">{dish.subtitle}</span>
             </p>
           )}
           {dish.base && (
@@ -208,7 +208,7 @@ const SearchResultCard = memo(function SearchResultCard({
               <span className="font-display uppercase tracking-wider text-accent text-xs">
                 Основа на выбор:{" "}
               </span>
-              <span className="text-text-muted text-sm">{dish.base}</span>
+              <span className="text-white/45 text-sm">{dish.base}</span>
             </p>
           )}
           {dish.composition && (
@@ -216,7 +216,7 @@ const SearchResultCard = memo(function SearchResultCard({
               <span className="font-display uppercase tracking-wider text-accent text-xs">
                 Состав:{" "}
               </span>
-              <span className="text-text-muted text-sm">{dish.composition}</span>
+              <span className="text-white/45 text-sm">{dish.composition}</span>
             </p>
           )}
         </div>
@@ -269,12 +269,12 @@ function CartSearch({
 
   return (
     <>
-      <div className="px-5 py-4 border-b border-border/30 space-y-3">
+      <div className="px-5 py-4 border-b border-border-soft/30 space-y-3">
         <div className="flex items-center gap-2">
           <button
             onClick={onBack}
             aria-label="Выйти из поиска"
-            className="flex items-center justify-center w-9 h-9 shrink-0 rounded-full border border-border/50 text-text-secondary transition-all duration-200 hover:text-accent hover:border-accent hover:shadow-[0_0_12px_color-mix(in_srgb,var(--color-accent)_35%,transparent)]"
+            className="flex items-center justify-center w-9 h-9 shrink-0 rounded-full border border-border-soft/50 text-white/65 transition-all duration-200 hover:text-accent hover:border-accent hover:shadow-[0_0_12px_color-mix(in_srgb,var(--color-accent)_35%,transparent)]"
           >
             <ArrowLeft className="w-4 h-4" strokeWidth={2.2} />
           </button>
@@ -285,13 +285,13 @@ function CartSearch({
               value={query}
               onChange={(e) => onQueryChange(e.target.value)}
               placeholder="Поиск по названию, описанию, составу…"
-              className="w-full py-2.5 pl-10 pr-10 rounded-full bg-bg/70 border border-accent/40 text-sm text-text-primary placeholder:text-text-muted outline-none transition-all duration-300 focus:border-accent focus:shadow-[0_0_16px_color-mix(in_srgb,var(--color-accent)_35%,transparent)]"
+              className="w-full py-2.5 pl-10 pr-10 rounded-full bg-bg/70 border border-accent/40 text-sm text-white placeholder:text-white/45 outline-none transition-all duration-300 focus:border-accent focus:shadow-[0_0_16px_color-mix(in_srgb,var(--color-accent)_35%,transparent)]"
             />
             {query && (
               <button
                 onClick={() => onQueryChange("")}
                 aria-label="Очистить поиск"
-                className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-6 h-6 rounded-full text-text-muted hover:text-accent transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-6 h-6 rounded-full text-white/45 hover:text-accent transition-colors"
               >
                 <X className="w-3.5 h-3.5" strokeWidth={2.4} />
               </button>
@@ -306,7 +306,7 @@ function CartSearch({
               className={`shrink-0 px-3 py-1.5 rounded-full font-display uppercase tracking-wider text-xs border transition-all duration-200 ${
                 badge === filter.value
                   ? "bg-accent border-accent text-black shadow-[0_0_14px_color-mix(in_srgb,var(--color-accent)_50%,transparent)]"
-                  : "border-border/50 text-text-secondary hover:text-accent hover:border-accent"
+                  : "border-border-soft/50 text-white/65 hover:text-accent hover:border-accent"
               }`}
             >
               {filter.label}
@@ -317,14 +317,14 @@ function CartSearch({
       <div className="flex-1 overflow-y-auto px-4 py-4">
         {results.length === 0 ? (
           <div className="animate-fade-up flex flex-col items-center justify-center gap-3 py-14 text-center">
-            <Search className="w-10 h-10 text-text-muted/40" strokeWidth={1.4} />
-            <p className="text-sm text-text-muted">
+            <Search className="w-10 h-10 text-white/45" strokeWidth={1.4} />
+            <p className="text-sm text-white/45">
               Ничего не найдено — попробуйте изменить запрос или фильтр
             </p>
           </div>
         ) : (
           <div className="space-y-2.5">
-            <p className="text-xs text-text-muted font-display uppercase tracking-wider px-1">
+            <p className="text-xs text-white/45 font-display uppercase tracking-wider px-1">
               Найдено: {results.length}
             </p>
             {shown.map(({ key, dish, menuGroup, sectionTitle }, i) => (
@@ -564,7 +564,7 @@ export function CartDrawer() {
         <aside
           id="cart-drawer"
           data-open={isOpen}
-          className={`fixed top-0 right-0 bottom-0 z-[65] flex flex-col w-full max-w-[516px] max-sm:max-w-full bg-surface border-l border-border/40 shadow-[0_0_60px_rgba(0,0,0,0.7)] overscroll-contain transition-transform duration-300 ease-out ${
+          className={`fixed top-0 right-0 bottom-0 z-[65] flex flex-col w-full max-w-[516px] max-sm:max-w-full bg-surface border-l border-border-soft/40 shadow-[0_0_60px_rgba(0,0,0,0.7)] overscroll-contain transition-transform duration-300 ease-out ${
             isOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
@@ -584,7 +584,7 @@ export function CartDrawer() {
               />
             ) : (
               <>
-                <div className="px-5 py-4 border-b border-border/30">
+                <div className="px-5 py-4 border-b border-border-soft/30">
                   {historyOpen ? (
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
@@ -598,7 +598,7 @@ export function CartDrawer() {
                         >
                           <ArrowLeft className="w-4 h-4" strokeWidth={2.2} />
                         </button>
-                        <h2 className="font-display uppercase tracking-widest text-2xl font-bold text-text-primary">
+                        <h2 className="font-display uppercase tracking-widest text-2xl font-bold text-white">
                           Мои заказы
                         </h2>
                       </div>
@@ -612,7 +612,7 @@ export function CartDrawer() {
                         <button onClick={() => setStep("cart")} aria-label="Назад к корзине" className={ICON_BTN_CLS}>
                           <ArrowLeft className="w-4 h-4" strokeWidth={2.2} />
                         </button>
-                        <h2 className="font-display uppercase tracking-widest text-2xl font-bold text-text-primary">
+                        <h2 className="font-display uppercase tracking-widest text-2xl font-bold text-white">
                           Оформление
                         </h2>
                       </div>
@@ -626,7 +626,7 @@ export function CartDrawer() {
                         <span className="animate-scale-pop flex items-center justify-center w-10 h-10 rounded-full bg-success/15 border border-success/50 shadow-[0_0_16px_rgba(62,207,110,0.35)]">
                           <Check className="w-5 h-5 text-success" strokeWidth={2.4} />
                         </span>
-                        <h2 className="font-display uppercase tracking-widest text-2xl font-bold text-text-primary">
+                        <h2 className="font-display uppercase tracking-widest text-2xl font-bold text-white">
                           Готово
                         </h2>
                       </div>
@@ -641,11 +641,11 @@ export function CartDrawer() {
                           <ShoppingBag className="w-5 h-5 max-sm:w-4 max-sm:h-4 text-accent" />
                         </span>
                         <div className="min-w-0">
-                          <h2 className="font-display uppercase tracking-widest text-xl max-sm:text-lg font-bold text-text-primary truncate">
+                          <h2 className="font-display uppercase tracking-widest text-xl max-sm:text-lg font-bold text-white truncate">
                             Корзина
                           </h2>
                           {totalCount > 0 && (
-                            <p className="text-xs text-text-muted font-display uppercase tracking-wider truncate">
+                            <p className="text-xs text-white/45 font-display uppercase tracking-wider truncate">
                               {totalCount} {totalCount === 1 ? "блюдо" : totalCount < 5 ? "блюда" : "блюд"}
                             </p>
                           )}
@@ -658,7 +658,7 @@ export function CartDrawer() {
                             setSearchOpen(false)
                           }}
                           aria-label="Мои заказы"
-                          className="flex items-center justify-center gap-1.5 h-9 rounded-full border border-border/50 text-text-secondary transition-all duration-200 hover:text-accent hover:border-accent hover:shadow-[0_0_12px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] px-3 max-sm:px-2 max-sm:gap-1"
+                          className="flex items-center justify-center gap-1.5 h-9 rounded-full border border-border-soft/50 text-white/65 transition-all duration-200 hover:text-accent hover:border-accent hover:shadow-[0_0_12px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] px-3 max-sm:px-2 max-sm:gap-1"
                         >
                           <Clock className="w-3.5 h-3.5 shrink-0" strokeWidth={2.2} />
                           <span className="font-display uppercase tracking-wider text-xs max-sm:text-[11px] whitespace-nowrap">
@@ -668,14 +668,14 @@ export function CartDrawer() {
                         <button
                           onClick={() => setSearchOpen(true)}
                           aria-label="Поиск блюд"
-                          className="flex items-center justify-center w-9 h-9 max-sm:w-8 max-sm:h-8 rounded-full border border-border/50 text-text-secondary transition-all duration-200 hover:text-accent hover:border-accent hover:shadow-[0_0_12px_color-mix(in_srgb,var(--color-accent)_35%,transparent)]"
+                          className="flex items-center justify-center w-9 h-9 max-sm:w-8 max-sm:h-8 rounded-full border border-border-soft/50 text-white/65 transition-all duration-200 hover:text-accent hover:border-accent hover:shadow-[0_0_12px_color-mix(in_srgb,var(--color-accent)_35%,transparent)]"
                         >
                           <Search className="w-4 h-4" strokeWidth={2.2} />
                         </button>
                         <button
                           onClick={handleClose}
                           aria-label="Закрыть корзину"
-                          className="flex items-center justify-center w-9 h-9 max-sm:w-8 max-sm:h-8 rounded-full border border-border/50 text-text-secondary transition-all duration-200 hover:text-accent hover:border-accent hover:rotate-90"
+                          className="flex items-center justify-center w-9 h-9 max-sm:w-8 max-sm:h-8 rounded-full border border-border-soft/50 text-white/65 transition-all duration-200 hover:text-accent hover:border-accent hover:rotate-90"
                         >
                           <X className="w-4 h-4" strokeWidth={2.2} />
                         </button>
@@ -688,23 +688,23 @@ export function CartDrawer() {
                   <div className="animate-fade-in flex-1 overflow-y-auto px-4 py-4 space-y-3">
                     {orders.length === 0 ? (
                       <div className="animate-fade-up flex flex-col items-center justify-center gap-3 py-14 text-center">
-                        <Clock className="w-10 h-10 text-text-muted/40" strokeWidth={1.4} />
-                        <p className="text-sm text-text-muted">Заказов пока не было</p>
+                        <Clock className="w-10 h-10 text-white/45" strokeWidth={1.4} />
+                        <p className="text-sm text-white/45">Заказов пока не было</p>
                       </div>
                     ) : (
                       <>
                         {orders.map((order, i) => (
                           <div
                             key={order.id}
-                            className="animate-fade-up rounded-card bg-bg/60 border border-border/30 p-4"
+                            className="animate-fade-up rounded-card bg-bg/60 border border-border-soft/30 p-4"
                             style={{ animationDelay: `${Math.min(i, 8) * 45}ms` }}
                           >
                             <div className="flex items-center justify-between gap-3 mb-2.5">
-                              <span className="text-xs text-text-muted font-display uppercase tracking-wider">
+                              <span className="text-xs text-white/45 font-display uppercase tracking-wider">
                                 {formatOrderDate(order.createdAt)}
                               </span>
                               <span className="font-display text-base whitespace-nowrap">
-                                <span className="text-text-primary">{order.total.toLocaleString("de-DE")}</span>{" "}
+                                <span className="text-white">{order.total.toLocaleString("de-DE")}</span>{" "}
                                 <span className="text-accent text-xs">VND</span>
                               </span>
                             </div>
@@ -714,11 +714,11 @@ export function CartDrawer() {
                                   key={`${order.id}-${idx}`}
                                   className="flex items-baseline gap-2 text-sm"
                                 >
-                                  <span className="text-text-muted truncate min-w-0">{item.name}</span>
+                                  <span className="text-white/45 truncate min-w-0">{item.name}</span>
                                   <span className="shrink-0 text-accent font-display whitespace-nowrap">
                                     ×{item.quantity}
                                   </span>
-                                  <span className="ml-auto shrink-0 font-display whitespace-nowrap text-text-primary text-xs">
+                                  <span className="ml-auto shrink-0 font-display whitespace-nowrap text-white text-xs">
                                     {(item.price * item.quantity).toLocaleString("de-DE")}
                                   </span>
                                 </li>
@@ -737,7 +737,7 @@ export function CartDrawer() {
                           className={`w-full py-2.5 rounded-xl border text-xs font-display uppercase tracking-wider transition-colors duration-200 ${
                             confirmClear
                               ? "border-neon-red/60 bg-neon-red/10 text-neon-red"
-                              : "border-border/50 text-text-muted hover:text-neon-red hover:border-neon-red/50"
+                              : "border-border-soft/50 text-white/45 hover:text-neon-red hover:border-neon-red/50"
                           }`}
                         >
                           {confirmClear ? "Точно очистить историю?" : "Очистить историю"}
@@ -751,17 +751,17 @@ export function CartDrawer() {
                       <Check className="w-12 h-12 text-success" strokeWidth={2.6} />
                     </div>
                     <div>
-                      <h3 className="font-display uppercase tracking-widest text-2xl font-bold text-text-primary mb-1.5">
+                      <h3 className="font-display uppercase tracking-widest text-2xl font-bold text-white mb-1.5">
                         Заказ оформлен!
                       </h3>
                       <p className="font-display uppercase tracking-wider text-base text-accent mb-2">
                         Ожидайте подтверждения
                       </p>
-                      <p className="text-sm text-text-muted leading-relaxed">
+                      <p className="text-sm text-white/45 leading-relaxed">
                         Менеджер проверит наличие блюд, итоговую стоимость и точное время доставки
                         и свяжется с вами.
                       </p>
-                      <p className="text-sm text-text-muted leading-relaxed mt-2">
+                      <p className="text-sm text-white/45 leading-relaxed mt-2">
                         Обычно это занимает 5–15 минут.
                       </p>
                     </div>
@@ -774,7 +774,7 @@ export function CartDrawer() {
                             className={`flex flex-col items-center gap-1.5 py-3 rounded-xl border transition-all duration-200 ${
                               form.contact === id
                                 ? "bg-accent/10 border-accent text-accent shadow-[0_0_14px_color-mix(in_srgb,var(--color-accent)_25%,transparent)]"
-                                : "border-border/50 text-text-secondary hover:text-accent hover:border-accent"
+                                : "border-border-soft/50 text-white/65 hover:text-accent hover:border-accent"
                             }`}
                           >
                             <Icon className="w-5 h-5" strokeWidth={1.8} />
@@ -847,7 +847,7 @@ export function CartDrawer() {
                           />
                         </div>
                         {mapNotice && (
-                          <p className="mt-1.5 text-sm text-text-muted animate-fade-up">
+                          <p className="mt-1.5 text-sm text-white/45 animate-fade-up">
                             Пока в разработке
                           </p>
                         )}
@@ -877,7 +877,7 @@ export function CartDrawer() {
                               className={`flex flex-col items-center gap-2 py-4 rounded-xl border transition-all duration-200 ${
                                 form.contact === id
                                   ? "bg-accent/10 border-accent text-accent shadow-[0_0_14px_color-mix(in_srgb,var(--color-accent)_25%,transparent)]"
-                                  : "border-border/50 text-text-secondary hover:text-accent hover:border-accent"
+                                  : "border-border-soft/50 text-white/65 hover:text-accent hover:border-accent"
                               }`}
                             >
                               <Icon className="w-6 h-6" strokeWidth={1.8} />
@@ -919,7 +919,7 @@ export function CartDrawer() {
                                   Номер должен начинаться с кода страны: +84, +7, +998…
                                 </p>
                               ) : (
-                                <p className="mt-1.5 text-sm text-text-muted">
+                                <p className="mt-1.5 text-sm text-white/45">
                                   Укажите номер с кодом страны: +84, +7, +998…
                                 </p>
                               )}
@@ -928,8 +928,8 @@ export function CartDrawer() {
                         </div>
                       </div>
 
-                      <div className="rounded-xl border border-border/40 bg-bg/40 p-4">
-                        <p className="font-display uppercase tracking-widest text-sm text-text-secondary mb-3">
+                      <div className="rounded-xl border border-border-soft/40 bg-bg/40 p-4">
+                        <p className="font-display uppercase tracking-widest text-sm text-white/65 mb-3">
                           Состав заказа
                         </p>
                         <ul className="space-y-2">
@@ -939,7 +939,7 @@ export function CartDrawer() {
                               <li key={item.key} className="space-y-1.5">
                                 <div className="flex items-baseline gap-2 text-base">
                                   <span
-                                    className="truncate min-w-0 text-text-muted"
+                                    className="truncate min-w-0 text-white/45"
                                   >
                                     {item.dish.name}
                                   </span>
@@ -947,7 +947,7 @@ export function CartDrawer() {
                                     ×{item.quantity}
                                   </span>
                                   <span className="font-display whitespace-nowrap shrink-0 ml-auto">
-                                    <span className="text-text-primary">
+                                    <span className="text-white">
                                       {(prices.final * item.quantity).toLocaleString("de-DE")}
                                     </span>{" "}
                                     <span className="text-accent text-sm">VND</span>
@@ -960,35 +960,35 @@ export function CartDrawer() {
                             )
                           })}
                         </ul>
-                        <div className="mt-4 pt-4 border-t border-border/30 space-y-2">
+                        <div className="mt-4 pt-4 border-t border-border-soft/30 space-y-2">
                           <div className="flex justify-between text-base">
-                            <span className="text-text-muted">Доставка</span>
+                            <span className="text-white/45">Доставка</span>
                             {freeDelivery ? (
                               <span className="font-display text-success">Бесплатно</span>
                             ) : (
                               <span className="font-display whitespace-nowrap">
-                                <span className="text-text-primary">{deliveryFee.toLocaleString("de-DE")}</span>{" "}
+                                <span className="text-white">{deliveryFee.toLocaleString("de-DE")}</span>{" "}
                                 <span className="text-accent text-sm">VND</span>
                               </span>
                             )}
                           </div>
                           <div className="flex justify-between text-base">
-                            <span className="text-text-muted">Время доставки</span>
-                            <span className="font-display text-text-secondary whitespace-nowrap">
+                            <span className="text-white/45">Время доставки</span>
+                            <span className="font-display text-white/65 whitespace-nowrap">
                               ~{DELIVERY_ETA}
                             </span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="font-display uppercase tracking-widest text-base text-text-secondary">
+                            <span className="font-display uppercase tracking-widest text-base text-white/65">
                               Итого
                             </span>
                             <span className="font-display text-2xl font-bold whitespace-nowrap">
-                              <span className="text-text-primary">{grandTotal.toLocaleString("de-DE")}</span>{" "}
+                              <span className="text-white">{grandTotal.toLocaleString("de-DE")}</span>{" "}
                               <span className="text-accent text-base">VND</span>
                             </span>
                           </div>
                           {!freeDelivery && (
-                            <p className="text-xs text-text-muted leading-relaxed">
+                            <p className="text-xs text-white/45 leading-relaxed">
                               При заказе от {FREE_DELIVERY_FROM.toLocaleString("de-DE")} VND доставка за
                               наш счёт
                             </p>
@@ -1004,7 +1004,7 @@ export function CartDrawer() {
                           <p className="font-display uppercase tracking-widest text-sm font-bold text-accent mb-1.5">
                             Важно!
                           </p>
-                          <p className="text-base text-text-primary leading-relaxed">
+                          <p className="text-base text-white leading-relaxed">
                             Наличие блюд, итоговую стоимость и точное время доставки менеджер
                             подтвердит после получения заказа.
                           </p>
@@ -1012,7 +1012,7 @@ export function CartDrawer() {
                       </div>
                      </div>
 
-                     <div className="px-5 py-4 border-t border-border/30 bg-bg/40">
+                     <div className="px-5 py-4 border-t border-border-soft/30 bg-bg/40">
                       {sendError && (
                         <p className="mb-3 rounded-xl border border-neon-red/50 bg-neon-red/10 px-4 py-3 text-sm text-neon-red">
                           Не удалось отправить заказ в Telegram. Попробуйте ещё раз.
@@ -1029,7 +1029,7 @@ export function CartDrawer() {
                       >
                         {sending ? "Отправляем..." : "Отправить заказ"}
                       </button>
-                      <p className="text-center text-xs text-text-muted mt-2.5">
+                      <p className="text-center text-xs text-white/45 mt-2.5">
                         Заказ будет отправлен оператору в {CONTACTS.find((c) => c.id === form.contact)?.label}
                       </p>
                     </div>
@@ -1040,10 +1040,10 @@ export function CartDrawer() {
                       <ShoppingBag className="w-9 h-9 text-accent/70" strokeWidth={1.4} />
                     </div>
                     <div>
-                      <h3 className="font-display uppercase tracking-widest text-lg text-text-primary mb-1">
+                      <h3 className="font-display uppercase tracking-widest text-lg text-white mb-1">
                         Корзина пуста
                       </h3>
-                      <p className="text-sm text-text-muted">
+                      <p className="text-sm text-white/45">
                         Выбирайте блюда из меню — нажимайте на плюс, и они появятся здесь. Или найдите блюдо через поиск
                       </p>
                     </div>
@@ -1057,13 +1057,13 @@ export function CartDrawer() {
                         return (
                           <div
                             key={item.key}
-                            className="animate-fade-up relative rounded-card bg-bg/60 border border-border/30 p-4 hover:border-accent/40 transition-colors duration-300"
+                            className="animate-fade-up relative rounded-card bg-bg/60 border border-border-soft/30 p-4 hover:border-accent/40 transition-colors duration-300"
                             style={{ animationDelay: `${Math.min(i, 8) * 45}ms` }}
                           >
                             <button
                               onClick={() => removeItem(item.key)}
                               aria-label={`Убрать ${item.dish.name}`}
-                              className="absolute top-3 right-3 flex items-center justify-center w-7 h-7 rounded-full text-text-muted transition-all duration-200 hover:text-neon-red hover:bg-neon-red/10"
+                              className="absolute top-3 right-3 flex items-center justify-center w-7 h-7 rounded-full text-white/45 transition-all duration-200 hover:text-neon-red hover:bg-neon-red/10"
                             >
                               <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
                             </button>
@@ -1076,8 +1076,8 @@ export function CartDrawer() {
                                 <span
                                   className={`font-display uppercase tracking-wide text-sm leading-snug ${
                                     item.dish.outOfStock
-                                      ? "text-text-muted"
-                                      : "text-text-primary"
+                                      ? "text-white/45"
+                                      : "text-white"
                                   }`}
                                 >
                                   {item.dish.name}
@@ -1116,16 +1116,16 @@ export function CartDrawer() {
                                 </span>
                               )}
                             </button>
-                            <div className="flex items-center justify-between mt-3 pt-3 border-t border-border/20">
+                            <div className="flex items-center justify-between mt-3 pt-3 border-t border-border-soft/20">
                               <AddToCartControl dish={item.dish} variant="stepper" />
                               <span className="flex flex-col items-end leading-tight">
                                 {prices.hasDiscount && (
-                                  <span className="font-display text-xs text-text-muted/70 line-through whitespace-nowrap">
+                                  <span className="font-display text-xs text-white/45 line-through whitespace-nowrap">
                                     {(prices.original * item.quantity).toLocaleString("de-DE")} VND
                                   </span>
                                 )}
                                 <span className="font-display text-lg whitespace-nowrap">
-                                  <span className="text-text-primary">
+                                  <span className="text-white">
                                     {(prices.final * item.quantity).toLocaleString("de-DE")}
                                   </span>{" "}
                                   <span className="text-accent text-sm">VND</span>
@@ -1133,13 +1133,13 @@ export function CartDrawer() {
                               </span>
                             </div>
                             {isExpanded && (
-                              <div className="animate-fade-up mt-3 pt-3 border-t border-border/20 space-y-2 text-sm leading-relaxed">
+                              <div className="animate-fade-up mt-3 pt-3 border-t border-border-soft/20 space-y-2 text-sm leading-relaxed">
                                 {item.dish.description && (
                                   <p>
                                     <span className="font-display uppercase tracking-wider text-accent text-sm">
                                       Описание:{" "}
                                     </span>
-                                    <span className="text-text-muted text-sm">{item.dish.description}</span>
+                                    <span className="text-white/45 text-sm">{item.dish.description}</span>
                                   </p>
                                 )}
                                 {item.dish.subtitle && (
@@ -1147,7 +1147,7 @@ export function CartDrawer() {
                                     <span className="font-display uppercase tracking-wider text-accent text-sm">
                                       На выбор:{" "}
                                     </span>
-                                    <span className="text-text-muted text-sm">{item.dish.subtitle}</span>
+                                    <span className="text-white/45 text-sm">{item.dish.subtitle}</span>
                                   </p>
                                 )}
                                 {item.dish.base && (
@@ -1155,7 +1155,7 @@ export function CartDrawer() {
                                     <span className="font-display uppercase tracking-wider text-accent text-sm">
                                       Основа на выбор:{" "}
                                     </span>
-                                    <span className="text-text-muted text-sm">{item.dish.base}</span>
+                                    <span className="text-white/45 text-sm">{item.dish.base}</span>
                                   </p>
                                 )}
                                 {item.dish.composition && (
@@ -1163,7 +1163,7 @@ export function CartDrawer() {
                                     <span className="font-display uppercase tracking-wider text-accent text-sm">
                                       Состав:{" "}
                                     </span>
-                                    <span className="text-text-muted text-sm">{item.dish.composition}</span>
+                                    <span className="text-white/45 text-sm">{item.dish.composition}</span>
                                   </p>
                                 )}
                               </div>
@@ -1173,13 +1173,13 @@ export function CartDrawer() {
                       })}
                     </div>
 
-                    <div className="px-5 py-4 border-t border-border/30 bg-bg/40">
+                    <div className="px-5 py-4 border-t border-border-soft/30 bg-bg/40">
                       <div className="flex items-center justify-between">
-                        <span className="font-display uppercase tracking-widest text-sm text-text-secondary">
+                        <span className="font-display uppercase tracking-widest text-sm text-white/65">
                           Итого
                         </span>
                         <span className="font-display text-2xl font-bold whitespace-nowrap">
-                          <span className="text-text-primary">{formattedTotal}</span>{" "}
+                          <span className="text-white">{formattedTotal}</span>{" "}
                           <span className="text-accent text-lg">VND</span>
                         </span>
                       </div>
@@ -1216,7 +1216,7 @@ export function CartDrawer() {
                       >
                         Оформить заказ
                       </button>
-                      <p className="text-center text-xs text-text-muted mt-2.5">
+                      <p className="text-center text-xs text-white/45 mt-2.5">
                         Оплата на месте — картой или наличными
                       </p>
                     </div>

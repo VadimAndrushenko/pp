@@ -1,9 +1,9 @@
-import { transformEvents, transformEvent, transformEventBySlug, sortEventsByStart } from "./eventsTransform"
 import type { HomeContent } from "@payload-types"
 import type { ServiceItem } from "@/types"
 import type { GalleryPick } from "@/globals/components/galleryPicksShared"
 import type { SeoFields } from "@/lib/seo/metadata"
 import { site as siteFallback } from "@/config/site"
+import { filterEnabledServices } from "@/config/routes"
 import { resolveImageUrlNullable } from "./resolveImageUrl"
 
 export interface QuickNavItemData {
@@ -82,7 +82,7 @@ const quickNavFallback: QuickNavItemData[] = [
 ]
 
 export const transformHomeContent = (home: HomeContent | null): HomeContentData => ({
-  services:
+  services: filterEnabledServices(
     home && home.services && home.services.length > 0
       ? home.services.map((service) => ({
           id: String(service.id),
@@ -92,6 +92,7 @@ export const transformHomeContent = (home: HomeContent | null): HomeContentData 
           href: service.title === "Забронировать стол" ? "/booking" : service.href,
         }))
       : [],
+  ),
   seo: {
     seoTitle: home?.seoTitle || "",
     seoDescription: home?.seoDescription || "",
@@ -120,7 +121,7 @@ export const transformHomeContent = (home: HomeContent | null): HomeContentData 
       subtitle: home?.neonSlogan?.subtitle || siteFallback.neonSlogan.subtitle,
     },
   },
-  quickNav:
+  quickNav: filterEnabledServices(
     home && home.quickNav && home.quickNav.length > 0
       ? home.quickNav.map((item) => ({
           icon: item.icon || "circle",
@@ -134,6 +135,7 @@ export const transformHomeContent = (home: HomeContent | null): HomeContentData 
               : item.href,
         }))
       : quickNavFallback,
+  ),
   galleryPhotoPicks: picksOf(home?.galleryPhotoPicks),
   galleryVideoPicks: picksOf(home?.galleryVideoPicks),
 })

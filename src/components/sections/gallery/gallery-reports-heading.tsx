@@ -1,3 +1,5 @@
+import { SectionHeading } from "@/components/ui/section-heading"
+
 export function GalleryReportsHeading({
   title,
   subtitle,
@@ -6,13 +8,12 @@ export function GalleryReportsHeading({
   subtitle: string
 }) {
   return (
-    <section className="section-py">
-      <h2 id="reports" className="section-heading scroll-mt-20 font-display font-bold uppercase tracking-tight text-text-primary mb-2">
-        {title}
-      </h2>
-      <p className="text-sm font-display uppercase tracking-wider mb-6 text-accent">
-        {subtitle}
-      </p>
-    </section>
+    <SectionHeading
+      id="reports"
+      eyebrow="смотрите, как это было"
+      title={title}
+      description={subtitle}
+      className="mb-5 scroll-mt-20 lg:mb-6"
+    />
   )
 }

@@ -57,13 +57,13 @@ function FooterQuickCard({ id, icon: Icon, label, href }: FooterQuickCardProps) 
     <a
       href={href}
       data-testid={`footer-quick-${id}`}
-      className="group relative flex items-center justify-between gap-4 max-sm:gap-2 rounded-card border border-border bg-transparent p-5 max-sm:p-3 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_0_28px_-4px_color-mix(in_srgb,var(--color-accent)_45%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="group relative flex items-center justify-between gap-4 max-sm:gap-2 rounded-card border border-border-soft bg-transparent p-5 max-sm:p-3 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_0_28px_-4px_color-mix(in_srgb,var(--color-accent)_45%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       <span className="flex items-center gap-4 max-sm:gap-2 min-w-0">
         <Icon
           className="h-9 w-9 max-sm:h-7 max-sm:w-7 sm:h-10 sm:w-10 shrink-0 text-accent transition-transform duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_10px_color-mix(in_srgb,var(--color-accent)_60%,transparent)]"
         />
-        <span className="truncate font-display font-bold uppercase tracking-wide text-lg max-sm:text-sm sm:text-xl lg:text-2xl text-text-primary">
+        <span className="truncate font-display font-bold uppercase tracking-wide text-lg max-sm:text-sm sm:text-xl lg:text-2xl text-white">
           {label}
         </span>
       </span>

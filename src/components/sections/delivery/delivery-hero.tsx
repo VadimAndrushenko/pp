@@ -1,27 +1,23 @@
-import Image from "next/image"
+import { Clock, Wallet } from "lucide-react"
+import { PageHero } from "@/components/ui/page-hero"
 
 export function DeliveryHero() {
   return (
-    <div className="relative flex items-center section-py min-h-[320px] max-md:min-h-[auto] min-[550px]:max-md:min-h-[250px]">
-      <div className="space-y-2.5 w-[40%] max-lg:w-[60%]">
-        <h1 className="text-9xl font-display font-bold uppercase tracking-tight text-text-primary mb-7 max-md:mb-0 max-lg:text-7xl max-md:text-5xl max-sm:text-5xl">
-          Доставка
-        </h1>
-        <p className="text-5xl text-accent font-display uppercase tracking-wider mb-5 max-md:mb-0 max-lg:text-3xl max-md:text-xl max-sm:text-lg">
-          Еды, напитков и кальянов
-        </p>
-        <p className="text-3xl tracking-wide font-medium text-text-secondary max-lg:text-2xl max-md:text-lg max-sm:text-base">
-          Привезём быстро, вкусно и с отличным настроением!
-        </p>
-      </div>
-      <div className="absolute  right-0 w-[100%] h-[150%] rounded-card -z-10 min-[460px]:max-sm:h-[170%]">
-        <Image
-          src="/images/delivery/delivery-hero.webp"
-          alt="Доставка еды и кальянов"
-          fill
-          className="lg:object-contain max-lg:object-cover"
-        />
-      </div>
-    </div>
+    <PageHero
+      breadcrumb={[{ label: "Доставка" }]}
+      eyebrow="еда · напитки · кальяны"
+      title="Доставка"
+      accent="по всему острову"
+      description="Привезём быстро, вкусно и с отличным настроением. Работаем по центру и в отдалённых районах Фукуока."
+      facts={[
+        { icon: <Clock className="h-4 w-4" strokeWidth={1.75} />, label: "Центр", value: "45–60 мин" },
+        { icon: <Wallet className="h-4 w-4" strokeWidth={1.75} />, label: "Бесплатно", value: "От 1.000.000₫" },
+      ]}
+      media={{
+        src: "/images/delivery/delivery-hero.webp",
+        alt: "Доставка еды и кальянов",
+        priority: true,
+      }}
+    />
   )
 }

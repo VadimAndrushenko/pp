@@ -25,12 +25,8 @@ const STATIC_ROUTES: StaticEntry[] = [
   { path: '/gallery', changeFrequency: 'weekly', priority: 0.6 },
   { path: '/gallery/photos', changeFrequency: 'weekly', priority: 0.6 },
   { path: '/gallery/videos', changeFrequency: 'weekly', priority: 0.6 },
-  { path: '/community', changeFrequency: 'weekly', priority: 0.6 },
   { path: '/hotel', changeFrequency: 'monthly', priority: 0.6 },
-  { path: '/island-info', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/promotions', changeFrequency: 'weekly', priority: 0.6 },
-  { path: '/vip', changeFrequency: 'monthly', priority: 0.5 },
-  { path: '/currency', changeFrequency: 'weekly', priority: 0.3 },
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

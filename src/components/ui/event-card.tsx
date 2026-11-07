@@ -14,7 +14,7 @@ export function EventCard({ event, variant = "full" }: EventCardProps) {
       <Card as="a" href={`/events/${event.slug}`} className="flex flex-col gap-3 min-w-[200px]">
         <div className="text-center">
           <div className="text-2xl font-display font-bold text-accent">{event.date}</div>
-          <div className="text-xs text-text-muted uppercase">{event.month}</div>
+          <div className="text-xs text-white/45 uppercase">{event.month}</div>
         </div>
         <div className="relative w-full h-24 rounded-sm overflow-hidden">
           {event.image && (
@@ -27,8 +27,8 @@ export function EventCard({ event, variant = "full" }: EventCardProps) {
             />
           )}
         </div>
-        <h4 className="text-sm font-display uppercase text-text-primary">{event.title}</h4>
-        <div className="flex items-center gap-1 text-xs text-text-muted">
+        <h4 className="text-sm font-display uppercase text-white">{event.title}</h4>
+        <div className="flex items-center gap-1 text-xs text-white/45">
           <Clock className="w-3 h-3" />
           <span>{event.dayOfWeek}, {event.time}</span>
         </div>
@@ -52,23 +52,29 @@ export function EventCard({ event, variant = "full" }: EventCardProps) {
               className="absolute inset-0 h-full w-full object-contain"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to top, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.3) 10%, rgba(0,0,0,0.14) 20%, rgba(0,0,0,0.05) 30%, transparent 40%)",
+            }}
+          />
 
           <div className="absolute top-2 left-2 bg-black/80 rounded-md px-2 py-1.5 text-center min-w-[44px]">
-            <div className="text-base font-display font-bold leading-none text-text-primary">
+            <div className="text-base font-display font-bold leading-none text-white">
               {event.date}
             </div>
-            <div className="text-[9px] uppercase tracking-wide text-text-muted mt-0.5">
+            <div className="text-[9px] uppercase tracking-wide text-white/45 mt-0.5">
               {event.month}
             </div>
           </div>
         </div>
 
         <div className="pt-3 pb-3 px-2 text-center">
-          <h3 className="text-sm font-display font-bold uppercase leading-snug text-text-primary line-clamp-2 min-h-[2.2em]">
+          <h3 className="text-sm font-display font-bold uppercase leading-snug text-white line-clamp-2 min-h-[2.2em]">
             {event.title}
           </h3>
-          <div className="flex items-center justify-center gap-1 mt-1.5 text-xs text-text-muted uppercase tracking-wide">
+          <div className="flex items-center justify-center gap-1 mt-1.5 text-xs text-white/45 uppercase tracking-wide">
             <Clock className="w-3 h-3 shrink-0" />
             <span>{event.dayOfWeek}, {event.time}</span>
           </div>
@@ -95,13 +101,13 @@ export function EventCard({ event, variant = "full" }: EventCardProps) {
             {event.category}
           </Badge>
         </div>
-        <h3 className="text-base font-display uppercase text-text-primary mb-1">
+        <h3 className="text-base font-display uppercase text-white mb-1">
           {event.title}
         </h3>
         {event.tagline && (
           <p className="text-sm text-accent font-display uppercase mb-1">{event.tagline}</p>
         )}
-        <div className="flex items-center gap-2 text-sm text-text-muted">
+        <div className="flex items-center gap-2 text-sm text-white/45">
           <Clock className="w-5 h-5 text-accent" strokeWidth={1.5} />
           <span>{event.time}</span>
           {event.admission === "free" && (
@@ -119,7 +125,7 @@ export function EventCard({ event, variant = "full" }: EventCardProps) {
         >
           {event.date}
         </div>
-        <div className="text-xl text-text-primary uppercase mt-1 max-md:mt-0">{event.month}</div>
+        <div className="text-xl text-white uppercase mt-1 max-md:mt-0">{event.month}</div>
         <div className="text-lg text-accent mt-1 max-md:mt-0">{event.dayOfWeek}</div>
       </div>
 

@@ -24,7 +24,7 @@ export function EventDayCard({ events, className }: EventDayCardProps) {
     <div
       onClick={() => router.push(`/events/${first.slug}`)}
       className={cn(
-        "group flex h-full w-full cursor-pointer flex-col border border-border/60 transition-[translate,transform,box-shadow,border-color] duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] [@media(hover:hover)]:hover:border-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none rounded-card",
+        "group flex h-full w-full cursor-pointer flex-col border border-border-soft/60 transition-[translate,transform,box-shadow,border-color] duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] [@media(hover:hover)]:hover:border-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none rounded-card",
         className,
       )}
     >
@@ -33,20 +33,20 @@ export function EventDayCard({ events, className }: EventDayCardProps) {
         <div className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-accent/15 blur-3xl max-md:hidden" />
         <div className="pointer-events-none absolute inset-0 rounded-card ring-1 ring-inset ring-border/40" />
 
-        <span className="relative flex items-center gap-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.25em] text-text-muted">
+        <span className="relative flex items-center gap-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.25em] text-white/45">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           {first.category}
         </span>
 
         <div className="relative mt-2 flex flex-col items-center gap-0.5">
-          <span className="text-[11px] uppercase tracking-[0.25em] text-text-muted">{first.month}</span>
+          <span className="text-[11px] uppercase tracking-[0.25em] text-white/45">{first.month}</span>
           <span className="font-display text-4xl leading-none font-bold text-accent">{first.date}</span>
-          <span className="text-lg uppercase tracking-wide text-text-primary">{first.dayOfWeek}</span>
+          <span className="text-lg uppercase tracking-wide text-white">{first.dayOfWeek}</span>
         </div>
 
         <div className="relative mt-2 flex items-center gap-2">
           <div className="h-px w-10 border-t border-dashed border-accent/40" />
-          <span className="font-display text-xs uppercase tracking-wide text-text-muted">
+          <span className="font-display text-xs uppercase tracking-wide text-white/45">
             {events.length} {pluralEvents(events.length)}
           </span>
           <div className="h-px w-10 border-t border-dashed border-accent/40" />
@@ -69,17 +69,17 @@ export function EventDayCard({ events, className }: EventDayCardProps) {
                     "shrink-0 rounded-sm border px-1 md:px-1.5 py-0.5 text-[9px] font-semibold leading-none tracking-wider md:text-[11px] lg:text-xs xl:text-[13px]",
                     event.admission === "free"
                       ? "border-accent/40 text-accent"
-                      : "border-text-muted/40 text-text-muted",
+                      : "border-white/30/40 text-white/45",
                   )}
                 >
                   {event.admission === "free" ? "Вход свободный" : "Вход платный"}
                 </span>
               </span>
-              <span className="min-w-0 truncate font-display text-sm font-bold uppercase leading-snug text-text-primary transition-colors duration-200 group-hover/chip:text-accent">
+              <span className="min-w-0 truncate font-display text-sm font-bold uppercase leading-snug text-white transition-colors duration-200 group-hover/chip:text-accent">
                 {event.title}
               </span>
               {event.tagline && (
-                <span className="min-w-0 break-words text-[11px] font-semibold uppercase leading-snug tracking-wide text-text-secondary">
+                <span className="min-w-0 break-words text-[11px] font-semibold uppercase leading-snug tracking-wide text-white/65">
                   {event.tagline}
                 </span>
               )}

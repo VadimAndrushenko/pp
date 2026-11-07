@@ -1,6 +1,6 @@
 export const galleryContentFallbacks = {
   gallery: {
-    heading: "Как у нас",
+    heading: "Атмосфера",
     reportsTitle: "Фото и видеоотчёты",
     reportsSubtitle: "Что происходит в нашем ресторане",
     photoCard: {
@@ -12,7 +12,7 @@ export const galleryContentFallbacks = {
       image: "https://picsum.photos/seed/poidem-collage-video/600/400",
     },
     seo: {
-      title: "Как у нас — фото и видеоотчёты ресторана POIDEM POZHREM на Фукуоке",
+      title: "Как у нас — фото и видеоотчёты POIDEM POZHREM на Фукуоке",
       description:
         "Фото и видео с мероприятий ресторана POIDEM POZHREM на Фукуоке: караоке, вечеринки, живая музыка и атмосфера каждый день.",
       keywords:

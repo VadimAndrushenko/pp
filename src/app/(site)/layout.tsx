@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { Oswald, Montserrat } from "next/font/google"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
-import { PageTransition } from "@/components/ui/page-transition"
 import { CartProvider } from "@/components/cart/cart-context"
 import { SiteLinksProvider } from "@/components/site-links-provider"
 import { CartButton } from "@/components/cart/cart-button"
@@ -88,15 +87,13 @@ export default async function RootLayout({
       suppressHydrationWarning
       className={`${oswald.variable} ${montserrat.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-bg text-text-primary font-body antialiased">
+      <body className="min-h-screen flex flex-col bg-bg text-white font-body antialiased">
         <WebSiteStructuredData />
         <RestaurantStructuredData site={site} links={links} workingHours={workingHours} />
         <SiteLinksProvider links={links}>
           <CartProvider menuData={menuData}>
             <Header workingHours={workingHours} />
-            <main className="container py-6 flex-1">
-              <PageTransition>{children}</PageTransition>
-            </main>
+            <main className="container flex-1 py-4">{children}</main>
             <Footer site={site} links={links} workingHours={workingHours} />
             <CartButton />
             <CartDrawer />

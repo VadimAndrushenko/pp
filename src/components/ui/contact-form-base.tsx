@@ -5,7 +5,6 @@ import Link from "next/link"
 import {
   Send,
   Mail,
-  Globe,
   Loader2,
   Calendar,
   Clock,
@@ -99,7 +98,7 @@ export function ContactFormBase({
 
   return (
     <section id={id} className={`section-py scroll-mt-24 ${className ?? ""}`}>
-      <div className="relative overflow-hidden rounded-card border border-border bg-surface/40 p-5 sm:p-8 shadow-card-glow backdrop-blur-sm">
+      <div className="relative overflow-hidden rounded-card border border-border-soft bg-surface/40 p-5 sm:p-8 shadow-card-glow backdrop-blur-sm">
         {/* Декоративный акцент в углу */}
         <div
           aria-hidden
@@ -113,17 +112,17 @@ export function ContactFormBase({
         />
 
         <div className="relative mb-5 flex flex-wrap items-center justify-between gap-3">
-          <h3 className="font-display text-2xl font-bold uppercase tracking-wide text-text-primary">
+          <h3 className="font-display text-2xl font-bold uppercase tracking-wide text-white">
             {title}
           </h3>
           {showContactMeta && (
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-secondary">
-              <span className="flex items-center gap-1">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/65">
+              <a
+                href={`mailto:${links.email}?subject=${encodeURIComponent(title)}`}
+                className="flex items-center gap-1 transition-colors hover:text-accent"
+              >
                 <Mail className="h-3.5 w-3.5 text-accent" /> {links.email}
-              </span>
-              <span className="flex items-center gap-1">
-                <Globe className="h-3.5 w-3.5 text-accent" /> poidempozhrem.com
-              </span>
+              </a>
             </div>
           )}
         </div>
@@ -134,7 +133,7 @@ export function ContactFormBase({
           className="relative grid grid-cols-1 gap-4 lg:grid-cols-2"
         >
           <label className="flex flex-col gap-1.5">
-            <span className="flex items-center gap-1.5 text-sm font-medium text-text-primary">
+            <span className="flex items-center gap-1.5 text-sm font-medium text-white">
               <User className="h-3.5 w-3.5 text-accent" />
               Ваше имя <span className="text-[#ef4444]">*</span>
             </span>
@@ -144,12 +143,12 @@ export function ContactFormBase({
               name="name"
               data-testid="contact-form-name"
               placeholder="Иван Иванов"
-              className="rounded-sm border border-border bg-black/40 px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent focus:shadow-accent-sm"
+              className="rounded-sm border border-border-soft bg-black/40 px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/45 focus:border-accent focus:shadow-accent-sm"
             />
           </label>
 
           <label className="flex flex-col gap-1.5">
-            <span className="flex items-center gap-1.5 text-sm font-medium text-text-primary">
+            <span className="flex items-center gap-1.5 text-sm font-medium text-white">
               <AtSign className="h-3.5 w-3.5 text-accent" />
               Email / Telegram / WhatsApp <span className="text-[#ef4444]">*</span>
             </span>
@@ -159,7 +158,7 @@ export function ContactFormBase({
               name="contact"
               data-testid="contact-form-contact"
               placeholder="example@mail.com / @username / +1234567890"
-              className="rounded-sm border border-border bg-black/40 px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent focus:shadow-accent-sm"
+              className="rounded-sm border border-border-soft bg-black/40 px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/45 focus:border-accent focus:shadow-accent-sm"
             />
           </label>
 
@@ -171,7 +170,7 @@ export function ContactFormBase({
             >
               {withDate && (
                 <label className="flex flex-col gap-1.5">
-                  <span className="flex items-center gap-1.5 text-sm font-medium text-text-primary">
+                  <span className="flex items-center gap-1.5 text-sm font-medium text-white">
                     <Calendar className="h-3.5 w-3.5 text-accent" />
                     Желаемая дата
                   </span>
@@ -179,13 +178,13 @@ export function ContactFormBase({
                     type="date"
                     name="date"
                     data-testid="contact-form-date"
-                    className="rounded-sm border border-border bg-black/40 px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent focus:shadow-accent-sm [color-scheme:dark]"
+                    className="rounded-sm border border-border-soft bg-black/40 px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/45 focus:border-accent focus:shadow-accent-sm [color-scheme:dark]"
                   />
                 </label>
               )}
               {withTime && (
                 <label className="flex flex-col gap-1.5">
-                  <span className="flex items-center gap-1.5 text-sm font-medium text-text-primary">
+                  <span className="flex items-center gap-1.5 text-sm font-medium text-white">
                     <Clock className="h-3.5 w-3.5 text-accent" />
                     Желаемое время
                   </span>
@@ -193,7 +192,7 @@ export function ContactFormBase({
                     type="time"
                     name="time"
                     data-testid="contact-form-time"
-                    className="rounded-sm border border-border bg-black/40 px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent focus:shadow-accent-sm [color-scheme:dark]"
+                    className="rounded-sm border border-border-soft bg-black/40 px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/45 focus:border-accent focus:shadow-accent-sm [color-scheme:dark]"
                   />
                 </label>
               )}
@@ -201,7 +200,7 @@ export function ContactFormBase({
           )}
 
           <label className="flex flex-col gap-1.5 lg:col-span-2">
-            <span className="flex items-center gap-1.5 text-sm font-medium text-text-primary">
+            <span className="flex items-center gap-1.5 text-sm font-medium text-white">
               <MessageSquare className="h-3.5 w-3.5 text-accent" />
               {messageLabel}
               {!messageOptional && <span className="text-[#ef4444]">*</span>}
@@ -212,7 +211,7 @@ export function ContactFormBase({
               data-testid="contact-form-message"
               placeholder={messagePlaceholder}
               rows={4}
-              className="rounded-sm border border-border bg-black/40 px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent focus:shadow-accent-sm resize-none"
+              className="rounded-sm border border-border-soft bg-black/40 px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/45 focus:border-accent focus:shadow-accent-sm resize-none"
             />
           </label>
 
@@ -236,13 +235,13 @@ export function ContactFormBase({
             {status === "sent" ? submittedLabel : submitLabel}
           </button>
 
-          <p className="text-center text-xs text-text-muted lg:col-span-2">
+          <p className="text-center text-xs text-white/45 lg:col-span-2">
             {footerHint}
           </p>
         </form>
 
         {showSocials && (
-          <div className="relative mt-5 flex flex-wrap justify-center gap-4 border-t border-border pt-4">
+          <div className="relative mt-5 flex flex-wrap justify-center gap-4 border-t border-border-soft pt-4">
             {SOCIALS.map((s) => {
               const Icon = s.icon
               return (
@@ -251,7 +250,7 @@ export function ContactFormBase({
                   href={links[s.key]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-accent flex items-center gap-1.5 text-xs text-text-secondary"
+                  className="link-accent flex items-center gap-1.5 text-xs text-white/65"
                 >
                   <Icon className="h-4 w-4" />
                   {s.label}

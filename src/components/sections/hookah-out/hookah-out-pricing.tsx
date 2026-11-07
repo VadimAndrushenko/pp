@@ -1,5 +1,7 @@
 import { Card } from "@/components/ui/card"
-import { MapPin } from "lucide-react"
+import { Section } from "@/components/ui/section"
+import { SectionHeading } from "@/components/ui/section-heading"
+import { Info, MapPin } from "lucide-react"
 
 const zones = [
   { label: "Центр города", price: "1.490.000₫" },
@@ -8,29 +10,32 @@ const zones = [
 
 export function HookahOutPricing() {
   return (
-    <div className="section-heading section-py">
-      <h2 className="text-center font-display font-bold uppercase tracking-wide text-text-primary mb-6">
-        Стоимость доставки
-      </h2>
+    <Section className="pt-0">
+      <SectionHeading
+        eyebrow="стоимость"
+        title="Доставка"
+        accent="по зонам"
+        className="mb-5 lg:mb-6"
+      />
 
-      <div className="grid grid-cols-2 max-md:grid-cols-1 gap-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
         {zones.map(({ label, price }) => (
           <Card
             key={label}
-            className="group relative overflow-hidden p-6 max-sm:p-4 rounded-card bg-gradient-to-br from-surface to-black border border-border shadow-card-glow hover:border-accent hover:shadow-card-glow-hover transition-all duration-500 hover:-translate-y-1"
+            className="group relative overflow-hidden p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent sm:p-6"
           >
-            <div className="absolute top-0 left-0 h-[2px] w-full bg-gradient-to-r from-accent-dim to-transparent group-hover:from-accent transition-all duration-500" />
+            <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-accent-dim to-transparent transition-all duration-500 group-hover:from-accent" />
 
-            <div className="flex items-center justify-center text-center gap-8 max-xl:gap-6 max-sm:gap-4 py-6 max-sm:py-4 ">
-              <div className="flex items-center justify-center w-24 h-24 max-xl:w-20 max-xl:h-20 max-sm:w-16 max-sm:h-16 rounded-full bg-accent/10 ring-1 ring-border group-hover:bg-accent/20 group-hover:ring-accent transition-all duration-500">
-                <MapPin className="w-14 h-14 max-xl:w-11 max-xl:h-11 max-sm:w-9 max-sm:h-9 text-accent" strokeWidth={2} />
+            <div className="flex items-center justify-center gap-5 py-4 text-center sm:gap-7">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accent/10 ring-1 ring-border-soft transition-all duration-500 group-hover:bg-accent/20 group-hover:ring-accent sm:h-20 sm:w-20">
+                <MapPin className="h-8 w-8 text-accent sm:h-10 sm:w-10" strokeWidth={1.75} />
               </div>
 
               <div className="space-y-1.5">
-                <p className="text-3xl max-xl:text-2xl max-sm:text-xl text-text-primary font-display uppercase tracking-widest font-semibold">
+                <p className="font-display text-lg font-semibold uppercase tracking-wider text-white sm:text-2xl">
                   {label}
                 </p>
-                <p className="text-5xl max-xl:text-4xl max-sm:text-2xl font-display font-bold text-accent">
+                <p className="font-display text-3xl font-bold text-accent sm:text-4xl">
                   {price}
                 </p>
               </div>
@@ -39,9 +44,12 @@ export function HookahOutPricing() {
         ))}
       </div>
 
-      <p className="text-center text-base max-sm:text-sm text-text-secondary mt-4">
-        * Цены указаны за один кальян на компанию.
-      </p>
-    </div>
+      <div className="mt-5 flex justify-center">
+        <p className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-accent/25 bg-accent/[0.08] px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-accent sm:w-auto sm:text-sm">
+          <Info className="h-4 w-4 shrink-0" strokeWidth={2} />
+          Цены указаны за один кальян на компанию
+        </p>
+      </div>
+    </Section>
   )
 }

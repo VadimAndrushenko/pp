@@ -2,7 +2,7 @@ import { cn } from "@/components/lib/utils"
 
 interface CardProps {
   children: React.ReactNode
-  variant?: "outline" | "solid" | "ghost"
+  variant?: "glass" | "outline" | "solid" | "accent" | "ghost"
   className?: string
   as?: "div" | "a" | "button"
   href?: string
@@ -10,12 +10,16 @@ interface CardProps {
   style?: React.CSSProperties
 }
 
-export function Card({ children, variant = "outline", className, as: Tag = "div", href, onClick, style }: CardProps) {
+export function Card({ children, variant = "glass", className, as: Tag = "div", href, onClick, style }: CardProps) {
   const variants = {
+    glass:
+      "border border-border-soft bg-surface/60 backdrop-blur-sm",
     outline:
-      "border border-border bg-transparent",
+      "border border-border-soft bg-transparent",
     solid:
-      "bg-surface border border-border",
+      "bg-surface border border-border-soft",
+    accent:
+      "border border-accent/40 bg-accent/[0.06]",
     ghost:
       "bg-transparent border-none",
   }
@@ -24,9 +28,9 @@ export function Card({ children, variant = "outline", className, as: Tag = "div"
     "rounded-card p-4 transition-all duration-300 relative",
     variants[variant],
     Tag === "a" &&
-      "block hover:border-accent hover:shadow-[0_0_20px_color-mix(in_srgb,var(--color-accent)_15%,transparent)] hover:scale-[1.02] cursor-pointer active:scale-[0.98]",
+      "block hover:-translate-y-0.5 hover:border-accent hover:shadow-[0_0_24px_-8px_var(--color-accent-dim)] cursor-pointer active:scale-[0.99]",
     Tag === "button" &&
-      "hover:border-accent hover:shadow-[0_0_15px_color-mix(in_srgb,var(--color-accent)_10%,transparent)] cursor-pointer active:scale-[0.98]",
+      "hover:border-accent hover:shadow-[0_0_18px_-8px_var(--color-accent-dim)] cursor-pointer active:scale-[0.99]",
     className,
   )
 
