@@ -12,7 +12,7 @@ import {
   User,
   AtSign,
 } from "lucide-react"
-import { sendTelegramMessage } from "@/lib/telegram"
+import { sendNotification } from "@/lib/notify/client"
 import { useSiteLinks } from "@/components/site-links-provider"
 import { InstagramIcon, FacebookIcon, YoutubeIcon } from "@/components/ui/social-icons"
 
@@ -76,22 +76,19 @@ export function ContactFormBase({
 
     setStatus("sending")
 
-    const message = [
-      title.toUpperCase(),
-      "",
-      `Имя: ${val("name")}`,
-      `Контакт: ${val("contact")}`,
-      withDate && val("date") ? `Дата: ${val("date")}` : null,
-      withTime && val("time") ? `Время: ${val("time")}` : null,
-      val("message") ? `Сообщение: ${val("message")}` : null,
-      "",
-      new Date().toLocaleString("ru-RU"),
-    ]
-      .filter((line): line is string => line !== null)
-      .join("\n")
+    const result = await sendNotification({
+      type: "contact_request",
+      data: {
+        title,
+        name: val("name"),
+        contact: val("contact"),
+        date: withDate && val("date") ? val("date") : undefined,
+        time: withTime && val("time") ? val("time") : undefined,
+        message: val("message") || undefined,
+      },
+    })
 
-    const success = await sendTelegramMessage(message)
-    setStatus(success ? "sent" : "error")
+    setStatus(result.ok ? "sent" : "error")
   }
 
   const showExtras = withDate || withTime

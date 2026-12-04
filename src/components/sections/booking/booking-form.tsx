@@ -14,7 +14,7 @@ import {
   Users,
 } from "lucide-react"
 
-import { sendTelegramMessage } from "@/lib/telegram"
+import { sendNotification } from "@/lib/notify/client"
 
 /* ─────────── визуальные константы в стиле сайта ─────────── */
 
@@ -74,25 +74,22 @@ export function BookingForm() {
 
     setStatus("sending")
 
-    const message = [
-      "БРОНИРОВАНИЕ СТОЛА",
-      "",
-      `Имя: ${val("guestName")}`,
-      `Контакт: ${val("contact")}`,
-      `Дата: ${val("date")}`,
-      `Время: ${val("time")}`,
-      `Гостей: ${val("guestsCount")}`,
-      `Зона: ${ZONES.find((z) => z.value === data.get("zone"))?.label ?? ""}`,
-      `Повод: ${OCCASIONS.find((o) => o.value === data.get("occasion"))?.label ?? ""}`,
-      val("comment") ? `Пожелания: ${val("comment")}` : null,
-      "",
-      new Date().toLocaleString("ru-RU"),
-    ]
-      .filter((line): line is string => line !== null)
-      .join("\n")
+    const result = await sendNotification({
+      type: "booking_request",
+      data: {
+        name: val("guestName"),
+        contact: val("contact"),
+        date: val("date"),
+        time: val("time"),
+        guests: val("guestsCount"),
+        zone: ZONES.find((z) => z.value === data.get("zone"))?.label ?? "",
+        occasion:
+          OCCASIONS.find((o) => o.value === data.get("occasion"))?.label ?? "",
+        comment: val("comment") || undefined,
+      },
+    })
 
-    const success = await sendTelegramMessage(message)
-    setStatus(success ? "sent" : "error")
+    setStatus(result.ok ? "sent" : "error")
   }
 
   // Минимальная дата — сегодня, чтобы нельзя было выбрать прошлое.

@@ -8,9 +8,9 @@ import type { MenuData, MenuDish } from "@/config/menu-data"
 import { getPrices } from "@/lib/pricing"
 import { DELIVERY_ETA, FREE_DELIVERY_FROM, getDelivery } from "@/lib/delivery"
 import { AddToCartControl } from "@/components/cart/add-to-cart-control"
-import { OutOfStockBadge, OutOfStockOverlay, OUT_OF_STOCK_TEXT } from "@/components/ui/out-of-stock"
+import { OutOfStockBadge, OutOfStockOverlay } from "@/components/ui/out-of-stock"
 import { useSiteLinks } from "@/components/site-links-provider"
-import { sendTelegramMessage } from "@/lib/telegram"
+import { sendNotification } from "@/lib/notify/client"
 
 const formatOrderDate = (iso: string) =>
   new Date(iso).toLocaleString("ru-RU", {
@@ -478,40 +478,27 @@ export function CartDrawer() {
       }
     })
 
-    const message = [
-      "НОВЫЙ ЗАКАЗ",
-      "",
-      `Имя: ${form.name.trim()}`,
-      `Адрес доставки: ${form.address.trim()}`,
-      `${CONTACTS.find((c) => c.id === form.contact)?.label}: ${contactHandle}`,
-      form.comment.trim() ? `Комментарий: ${form.comment.trim()}` : null,
-      "",
-      "Состав заказа:",
-      ...orderItems.map((i, index) => {
-        const total = (i.price * i.quantity).toLocaleString("de-DE")
-        let line = `${index + 1}. ${i.name} ×${i.quantity} — ${total} VND`
-        if (i.discount) {
-          const was = (i.original * i.quantity).toLocaleString("de-DE")
-          line += ` (скидка ${i.discount}%, было ${was} VND)`
-        }
-        if (i.outOfStock) line += ` — ⚠ ${OUT_OF_STOCK_TEXT}`
-        return line
-      }),
-      "",
-      `Доставка: ${deliveryFee > 0 ? `${deliveryFee.toLocaleString("de-DE")} VND` : "бесплатно"}`,
-      `ИТОГО: ${grandTotal.toLocaleString("de-DE")} VND`,
-      "",
-      new Date().toLocaleString("de-DE"),
-    ]
-      .filter((line): line is string => line !== null)
-      .join("\n")
-
     setSending(true)
     setSendError(false)
-    const success = await sendTelegramMessage(message)
+
+    const result = await sendNotification({
+      type: "order_request",
+      data: {
+        name: form.name.trim(),
+        address: form.address.trim(),
+        contactMethod:
+          CONTACTS.find((c) => c.id === form.contact)?.label ?? form.contact,
+        contact: contactHandle ?? "",
+        comment: form.comment.trim() || undefined,
+        items: orderItems,
+        deliveryFee,
+        total: grandTotal,
+      },
+    })
+
     setSending(false)
 
-    if (!success) {
+    if (!result.ok) {
       setSendError(true)
       return
     }
