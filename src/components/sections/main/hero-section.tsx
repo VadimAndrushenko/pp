@@ -61,6 +61,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
               className="h-full object-contain"
               priority
             />
+            <div className="absolute inset-0 z-10 bg-gradient-to-t from-bg via-bg/0 to-transparent" />
           </div>
         </div>
       </div>

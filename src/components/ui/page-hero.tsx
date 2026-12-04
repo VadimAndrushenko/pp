@@ -138,6 +138,7 @@ export function PageHero({
             sizes={media.sizes ?? "100vw"}
             className="object-cover object-center"
           />
+          <div className="absolute inset-0 z-10 bg-gradient-to-t from-bg via-bg/0 to-transparent" />
 
           <div className="container relative z-10 pt-8 lg:pt-12">
             {breadcrumb && <Breadcrumb items={breadcrumb} />}
