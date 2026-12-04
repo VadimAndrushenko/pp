@@ -1,4 +1,4 @@
-import type { Setting } from "@payload-types"
+import type { Setting } from "@/types/payload-types"
 import { getPayloadClient } from "./payload"
 
 export async function getSettings(): Promise<Setting | null> {

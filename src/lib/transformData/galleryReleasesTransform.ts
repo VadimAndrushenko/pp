@@ -1,7 +1,7 @@
 import type { GalleryReleaseType } from "@/types"
 import { formatDateLabel } from "@/collections/components/dateTimeUtils"
 import { resolveImageUrl } from "./resolveImageUrl"
-import type { GalleryReport, GalleryVideo } from "@payload-types"
+import type { GalleryReport, GalleryVideo } from "@/types/payload-types"
 import type { GalleryPick } from "@/globals/components/galleryPicksShared"
 
 export interface GalleryReleaseItem {

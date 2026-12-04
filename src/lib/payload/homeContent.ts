@@ -1,4 +1,4 @@
-import type { HomeContent } from "@payload-types"
+import type { HomeContent } from "@/types/payload-types"
 import { getPayloadClient } from "./payload"
 
 export async function getHomeContent(): Promise<HomeContent | null> {

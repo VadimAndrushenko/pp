@@ -1,4 +1,4 @@
-import type { GalleryContent } from "@payload-types"
+import type { GalleryContent } from "@/types/payload-types"
 import type { SeoFields } from "@/lib/seo/metadata"
 import { galleryContentFallbacks as fallback } from "@/config/gallery-content"
 import { resolveImageUrl, resolveImageUrlNullable } from "./resolveImageUrl"

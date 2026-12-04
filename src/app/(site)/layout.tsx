@@ -3,17 +3,19 @@ import { Oswald, Montserrat } from "next/font/google"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
 import { CartProvider } from "@/components/cart/cart-context"
-import { SiteLinksProvider } from "@/components/site-links-provider"
+import { SiteLinksProvider } from "@/components/providers/site-links-provider"
 import { CartButton } from "@/components/cart/cart-button"
 import { CartDrawer } from "@/components/cart/cart-drawer"
 import { getSiteSettings } from "@/lib/data/settings"
 import { getHomeContentData } from "@/lib/data/homeContent"
 import { getMenuCategories } from "@/lib/payload/menu"
 import { transformMenuCategories } from "@/lib/transformData/menuTransform"
-import { allMenuData } from "@/config/menu-data"
+import { allMenuData } from "@/data/menu"
 import { RestaurantStructuredData, WebSiteStructuredData } from "@/components/seo/StructuredData"
 import { DEFAULT_APPLE_ICON, DEFAULT_FAVICON, DEFAULT_OG_IMAGE, SITE_NAME, siteUrl } from "@/lib/seo/config"
 import "../globals.css"
+
+export const revalidate = 5400
 
 const oswald = Oswald({
   variable: "--font-display",

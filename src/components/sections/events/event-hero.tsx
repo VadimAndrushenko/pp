@@ -57,7 +57,6 @@ export function EventHero({
         alt: event.title,
         priority: true,
       }}
-      mediaBottomFade
     />
   )
 }

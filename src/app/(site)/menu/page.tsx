@@ -1,73 +1,10 @@
 import { MenuCategoryCard } from "@/components/ui/menu-category-card"
 import { PageHero } from "@/components/ui/page-hero"
 import { SectionHeading } from "@/components/ui/section-heading"
-import type { MenuData } from "@/config/menu-data"
-import { allMenuData } from "@/config/menu-data"
+import { allMenuData } from "@/data/menu"
+import { buildMenuBlocks } from "@/lib/menu-page-blocks"
 import { getMenuCategories } from "@/lib/payload/menu"
 import { transformMenuCategories } from "@/lib/transformData/menuTransform"
-
-export const revalidate = 5400
-
-const categoryIcons: Record<string, string> = {
-  breakfasts: "egg",
-  zakuski: "skewer",
-  salads: "salad",
-  soups: "soup",
-  grill: "skewer",
-  home_kitchen: "chef-hat",
-  eastern: "crescent",
-  pasta: "fork-knife",
-  asian: "bowl-steam",
-  sides: "bowl-steam",
-  "beer-snacks": "beer",
-  sandwiches: "sandwich",
-}
-
-const drinkCategoryIcons: Record<string, string> = {
-  vodka: "bottle",
-  gin: "bottle",
-  tequila: "bottle",
-  rum: "bottle",
-  whisky: "bottle",
-  cognac: "bottle",
-  liqueurs: "bottle",
-  vermouth: "wine",
-  sparkling: "wine",
-  "white-wine": "wine",
-  "rose-wine": "wine",
-  "red-wine": "wine",
-  "beer-local": "beer",
-  "beer-international": "beer",
-  "beer-specialty": "beer",
-  "beer-draft": "beer",
-  "beer-zero": "beer",
-  cider: "beer",
-  "classic-cocktails": "martini",
-  highballs: "martini",
-  "tropical-cocktails": "martini",
-  "signature-cocktails": "martini",
-  shots: "bottle",
-  "shot-sets": "bottle",
-  "cocktail-sets": "martini",
-  coffee: "coffee",
-  "vietnamese-coffee": "coffee",
-  tea: "cup-soda",
-  "fruit-tea": "cup-soda",
-  juices: "citrus",
-  smoothies: "citrus",
-  "soft-drinks": "cup-soda",
-  water: "glass-water",
-  lemonades: "cup-soda",
-  mocktails: "martini",
-}
-
-const hookahMenu: MenuData = {
-  id: "hookah",
-  title: "Кальянное меню",
-  subtitle: "Премиальные табаки и чаши",
-  image: "/images/hookah/shisha.webp",
-  sections: [],
-}
 
 export default async function MenuPage() {
   const categories = await getMenuCategories()
@@ -77,39 +14,7 @@ export default async function MenuPage() {
   const menuNumbers = new Map<string, number>()
   menus.forEach((menu, index) => menuNumbers.set(menu.id, menu.order ?? index + 1))
 
-  const menuBlocks: {
-    title: string
-    items: MenuData[]
-    icon: (item: MenuData) => string
-    priority?: (item: MenuData, index: number) => boolean
-    href?: (item: MenuData) => string | undefined
-  }[] = [
-    {
-      title: "Основные разделы",
-      items: menus.filter((item) => !item.group || item.group === "main"),
-      icon: (item) => categoryIcons[item.id] ?? "cloche",
-      priority: (_, i) => i < 2,
-    },
-    {
-      title: "Алкогольное меню",
-      items: menus.filter((item) => item.group === "alcohol"),
-      icon: (item) => drinkCategoryIcons[item.id] ?? "bottle",
-      priority: (item) => item.id === "vodka",
-    },
-    {
-      title: "Безалкогольное меню",
-      items: menus.filter((item) => item.group === "non-alcohol"),
-      icon: (item) => drinkCategoryIcons[item.id] ?? "cup-soda",
-      priority: (item) => item.id === "coffee",
-    },
-    {
-      title: "Кальянное меню",
-      items: [hookahMenu],
-      icon: () => "hookah",
-      priority: () => true,
-      href: (item) => (item.id === "hookah" ? "/hookah" : undefined),
-    },
-  ]
+  const menuBlocks = buildMenuBlocks(menus)
 
   return (
     <>

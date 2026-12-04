@@ -3,8 +3,6 @@ import { PromotionsHero } from "@/components/sections/promotions/promotions-hero
 import { PromotionsGrid } from "@/components/sections/promotions/promotions-grid"
 import { CtaPanel } from "@/components/ui/cta-panel"
 
-export const revalidate = 5400
-
 export default function PromotionsPage() {
   return (
     <>

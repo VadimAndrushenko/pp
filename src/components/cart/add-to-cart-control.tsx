@@ -3,7 +3,7 @@
 import { Minus, Plus, ShoppingBag } from "lucide-react"
 import { useCart } from "@/components/cart/cart-context"
 import { OutOfStockBadge } from "@/components/ui/out-of-stock"
-import type { MenuDish } from "@/config/menu-data"
+import type { MenuDish } from "@/data/menu"
 
 export function AddToCartControl({ dish, variant = "full", compact = false }: { dish: MenuDish; variant?: "full" | "stepper"; compact?: boolean }) {
   const { items, addItem, increment, decrement } = useCart()

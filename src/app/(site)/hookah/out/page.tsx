@@ -6,8 +6,6 @@ import { OrderButton } from "@/components/ui/order-button"
 import { Section } from "@/components/ui/section"
 import { ArrowRight } from "lucide-react"
 
-export const revalidate = 5400
-
 export default function HookahOutPage() {
   return (
     <>

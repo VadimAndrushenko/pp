@@ -4,9 +4,19 @@ import { useEffect } from "react"
 import { createPortal } from "react-dom"
 import Link from "next/link"
 import type { CSSProperties, ComponentType } from "react"
-import { ArrowRight, ArrowUpRight, MessageCircle, MessageSquare, Phone, UtensilsCrossed, X } from "lucide-react"
-import { useSiteLinks } from "@/components/site-links-provider"
+import { ArrowRight, ArrowUpRight, UtensilsCrossed, X } from "lucide-react"
+import { useSiteLinks } from "@/components/providers/site-links-provider"
 import {
+  CHAT_CONTACTS,
+  PHONE_CONTACT,
+} from "@/config/contact-methods"
+import {
+  ORDER_DIALOG_SOCIALS,
+  SOCIALS,
+  type SocialId,
+} from "@/config/socials"
+import {
+  FacebookIcon,
   InstagramIcon,
   TelegramIcon,
   TikTokIcon,
@@ -36,6 +46,14 @@ interface SocialLink {
   icon: IconComponent
 }
 
+const SOCIAL_ICONS: Record<SocialId, IconComponent> = {
+  telegram: TelegramIcon,
+  instagram: InstagramIcon,
+  facebook: FacebookIcon,
+  youtube: YoutubeIcon,
+  tiktok: TikTokIcon,
+}
+
 export function OrderDialog({
   onClose,
   title = "Заказать",
@@ -63,62 +81,31 @@ export function OrderDialog({
   }, [onClose])
 
   const contactMethods: ContactMethod[] = [
+    ...CHAT_CONTACTS.map(({ id, label, linkKey, color, Icon }) => ({
+      label,
+      value:
+        id === "telegram"
+          ? links.telegram.replace(/^https?:\/\/(?:t\.me|telegram\.me)\//, "@")
+          : links.phone,
+      href: links[linkKey],
+      brand: color,
+      icon: Icon,
+    })),
     {
-      label: "Telegram",
-      value: links.telegram.replace(/^https?:\/\/(?:t\.me|telegram\.me)\//, "@"),
-      href: links.telegram,
-      brand: "var(--color-telegram)",
-      icon: TelegramIcon,
-    },
-    {
-      label: "WhatsApp",
-      value: links.phone,
-      href: links.whatsapp,
-      brand: "var(--color-whatsapp)",
-      icon: MessageCircle,
-    },
-    {
-      label: "Zalo",
-      value: links.phone,
-      href: links.zalo,
-      brand: "#0068FF",
-      icon: MessageSquare,
-    },
-    {
-      label: "Позвонить",
+      label: PHONE_CONTACT.label,
       value: links.phone,
       href: links.phoneHref,
-      brand: "var(--color-accent)",
-      icon: Phone,
+      brand: PHONE_CONTACT.color,
+      icon: PHONE_CONTACT.Icon,
     },
   ]
 
-  const socials: SocialLink[] = [
-    {
-      label: "Instagram",
-      href: links.instagram,
-      brand: "#E4405F",
-      icon: InstagramIcon,
-    },
-    {
-      label: "Telegram",
-      href: links.telegram,
-      brand: "var(--color-telegram)",
-      icon: TelegramIcon,
-    },
-    {
-      label: "YouTube",
-      href: links.youtube,
-      brand: "#FF0000",
-      icon: YoutubeIcon,
-    },
-    {
-      label: "TikTok",
-      href: links.tiktok,
-      brand: "#00F2EA",
-      icon: TikTokIcon,
-    },
-  ]
+  const socials: SocialLink[] = ORDER_DIALOG_SOCIALS.map((id) => ({
+    label: SOCIALS[id].label,
+    href: links[SOCIALS[id].linkKey],
+    brand: SOCIALS[id].color,
+    icon: SOCIAL_ICONS[id],
+  }))
 
   return createPortal(
     <div

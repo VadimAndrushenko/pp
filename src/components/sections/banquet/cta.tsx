@@ -1,8 +1,8 @@
-import { ContactFormBase } from "@/components/ui/contact-form-base";
+import { ContactForm } from "@/components/forms/contact/contact-form"
 
 export function BanquetCta() {
   return (
-    <ContactFormBase
+    <ContactForm
       id="zayavka"
       title="Оставить заявку"
       showContactMeta={false}

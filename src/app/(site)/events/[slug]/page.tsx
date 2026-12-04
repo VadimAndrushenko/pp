@@ -24,8 +24,6 @@ import { buildMetadata } from "@/lib/seo/metadata"
 import { EventStructuredData } from "@/components/seo/StructuredData"
 import { getSiteSettings } from "@/lib/data/settings"
 
-export const revalidate = 5400
-
 async function getEventWithDetails(
   slug: string,
 ): Promise<{ event: EventItem; details: EventDetail; dbEvent: Awaited<ReturnType<typeof getEventBySlug>> } | null> {

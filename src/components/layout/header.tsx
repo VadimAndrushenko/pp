@@ -4,41 +4,15 @@ import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import {
-  CalendarCheck,
-  CalendarDays,
-  Camera,
-  ChevronDown,
-  Cigarette,
-  Clock,
-  Languages,
-  Phone,
-  Truck,
-  UtensilsCrossed,
-  type LucideIcon,
-} from "lucide-react"
+import { ChevronDown, Clock, Languages, Phone } from "lucide-react"
 import { workingHours as workingHoursFallback } from "@/config/links"
+import { MAIN_LINKS } from "@/config/navigation"
 import type { SiteSettings } from "@/lib/transformData"
-import { cn } from "@/components/lib/utils"
+import { cn } from "@/lib/cn"
 
 interface HeaderProps {
   workingHours?: SiteSettings["workingHours"]
 }
-
-interface MainLink {
-  href: string
-  label: string
-  icon: LucideIcon
-}
-
-const MAIN_LINKS: MainLink[] = [
-  { href: "/menu", label: "Меню", icon: UtensilsCrossed },
-  { href: "/events", label: "Афиша", icon: CalendarDays },
-  { href: "/hookah", label: "Кальяны", icon: Cigarette },
-  { href: "/delivery", label: "Доставка", icon: Truck },
-  { href: "/booking", label: "Бронь", icon: CalendarCheck },
-  { href: "/gallery", label: "Как у нас", icon: Camera },
-]
 
 export function Header({ workingHours = workingHoursFallback }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false)

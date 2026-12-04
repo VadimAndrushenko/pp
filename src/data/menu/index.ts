@@ -1,33 +1,12 @@
-export interface MenuDish {
-  name: string
-  description?: string
-  subtitle?: string
-  base?: string
-  composition?: string
-  weight?: string
-  price: string
-  discount?: number
-  badges?: string[]
-  /** Блюдо временно недоступно: зачёркнуто на сайте, в корзину не добавляется */
-  outOfStock?: boolean
-}
+export type { MenuData, MenuDish, MenuSection } from "./types"
 
-export interface MenuSection {
-  id: string
-  title: string
-  subtitle?: string
-  dishes: MenuDish[]
-}
+import type { MenuData } from "./types"
 
-export interface MenuData {
-  id: string
-  title: string
-  subtitle: string
-  image: string
-  sections: MenuSection[]
-  group?: "main" | "alcohol" | "non-alcohol"
-  order?: number
-}
+export { alcoholMenuData, alcoholMenus } from "./alcohol"
+export { nonAlcoholMenuData, nonAlcoholMenus } from "./non-alcohol"
+
+import { alcoholMenus } from "./alcohol"
+import { nonAlcoholMenus } from "./non-alcohol"
 
 export const menuData: MenuData[] = [
   {
@@ -1047,14 +1026,6 @@ export const menuData: MenuData[] = [
     ],
   },
 ]
-
-import { alcoholMenus } from "./menu-data-alcohol"
-import { nonAlcoholMenus } from "./menu-data-nonalcohol"
-
-export { alcoholMenuData } from "./menu-data-alcohol"
-export { alcoholMenus } from "./menu-data-alcohol"
-export { nonAlcoholMenuData } from "./menu-data-nonalcohol"
-export { nonAlcoholMenus } from "./menu-data-nonalcohol"
 
 export const allMenuData: MenuData[] = [
   ...menuData,

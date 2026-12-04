@@ -1,4 +1,4 @@
-import type { Event } from "@payload-types"
+import type { Event } from "@/types/payload-types"
 import type { EventItem } from "@/types"
 import { resolveImageUrl } from "./resolveImageUrl"
 import {

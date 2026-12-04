@@ -1,4 +1,4 @@
-import { cn } from "@/components/lib/utils"
+import { cn } from "@/lib/cn"
 
 interface SectionProps extends React.HTMLAttributes<HTMLElement> {
   id?: string

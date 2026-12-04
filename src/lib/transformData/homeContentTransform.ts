@@ -1,4 +1,4 @@
-import type { HomeContent } from "@payload-types"
+import type { HomeContent } from "@/types/payload-types"
 import type { ServiceItem } from "@/types"
 import type { GalleryPick } from "@/globals/components/galleryPicksShared"
 import type { SeoFields } from "@/lib/seo/metadata"

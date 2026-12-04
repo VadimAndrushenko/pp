@@ -1,4 +1,4 @@
-import type { MenuData } from "./menu-data"
+import type { MenuData } from "./types"
 
 export const nonAlcoholMenuData: MenuData = {
   id: "non-alcohol",

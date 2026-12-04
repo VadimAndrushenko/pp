@@ -1,4 +1,4 @@
-import type { GalleryContent } from "@payload-types"
+import type { GalleryContent } from "@/types/payload-types"
 import { getPayloadClient } from "./payload"
 
 export async function getGalleryContent(): Promise<GalleryContent | null> {

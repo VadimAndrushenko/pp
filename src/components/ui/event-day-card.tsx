@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { cn } from "@/components/lib/utils"
+import { cn } from "@/lib/cn"
 import type { EventItem } from "@/types"
 
 interface EventDayCardProps {

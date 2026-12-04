@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { cn } from "@/components/lib/utils"
+import { cn } from "@/lib/cn"
 
 interface CtaLink {
   href: string

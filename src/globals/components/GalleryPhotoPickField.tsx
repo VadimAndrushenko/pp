@@ -2,7 +2,7 @@
 
 import { useField } from "@payloadcms/ui"
 import React, { useEffect, useState } from "react"
-import type { GalleryReport } from "@payload-types"
+import type { GalleryReport } from "@/types/payload-types"
 import { resolveImageUrl } from "@/lib/transformData/resolveImageUrl"
 import {
   checkStyle,

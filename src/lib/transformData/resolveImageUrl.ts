@@ -1,4 +1,4 @@
-import type { Media } from "@payload-types"
+import type { Media } from "@/types/payload-types"
 
 type MediaValue = number | Media | null | undefined
 

@@ -1,5 +1,5 @@
-import type { Event as EventType } from '@payload-types'
-import type { MenuData } from '@/config/menu-data'
+import type { Event as EventType } from '@/types/payload-types'
+import type { MenuData } from '@/data/menu'
 import { DEFAULT_OG_IMAGE, GEO, SITE_NAME, siteUrl } from '@/lib/seo/config'
 
 export interface BreadcrumbJsonItem {

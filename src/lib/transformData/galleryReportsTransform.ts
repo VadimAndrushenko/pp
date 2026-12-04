@@ -1,4 +1,4 @@
-import type { GalleryReport } from "@payload-types"
+import type { GalleryReport } from "@/types/payload-types"
 import type { EventItem } from "@/types"
 import { resolveImageUrl } from "./resolveImageUrl"
 

@@ -1,4 +1,4 @@
-import type { GalleryReport, GalleryVideo } from "@payload-types"
+import type { GalleryReport, GalleryVideo } from "@/types/payload-types"
 import { cache } from "react"
 import { getPayloadClient } from "./payload"
 

@@ -1,4 +1,4 @@
-import type { Event } from "@payload-types"
+import type { Event } from "@/types/payload-types"
 import { cache } from "react"
 import { getPayloadClient } from "./payload"
 

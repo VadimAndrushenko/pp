@@ -1,4 +1,4 @@
-import type { MenuSection } from "@/config/menu-data"
+import type { MenuSection } from "@/data/menu"
 
 export function MenuNav({ sections }: { sections: MenuSection[] }) {
   if (sections.length < 2) return null

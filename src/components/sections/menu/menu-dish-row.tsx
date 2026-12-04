@@ -1,6 +1,6 @@
 "use client"
 
-import type { MenuDish } from "@/config/menu-data"
+import type { MenuDish } from "@/data/menu"
 import { Leaf, CandyOff, Star } from "lucide-react"
 import { AddToCartControl } from "@/components/cart/add-to-cart-control"
 import { OutOfStockOverlay } from "@/components/ui/out-of-stock"

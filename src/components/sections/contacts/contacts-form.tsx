@@ -1,6 +1,5 @@
-import { ContactFormBase } from "@/components/ui/contact-form-base";
-
+import { ContactForm } from "@/components/forms/contact/contact-form"
 
 export function ContactsForm() {
-  return <ContactFormBase />
+  return <ContactForm />
 }

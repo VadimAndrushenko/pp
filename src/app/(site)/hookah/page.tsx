@@ -5,8 +5,6 @@ import { HookahPrices } from "@/components/sections/hookah/prices"
 import { HookahDelivery } from "@/components/sections/hookah/delivery"
 import { CTABanner } from "@/components/ui/cta-banner"
 
-export const revalidate = 5400
-
 export default function HookahPage() {
   return (
     <>

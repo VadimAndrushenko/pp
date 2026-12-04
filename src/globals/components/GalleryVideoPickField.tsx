@@ -2,7 +2,7 @@
 
 import { useField } from "@payloadcms/ui"
 import React, { useEffect, useState } from "react"
-import type { GalleryVideo } from "@payload-types"
+import type { GalleryVideo } from "@/types/payload-types"
 import {
   checkStyle,
   gridStyle,

@@ -52,13 +52,6 @@ export function EventCard({ event, variant = "full" }: EventCardProps) {
               className="absolute inset-0 h-full w-full object-contain"
             />
           )}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to top, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.3) 10%, rgba(0,0,0,0.14) 20%, rgba(0,0,0,0.05) 30%, transparent 40%)",
-            }}
-          />
 
           <div className="absolute top-2 left-2 bg-black/80 rounded-md px-2 py-1.5 text-center min-w-[44px]">
             <div className="text-base font-display font-bold leading-none text-white">

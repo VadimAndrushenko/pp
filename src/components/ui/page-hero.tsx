@@ -1,7 +1,7 @@
 import Image from "next/image"
 import type { ReactNode } from "react"
 import { Breadcrumb, type BreadcrumbItem } from "@/components/layout/breadcrumb"
-import { cn } from "@/components/lib/utils"
+import { cn } from "@/lib/cn"
 
 interface PageHeroFact {
   icon?: ReactNode
@@ -24,7 +24,6 @@ interface PageHeroProps {
   breadcrumb?: BreadcrumbItem[]
   facts?: PageHeroFact[]
   media?: PageHeroMedia
-  mediaBottomFade?: boolean
   align?: "left" | "center"
   className?: string
   titleClassName?: string
@@ -39,7 +38,6 @@ export function PageHero({
   breadcrumb,
   facts,
   media,
-  mediaBottomFade = false,
   align = "left",
   className,
   titleClassName,
@@ -140,12 +138,6 @@ export function PageHero({
             sizes={media.sizes ?? "100vw"}
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/25 lg:via-black/60 lg:to-transparent" />
-          {mediaBottomFade ? (
-            <div className="absolute inset-x-0 bottom-0 h-[20%] bg-gradient-to-t from-black to-transparent" />
-          ) : (
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-black/25" />
-          )}
 
           <div className="container relative z-10 pt-8 lg:pt-12">
             {breadcrumb && <Breadcrumb items={breadcrumb} />}

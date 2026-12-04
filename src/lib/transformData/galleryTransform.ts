@@ -1,4 +1,4 @@
-import type { GalleryVideo as PayloadGalleryVideo } from "@payload-types"
+import type { GalleryVideo as PayloadGalleryVideo } from "@/types/payload-types"
 import type { GalleryVideo } from "@/types"
 
 export const transformGalleryVideos = (

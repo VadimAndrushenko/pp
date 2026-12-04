@@ -8,8 +8,6 @@ import { getEvents } from "@/lib/payload/events"
 import { transformEvents, sortEventsByStart } from "@/lib/transformData"
 import { getSiteSettings } from "@/lib/data/settings"
 
-export const revalidate = 5400
-
 export const metadata: Metadata = {
   title: "Расписание мероприятий — Poidem Pozhrem",
   description:

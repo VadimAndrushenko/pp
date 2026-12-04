@@ -1,4 +1,4 @@
-import type { MenuCategory } from "@payload-types"
+import type { MenuCategory } from "@/types/payload-types"
 import { cache } from "react"
 import { getPayloadClient } from "./payload"
 

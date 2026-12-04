@@ -1,7 +1,7 @@
 "use client"
 
 import { forwardRef, useState } from "react"
-import { cn } from "@/components/lib/utils"
+import { cn } from "@/lib/cn"
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "outline" | "solid" | "ghost"

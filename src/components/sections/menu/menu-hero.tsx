@@ -1,5 +1,5 @@
 import Image from "next/image"
-import type { MenuData } from "@/config/menu-data"
+import type { MenuData } from "@/data/menu"
 
 export function MenuHero({ menu, index }: { menu: MenuData; index?: number }) {
   return (
@@ -12,7 +12,6 @@ export function MenuHero({ menu, index }: { menu: MenuData; index?: number }) {
         className="object-cover"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/25" />
       <div className="relative z-10 flex flex-col justify-center min-h-[240px] max-sm:min-h-[180px] p-6 max-lg:p-5 max-sm:px-4">
         <div className="flex items-center gap-6 max-sm:gap-4">
           <div className="min-w-0 flex-1">

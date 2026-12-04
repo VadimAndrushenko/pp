@@ -1,4 +1,4 @@
-import type { MenuSection as MenuSectionConfig } from "@/config/menu-data"
+import type { MenuSection as MenuSectionConfig } from "@/data/menu"
 import { MenuDishRow } from "@/components/sections/menu/menu-dish-row"
 import { StarDivider } from "@/components/ui/star-divider"
 import { UtensilsCrossed } from "lucide-react"

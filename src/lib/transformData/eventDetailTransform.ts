@@ -1,4 +1,4 @@
-import type { Event } from "@payload-types"
+import type { Event } from "@/types/payload-types"
 
 export interface EventProgramItem {
   icon: string

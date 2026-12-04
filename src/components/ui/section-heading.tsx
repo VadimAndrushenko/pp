@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { cn } from "@/components/lib/utils"
+import { cn } from "@/lib/cn"
 
 interface SectionHeadingProps {
   eyebrow?: string

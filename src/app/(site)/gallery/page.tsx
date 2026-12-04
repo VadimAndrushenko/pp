@@ -7,8 +7,6 @@ import { Section } from "@/components/ui/section"
 import { getGalleryContentData } from "@/lib/data/galleryContent"
 import { buildMetadata } from "@/lib/seo/metadata"
 
-export const revalidate = 5400
-
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getGalleryContentData()
 

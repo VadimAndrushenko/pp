@@ -1,4 +1,4 @@
-import type { MenuDish } from "@/config/menu-data"
+import type { MenuDish } from "@/data/menu"
 
 export function parseVnd(price: string): number {
   const digits = price.match(/\d/g)

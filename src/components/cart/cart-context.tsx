@@ -1,7 +1,7 @@
 "use client"
 
 import { createContext, useContext, useEffect, useMemo, useReducer, useState } from "react"
-import type { MenuData, MenuDish } from "@/config/menu-data"
+import type { MenuData, MenuDish } from "@/data/menu"
 import { getPrices } from "@/lib/pricing"
 
 function buildDishIndex(menuData: MenuData[]): Map<string, MenuDish> {

@@ -5,15 +5,13 @@ import { MenuHero } from "@/components/sections/menu/menu-hero"
 import { MenuNav } from "@/components/sections/menu/menu-nav"
 import { MenuSection } from "@/components/sections/menu/menu-section"
 import { StarDivider } from "@/components/ui/star-divider"
-import type { MenuData } from "@/config/menu-data"
-import { allMenuData } from "@/config/menu-data"
+import type { MenuData } from "@/data/menu"
+import { allMenuData } from "@/data/menu"
 import { buildMetadata } from "@/lib/seo/metadata"
 import { MenuStructuredData } from "@/components/seo/StructuredData"
 import { resolveImageUrlNullable } from "@/lib/transformData/resolveImageUrl"
 import { getMenuCategories } from "@/lib/payload/menu"
 import { transformMenuCategories } from "@/lib/transformData/menuTransform"
-
-export const revalidate = 5400
 
 async function getMenus(): Promise<MenuData[]> {
   const categories = await getMenuCategories()

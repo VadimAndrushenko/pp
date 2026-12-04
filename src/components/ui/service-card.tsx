@@ -1,5 +1,5 @@
 import { Card } from "./card"
-import { cn } from "@/components/lib/utils"
+import { cn } from "@/lib/cn"
 import { AppIcon } from "./app-icon"
 
 interface ServiceCardProps {

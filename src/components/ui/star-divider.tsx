@@ -1,5 +1,5 @@
 import { Star } from "lucide-react"
-import { cn } from "@/components/lib/utils"
+import { cn } from "@/lib/cn"
 
 export function StarDivider({ className }: { className?: string }) {
   return (

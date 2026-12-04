@@ -1,5 +1,5 @@
 import { Sparkles } from "lucide-react"
-import { cn } from "@/components/lib/utils"
+import { cn } from "@/lib/cn"
 import { Section } from "@/components/ui/section"
 
 interface EventDescriptionProps {

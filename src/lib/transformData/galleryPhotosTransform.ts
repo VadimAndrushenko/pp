@@ -1,4 +1,4 @@
-import type { GalleryReport } from "@payload-types"
+import type { GalleryReport } from "@/types/payload-types"
 import type { GalleryPhoto } from "@/types"
 import { formatDateLabel } from "@/collections/components/dateTimeUtils"
 import { resolveImageUrl } from "./resolveImageUrl"

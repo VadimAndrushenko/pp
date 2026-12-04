@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import type { MenuData } from "@/config/menu-data"
+import type { MenuData } from "@/data/menu"
 import { Cloche, BowlSteam, Skewer, OrnamentSnowflake, OrnamentFlower, OrnamentGeometric, Star, Lotus, Glass, Bottle, Pretzel, Crescent, Hookah } from "@/components/icons"
 import { Egg, Salad, Soup, ChefHat, Pizza, ForkKnife, Beer, Sandwich, Hamburger, Coffee, CupSoda, Citrus, Martini, Wine, GlassWater } from "lucide-react"
 

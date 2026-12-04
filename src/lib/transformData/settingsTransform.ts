@@ -1,4 +1,4 @@
-import type { Setting } from "@payload-types"
+import type { Setting } from "@/types/payload-types"
 import { site as siteFallback } from "@/config/site"
 import { links as linksFallback, workingHours as workingHoursFallback } from "@/config/links"
 

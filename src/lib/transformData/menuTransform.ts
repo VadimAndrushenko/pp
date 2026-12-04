@@ -1,5 +1,5 @@
-import type { MenuCategory } from "@payload-types"
-import type { MenuData, MenuDish, MenuSection } from "@/config/menu-data"
+import type { MenuCategory } from "@/types/payload-types"
+import type { MenuData, MenuDish, MenuSection } from "@/data/menu"
 import { resolveImageUrl } from "./resolveImageUrl"
 
 const transformDish = (
