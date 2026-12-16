@@ -37,3 +37,6 @@ next-env.d.ts
 
 .env
 
+# database tooling: миграции и сиды (локальные, не коммитятся)
+/db/
+

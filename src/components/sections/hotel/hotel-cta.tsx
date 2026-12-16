@@ -1,15 +1,18 @@
 import { BedDouble } from "lucide-react"
 import { CtaPanel } from "@/components/ui/cta-panel"
+import { getContent } from "@/i18n/content/get-content"
+import { withLocale } from "@/lib/locale"
 
-export function HotelCta() {
+export function HotelCta({ locale }: { locale?: string }) {
+  const c = getContent(locale).hotel
   return (
     <CtaPanel
       icon={<BedDouble className="h-6 w-6" strokeWidth={1.75} />}
-      eyebrow="остались вопросы?"
-      title="Забронировать номер"
-      description="Напишите или позвоните нам — подскажем свободные даты и поможем с выбором номера."
-      primary={{ href: "/contacts", label: "Связаться с нами" }}
-      secondary={{ href: "/booking", label: "Забронировать стол" }}
+      eyebrow={c.ctaEyebrow}
+      title={c.ctaTitle}
+      description={c.ctaDescription}
+      primary={{ href: withLocale("/contacts", locale), label: c.ctaPrimary }}
+      secondary={{ href: withLocale("/booking", locale), label: c.ctaSecondary }}
     />
   )
 }

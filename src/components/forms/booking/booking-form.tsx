@@ -4,15 +4,13 @@ import { useState } from "react"
 import { Loader2, Send } from "lucide-react"
 
 import { sendNotification } from "@/lib/notify/client"
+import { useDictionary } from "@/components/providers/locale-provider"
 import { BookingFormFields } from "./booking-form-fields"
 import { BookingFormSuccess } from "./booking-form-success"
-import {
-  BOOKING_OCCASIONS as OCCASIONS,
-  BOOKING_REQUIRED_FIELDS as REQUIRED_FIELDS,
-  BOOKING_ZONES as ZONES,
-} from "./booking.constants"
+import { BOOKING_REQUIRED_FIELDS as REQUIRED_FIELDS } from "./booking.constants"
 
 export function BookingForm() {
+  const booking = useDictionary().bookingForm
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle")
   const [showValidation, setShowValidation] = useState(false)
 
@@ -47,9 +45,9 @@ export function BookingForm() {
         date: val("date"),
         time: val("time"),
         guests: val("guestsCount"),
-        zone: ZONES.find((z) => z.value === data.get("zone"))?.label ?? "",
+        zone: booking.zones.find((z) => z.value === data.get("zone"))?.label ?? "",
         occasion:
-          OCCASIONS.find((o) => o.value === data.get("occasion"))?.label ?? "",
+          booking.occasions.find((o) => o.value === data.get("occasion"))?.label ?? "",
         comment: val("comment") || undefined,
       },
     })
@@ -94,15 +92,14 @@ export function BookingForm() {
         {/* ── Ошибка ── */}
         {status === "error" && (
           <p className="rounded-xl border border-[#ef4444]/50 bg-[#ef4444]/10 px-4 py-3 text-sm text-[#ef4444] lg:col-span-2">
-            Не удалось отправить заявку в Telegram. Попробуйте ещё раз.
+            {booking.sendError}
           </p>
         )}
 
         {/* ── Подсказка о незаполненных полях ── */}
         {showValidation && (
           <p className="rounded-xl border border-[#ef4444]/50 bg-[#ef4444]/10 px-4 py-3 text-center text-sm text-[#ef4444] lg:col-span-2">
-            Заполните обязательные поля: Ваше имя, Email / Telegram / WhatsApp, Дата, Время, Сколько
-            вас будет
+            {booking.requiredError}
           </p>
         )}
 
@@ -118,12 +115,11 @@ export function BookingForm() {
           ) : (
             <Send className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
           )}
-          {status === "sending" ? "Отправляем..." : "Забронировать стол"}
+          {status === "sending" ? booking.sending : booking.submit}
         </button>
 
         <p className="text-center text-xs text-white/45 lg:col-span-2">
-          Нажимая кнопку, вы соглашаетесь с тем, что мы перезвоним для подтверждения.
-          Работаем ежедневно 24/7.
+          {booking.consent}
         </p>
       </div>
     </form>

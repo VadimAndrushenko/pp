@@ -3,31 +3,25 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
+import { getContent } from "@/i18n/content/get-content"
+import { withLocale } from "@/lib/locale"
 
-const cards = [
-  {
-    href: "/menu/hookah.pdf",
-    title: "Кальянное меню",
-    subtitle: "Выбери вкус и крепость по своему настроению",
-    image: "/images/hookah/menu-cover.webp",
-    buttonLabel: "Смотреть меню",
-  },
-  {
-    href: "/hookah/out",
-    title: "Выездной кальян",
-    subtitle: "Привезём и установим в любую точку",
-    image: "/images/hookah/delivery-cover.webp",
-    buttonLabel: "Подробнее",
-  },
-]
+const cardImages = ["/images/hookah/menu-cover.webp", "/images/hookah/delivery-cover.webp"]
+const cardHrefs = ["/menu/hookah.pdf", "/hookah/out"]
 
-export function HookahMenuCards() {
+export function HookahMenuCards({ locale }: { locale?: string }) {
+  const c = getContent(locale).hookah.menuCards
+  const cards = c.items.map((item, index) => ({
+    ...item,
+    image: cardImages[index],
+    href: index === 0 ? cardHrefs[0] : withLocale(item.href, locale),
+  }))
   return (
     <Section className="pt-0">
       <SectionHeading
-        eyebrow="выберите формат"
-        title="Меню или"
-        accent="выезд"
+        eyebrow={c.eyebrow}
+        title={c.title}
+        accent={c.accent}
         className="mb-5 lg:mb-6"
       />
 

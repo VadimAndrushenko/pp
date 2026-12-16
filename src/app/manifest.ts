@@ -1,17 +1,27 @@
 import type { MetadataRoute } from "next"
-import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/seo/config"
 
+import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/seo/config"
+import { DEFAULT_LOCALE } from "@/i18n/config"
+import { getDictionary } from "@/i18n/get-dictionary"
+
+/**
+ * Статический PWA-манифест на языке по умолчанию.
+ * Локализованные страницы задают язык через <html lang>, а манифест
+ * генерируется один раз на этапе сборки.
+ */
 export default function manifest(): MetadataRoute.Manifest {
+  const dict = getDictionary(DEFAULT_LOCALE)
+  const name = `${SITE_NAME} — ${dict.seo.restaurantSuffix}`
+
   return {
-    name: `${SITE_NAME} — ресторан на Фукуоке`,
+    name,
     short_name: SITE_NAME,
-    description:
-      "Ресторан русской, кавказской и восточной кухни на Фукуоке. Большие порции, живая музыка, кальяны, мероприятия и доставка.",
+    description: dict.seo.description,
     start_url: "/",
     display: "standalone",
     background_color: "#000000",
     theme_color: "#FF6A00",
-    lang: "ru",
+    lang: DEFAULT_LOCALE,
     dir: "ltr",
     categories: ["food", "lifestyle"],
     icons: [
@@ -34,7 +44,7 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: "1200x630",
         type: "image/jpeg",
         form_factor: "wide",
-        label: `${SITE_NAME} — ресторан на Фукуоке`,
+        label: name,
       },
     ],
   }

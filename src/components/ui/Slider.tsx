@@ -11,6 +11,7 @@ import {
 } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useDictionary } from "@/components/providers/locale-provider";
 
 type ColsConfig = {
   base?: number;
@@ -43,8 +44,8 @@ export default function Slider({
   className = "",
   cols = 1,
   gap = "1rem",
-  locale = "ru",
 }: SliderProps) {
+  const dict = useDictionary();
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
     containScroll: "trimSnaps",
@@ -145,7 +146,7 @@ export default function Slider({
                 type="button"
                 onClick={scrollPrev}
                 disabled={!canScrollPrev}
-                aria-label={locale === "en" ? "Previous slide" : "Предыдущий слайд"}
+                aria-label={dict.a11y.previousSlide}
                 className="flex aspect-square w-9 items-center justify-center rounded-full border border-border-soft bg-surface text-white transition-all hover:bg-accent hover:text-white hover:border-accent disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 <ChevronLeft size={20} strokeWidth={2.5} />
@@ -154,7 +155,7 @@ export default function Slider({
                 type="button"
                 onClick={scrollNext}
                 disabled={!canScrollNext}
-                aria-label={locale === "en" ? "Next slide" : "Следующий слайд"}
+                aria-label={dict.a11y.nextSlide}
                 className="flex aspect-square w-9 items-center justify-center rounded-full border border-border-soft bg-surface text-white transition-all hover:bg-accent hover:text-white hover:border-accent disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 <ChevronRight size={20} strokeWidth={2.5} />

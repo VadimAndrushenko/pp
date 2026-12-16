@@ -21,7 +21,7 @@ export const links = {
   phone: "+84 783 779 879",
   phoneHref: "tel:+84783779879",
   address: "97 Trần Hưng Đạo, Dương Đông, Phú Quốc",
-  addressFull: "97 Trần Hưng Đạo, Дương Đông, Phú Quốc, 2 этаж (вход через Holiday Center)",
+  addressFull: "97 Trần Hưng Đạo, Dương Đông, Phú Quốc, 2 этаж (вход через Holiday Center)",
 } as const
 
 export const workingHours = {

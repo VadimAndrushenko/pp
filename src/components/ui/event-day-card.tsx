@@ -4,25 +4,24 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { cn } from "@/lib/cn"
 import type { EventItem } from "@/types"
+import { useDictionary, useLocale } from "@/components/providers/locale-provider"
+import { pluralize } from "@/i18n/plural"
+import { withLocale } from "@/lib/locale"
 
 interface EventDayCardProps {
   events: EventItem[]
   className?: string
 }
 
-const pluralEvents = (n: number) => {
-  if (n === 1) return "событие"
-  if (n >= 2 && n <= 4) return "события"
-  return "событий"
-}
-
 export function EventDayCard({ events, className }: EventDayCardProps) {
+  const dict = useDictionary()
+  const locale = useLocale()
   const [first] = events
   const router = useRouter()
 
   return (
     <div
-      onClick={() => router.push(`/events/${first.slug}`)}
+      onClick={() => router.push(withLocale(`/events/${first.slug}`, locale))}
       className={cn(
         "group flex h-full w-full cursor-pointer flex-col border border-border-soft/60 transition-[translate,transform,box-shadow,border-color] duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] [@media(hover:hover)]:hover:border-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none rounded-card",
         className,
@@ -41,13 +40,13 @@ export function EventDayCard({ events, className }: EventDayCardProps) {
         <div className="relative mt-2 flex flex-col items-center gap-0.5">
           <span className="text-[11px] uppercase tracking-[0.25em] text-white/45">{first.month}</span>
           <span className="font-display text-4xl leading-none font-bold text-accent">{first.date}</span>
-          <span className="text-lg uppercase tracking-wide text-white">{first.dayOfWeek}</span>
+          <span className="text-lg uppercase tracking-wide text-white">{dict.weekdays[first.dayOfWeek] ?? first.dayOfWeek}</span>
         </div>
 
         <div className="relative mt-2 flex items-center gap-2">
           <div className="h-px w-10 border-t border-dashed border-accent/40" />
           <span className="font-display text-xs uppercase tracking-wide text-white/45">
-            {events.length} {pluralEvents(events.length)}
+            {events.length} {pluralize(locale, events.length, dict.eventsUi.eventPlural)}
           </span>
           <div className="h-px w-10 border-t border-dashed border-accent/40" />
         </div>
@@ -56,7 +55,7 @@ export function EventDayCard({ events, className }: EventDayCardProps) {
           {events.map((event) => (
             <Link
               key={event.id}
-              href={`/events/${event.slug}`}
+              href={withLocale(`/events/${event.slug}`, locale)}
               onClick={(e) => e.stopPropagation()}
               className="group/chip flex flex-col gap-1.5 rounded-lg border-2 border-accent/40 bg-gradient-to-br from-black/60 to-accent/10 px-3 py-2.5 text-left transition-[border-color,background-color,box-shadow] duration-200 hover:border-accent hover:bg-accent/20 hover:shadow-[0_0_20px_color-mix(in_srgb,var(--color-accent)_25%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
@@ -72,7 +71,7 @@ export function EventDayCard({ events, className }: EventDayCardProps) {
                       : "border-white/30/40 text-white/45",
                   )}
                 >
-                  {event.admission === "free" ? "Вход свободный" : "Вход платный"}
+                  {event.admission === "free" ? dict.eventsUi.freeEntry : dict.eventsUi.paidEntry}
                 </span>
               </span>
               <span className="min-w-0 truncate font-display text-sm font-bold uppercase leading-snug text-white transition-colors duration-200 group-hover/chip:text-accent">

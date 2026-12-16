@@ -5,13 +5,14 @@ import {
   computeDateForDayOfWeek,
   computePartsFromIsoDate,
   isDateInCurrentWeek,
+  localizeMonth,
 } from "@/collections/components/dateTimeUtils"
 
 export const sortEventsByStart = (events: EventItem[]): EventItem[] =>
   [...events].sort((a, b) => {
     const dayDiff = Number(a.date) - Number(b.date)
     if (dayDiff !== 0) return dayDiff
-    return a.time.localeCompare(b.time, "ru")
+    return a.time.localeCompare(b.time)
   })
 
 const resolveDateParts = (event: Event, now: Date) => {
@@ -31,7 +32,11 @@ const resolveDateParts = (event: Event, now: Date) => {
   }
 }
 
-export const transformEvents = (events: Event[], now: Date = new Date()): EventItem[] => {
+export const transformEvents = (
+  events: Event[],
+  now: Date = new Date(),
+  locale?: string,
+): EventItem[] => {
   const visible = events.filter((event) => {
     if (event.scheduleType === "one-off") {
       return event.specificDate ? isDateInCurrentWeek(event.specificDate, now) : true
@@ -45,7 +50,7 @@ export const transformEvents = (events: Event[], now: Date = new Date()): EventI
       return {
         id: String(event.id),
         date,
-        month,
+        month: localizeMonth(month, locale),
         dayOfWeek,
         title: event.title,
         tagline: event.cardSubtitle ?? undefined,
@@ -63,7 +68,8 @@ export const transformEvents = (events: Event[], now: Date = new Date()): EventI
   )
 }
 
-export const transformEvent = (event: Event): EventItem => transformEvents([event])[0]
+export const transformEvent = (event: Event, locale?: string): EventItem =>
+  transformEvents([event], new Date(), locale)[0]
 
 export const transformEventBySlug = (event: Event | null): EventItem | null =>
   event ? transformEvent(event) : null

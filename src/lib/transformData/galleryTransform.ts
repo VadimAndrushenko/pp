@@ -1,8 +1,10 @@
 import type { GalleryVideo as PayloadGalleryVideo } from "@/types/payload-types"
 import type { GalleryVideo } from "@/types"
+import { formatDateLabel } from "@/collections/components/dateTimeUtils"
 
 export const transformGalleryVideos = (
   videos: PayloadGalleryVideo[],
+  locale?: string,
 ): GalleryVideo[] =>
   videos.flatMap((album) => {
     const items =
@@ -11,7 +13,7 @@ export const transformGalleryVideos = (
         videoId: video.videoId,
         title: video.title || album.title,
         dateKey: album.dateKey,
-        dateLabel: album.dateLabel,
+        dateLabel: formatDateLabel(album.reportDate || album.dateKey, locale) || album.dateLabel,
       })) ?? []
 
     if (items.length > 0) return items
@@ -23,7 +25,7 @@ export const transformGalleryVideos = (
           videoId: album.videoId,
           title: album.title,
           dateKey: album.dateKey,
-          dateLabel: album.dateLabel,
+          dateLabel: formatDateLabel(album.reportDate || album.dateKey, locale) || album.dateLabel,
         },
       ]
     }

@@ -1,4 +1,6 @@
 export interface MenuDish {
+  /** Стабильный ID блюда из БД: не зависит от языка и используется для корзины и истории заказов. */
+  id: string
   name: string
   description?: string
   subtitle?: string

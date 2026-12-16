@@ -3,6 +3,9 @@ import type { ComponentType, SVGProps } from "react"
 
 import { links as linksFallback } from "@/config/links"
 import type { SiteSettings } from "@/lib/transformData"
+import { getDictionary } from "@/i18n/get-dictionary"
+import { withLocale } from "@/lib/locale"
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/config"
 
 /** Кастомный SVG: скутер для доставки (в lucide-react подходящей иконки нет) */
 function ScooterIcon(props: SVGProps<SVGSVGElement>) {
@@ -77,32 +80,38 @@ function FooterQuickCard({ id, icon: Icon, label, href }: FooterQuickCardProps) 
 }
 
 export const getFooterQuickLinks = (
-  links: SiteSettings["links"] = linksFallback
-): readonly FooterQuickCardProps[] => [
-  { id: "menu", icon: FileText, label: "Меню", href: links.menu },
-  {
-    id: "events",
-    icon: CalendarStarIcon,
-    label: "Афиша мероприятий",
-    href: links.events,
-  },
-  { id: "delivery", icon: ScooterIcon, label: "Доставка", href: links.delivery },
-  { id: "contacts", icon: Phone, label: "Контакты", href: links.contacts },
-] as const
+  links: SiteSettings["links"] = linksFallback,
+  locale: Locale = DEFAULT_LOCALE,
+): readonly FooterQuickCardProps[] => {
+  const dict = getDictionary(locale)
+  return [
+    { id: "menu", icon: FileText, label: dict.footer.quickMenu, href: withLocale(links.menu, locale) },
+    {
+      id: "events",
+      icon: CalendarStarIcon,
+      label: dict.footer.quickEvents,
+      href: withLocale(links.events, locale),
+    },
+    { id: "delivery", icon: ScooterIcon, label: dict.footer.quickDelivery, href: withLocale(links.delivery, locale) },
+    { id: "contacts", icon: Phone, label: dict.footer.quickContacts, href: withLocale(links.contacts, locale) },
+  ] as const
+}
 
 interface FooterQuickGridProps {
   links?: SiteSettings["links"]
+  locale?: Locale
 }
 
 export function FooterQuickGrid({
   links = linksFallback,
+  locale = DEFAULT_LOCALE,
 }: FooterQuickGridProps) {
   return (
     <div
       className="grid grid-cols-2 gap-4"
       data-testid="footer-quick-grid"
     >
-      {getFooterQuickLinks(links).map((item) => (
+      {getFooterQuickLinks(links, locale).map((item) => (
         <FooterQuickCard key={item.id} {...item} />
       ))}
     </div>

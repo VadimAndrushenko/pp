@@ -1,20 +1,22 @@
 import { ContactForm } from "@/components/forms/contact/contact-form"
+import { getContent } from "@/i18n/content/get-content"
 
-export function BanquetCta() {
+export function BanquetCta({ locale }: { locale?: string }) {
+  const c = getContent(locale).banquet
   return (
     <ContactForm
       id="zayavka"
-      title="Оставить заявку"
+      title={c.ctaTitle}
       showContactMeta={false}
       showSocials={false}
       withDate
       withTime
-      messageLabel="Доп. вопросы"
-      messagePlaceholder="Расскажите про мероприятие: повод, количество гостей, пожелания..."
+      messageLabel={c.ctaMessageLabel}
+      messagePlaceholder={c.ctaMessagePlaceholder}
       messageOptional
-      submitLabel="Оставить заявку"
-      submittedLabel="Заявка принята!"
-      footerHint="Мы свяжемся с вами в ближайшее время и обсудим все детали."
+      submitLabel={c.ctaSubmit}
+      submittedLabel={c.ctaSubmitted}
+      footerHint={c.ctaFooterHint}
     />
   )
 }

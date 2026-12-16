@@ -2,6 +2,7 @@ import { Check, Send } from "lucide-react"
 
 import { useSiteLinks } from "@/components/providers/site-links-provider"
 import { CHAT_CONTACTS, type ChatContactId } from "@/config/contact-methods"
+import { useDictionary } from "@/components/providers/locale-provider"
 
 interface OrderSuccessViewProps {
   contact: ChatContactId
@@ -14,6 +15,7 @@ export function OrderSuccessView({
   onSelectContact,
   onClose,
 }: OrderSuccessViewProps) {
+  const cart = useDictionary().cart
   const links = useSiteLinks()
 
   const restaurantContacts: Record<ChatContactId, string> = {
@@ -31,17 +33,16 @@ export function OrderSuccessView({
       </div>
       <div>
         <h3 className="font-display uppercase tracking-widest text-2xl font-bold text-white mb-1.5">
-          Заказ оформлен!
+          {cart.orderSuccessTitle}
         </h3>
         <p className="font-display uppercase tracking-wider text-base text-accent mb-2">
-          Ожидайте подтверждения
+          {cart.orderSuccessSubtitle}
         </p>
         <p className="text-sm text-white/45 leading-relaxed">
-          Менеджер проверит наличие блюд, итоговую стоимость и точное время доставки
-          и свяжется с вами.
+          {cart.orderSuccessText}
         </p>
         <p className="text-sm text-white/45 leading-relaxed mt-2">
-          Обычно это занимает 5–15 минут.
+          {cart.orderSuccessTime}
         </p>
       </div>
       <div className="w-full max-w-xs space-y-3">
@@ -68,14 +69,14 @@ export function OrderSuccessView({
           className="flex w-full items-center justify-center gap-2.5 py-3.5 rounded-full border-2 border-accent/60 bg-accent/10 text-accent font-display uppercase tracking-widest font-bold text-sm transition-all duration-300 hover:bg-accent hover:text-black hover:shadow-[0_0_26px_color-mix(in_srgb,var(--color-accent)_50%,transparent)] active:scale-[0.97]"
         >
           <ContactIcon className="w-[18px] h-[18px]" strokeWidth={2.2} />
-          Написать нам
+          {cart.writeUs}
         </a>
       </div>
       <button
         onClick={onClose}
         className="px-8 py-3 rounded-full bg-gradient-to-r from-accent to-accent-hover font-display uppercase tracking-widest font-bold text-black text-sm transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_26px_color-mix(in_srgb,var(--color-accent)_50%,transparent)] active:scale-[0.97]"
       >
-        Отлично
+        {cart.great}
       </button>
     </div>
   )

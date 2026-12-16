@@ -2,8 +2,10 @@ import { ChevronDown, Trash2 } from "lucide-react"
 
 import { AddToCartControl } from "@/components/cart/add-to-cart-control"
 import type { CartItem } from "@/components/cart/cart-context"
+import { hasDishDetails } from "@/components/cart/lib/has-dish-details"
 import { OutOfStockBadge } from "@/components/ui/out-of-stock"
 import { getPrices } from "@/lib/pricing"
+import { useDictionary } from "@/components/providers/locale-provider"
 
 interface CartItemCardProps {
   item: CartItem
@@ -20,7 +22,10 @@ export function CartItemCard({
   onRemove,
   animationDelay,
 }: CartItemCardProps) {
+  const dict = useDictionary()
+  const cart = dict.cart
   const prices = getPrices(item.dish)
+  const hasDetails = hasDishDetails(item.dish)
 
   return (
     <div
@@ -29,15 +34,18 @@ export function CartItemCard({
     >
       <button
         onClick={onRemove}
-        aria-label={`Убрать ${item.dish.name}`}
+        aria-label={`${cart.removeItem}: ${item.dish.name}`}
         className="absolute top-3 right-3 flex items-center justify-center w-7 h-7 rounded-full text-white/45 transition-all duration-200 hover:text-neon-red hover:bg-neon-red/10"
       >
         <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
       </button>
       <button
-        onClick={onToggle}
-        aria-label={`Подробнее о «${item.dish.name}»`}
-        className="w-full text-left pr-8"
+        type="button"
+        onClick={hasDetails ? onToggle : undefined}
+        disabled={!hasDetails}
+        aria-expanded={hasDetails ? expanded : undefined}
+        aria-label={hasDetails ? `${cart.detailsAbout} «${item.dish.name}»` : undefined}
+        className={`w-full text-left pr-8 ${hasDetails ? "" : "cursor-default"}`}
       >
         <span className="flex items-start gap-2">
           <span
@@ -47,12 +55,14 @@ export function CartItemCard({
           >
             {item.dish.name}
           </span>
-          <ChevronDown
-            className={`w-4 h-4 mt-0.5 shrink-0 text-accent transition-transform duration-300 ${
-              expanded ? "rotate-180" : ""
-            }`}
-            strokeWidth={2.2}
-          />
+          {hasDetails && (
+            <ChevronDown
+              className={`w-4 h-4 mt-0.5 shrink-0 text-accent transition-transform duration-300 ${
+                expanded ? "rotate-180" : ""
+              }`}
+              strokeWidth={2.2}
+            />
+          )}
         </span>
         {item.dish.weight && (
           <span className="block text-xs text-accent font-display uppercase tracking-wider mt-0.5">
@@ -70,7 +80,7 @@ export function CartItemCard({
                     : "text-success border-success/50 bg-success/10"
                 }`}
               >
-                {b}
+                {dict.badges[b] ?? b}
               </span>
             ))}
           </span>
@@ -97,12 +107,12 @@ export function CartItemCard({
           </span>
         </span>
       </div>
-      {expanded && (
+      {hasDetails && expanded && (
         <div className="animate-fade-up mt-3 pt-3 border-t border-border-soft/20 space-y-2 text-sm leading-relaxed">
           {item.dish.description && (
             <p>
               <span className="font-display uppercase tracking-wider text-accent text-sm">
-                Описание:{" "}
+                {cart.description}{" "}
               </span>
               <span className="text-white/45 text-sm">{item.dish.description}</span>
             </p>
@@ -110,7 +120,7 @@ export function CartItemCard({
           {item.dish.subtitle && (
             <p>
               <span className="font-display uppercase tracking-wider text-accent text-sm">
-                На выбор:{" "}
+                {cart.choice}{" "}
               </span>
               <span className="text-white/45 text-sm">{item.dish.subtitle}</span>
             </p>
@@ -118,7 +128,7 @@ export function CartItemCard({
           {item.dish.base && (
             <p>
               <span className="font-display uppercase tracking-wider text-accent text-sm">
-                Основа на выбор:{" "}
+                {cart.base}{" "}
               </span>
               <span className="text-white/45 text-sm">{item.dish.base}</span>
             </p>
@@ -126,7 +136,7 @@ export function CartItemCard({
           {item.dish.composition && (
             <p>
               <span className="font-display uppercase tracking-wider text-accent text-sm">
-                Состав:{" "}
+                {cart.composition}{" "}
               </span>
               <span className="text-white/45 text-sm">{item.dish.composition}</span>
             </p>

@@ -1,43 +1,38 @@
 import type { MenuCategory } from "@/types/payload-types"
 import { cache } from "react"
+import { unstable_cache } from "next/cache"
+
+import { CONTENT_CACHE_TAGS, CONTENT_REVALIDATE_SECONDS } from "@/lib/content-cache"
+import { DEFAULT_LOCALE, type Locale, getLocale } from "@/i18n/config"
 import { getPayloadClient } from "./payload"
 
-export const getMenuCategories = cache(async (): Promise<MenuCategory[]> => {
-  try {
+const loadMenuCategories = unstable_cache(
+  async (locale: Locale): Promise<MenuCategory[]> => {
     const payload = await getPayloadClient()
 
     const { docs } = await payload.find({
       collection: "menu-categories",
       sort: "order",
-      limit: 100,
+      pagination: false,
       draft: false,
       depth: 1,
+      locale,
     })
 
     return docs as MenuCategory[]
-  } catch (error) {
-    console.error("❌ Ошибка getMenuCategories:", error)
-    return []
-  }
+  },
+  ["menu-categories"],
+  {
+    revalidate: CONTENT_REVALIDATE_SECONDS,
+    tags: [CONTENT_CACHE_TAGS.menu],
+  },
+)
+
+export const getMenuCategories = cache((locale?: string): Promise<MenuCategory[]> => {
+  return loadMenuCategories(getLocale(locale))
 })
 
-export const getMenuCategoryBySlug = cache(async (slug: string): Promise<MenuCategory | null> => {
-  try {
-    const payload = await getPayloadClient()
-
-    const { docs } = await payload.find({
-      collection: "menu-categories",
-      where: {
-        slug: { equals: slug },
-      },
-      depth: 3,
-      limit: 1,
-      draft: false,
-    })
-
-    return (docs[0] as MenuCategory) || null
-  } catch (error) {
-    console.error("❌ Ошибка getMenuCategoryBySlug:", error)
-    return null
-  }
-})
+export async function getMenuSlugs(): Promise<string[]> {
+  const categories = await getMenuCategories(DEFAULT_LOCALE)
+  return categories.map((category) => category.slug).filter(Boolean)
+}

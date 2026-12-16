@@ -6,10 +6,10 @@ import type {
   OrderRequestData,
   RenderedNotification,
 } from "./types";
+import { INTL_LOCALE, getLocale } from "@/i18n/config";
 
 const formatDate = (locale?: string): string => {
-  const dateLocale = locale === "en" ? "en-GB" : "ru-RU";
-  return new Date().toLocaleString(dateLocale);
+  return new Date().toLocaleString(INTL_LOCALE[getLocale(locale)]);
 };
 
 const formatOrderDate = (): string => new Date().toLocaleString("de-DE");

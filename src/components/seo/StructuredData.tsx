@@ -1,6 +1,9 @@
 import type { Event as EventType } from '@/types/payload-types'
 import type { MenuData } from '@/data/menu'
 import { DEFAULT_OG_IMAGE, GEO, SITE_NAME, siteUrl } from '@/lib/seo/config'
+import { INTL_LOCALE, getLocale } from '@/i18n/config'
+import { withLocale } from '@/lib/locale'
+import { getDictionary } from '@/i18n/get-dictionary'
 
 export interface BreadcrumbJsonItem {
   label: string
@@ -27,10 +30,17 @@ const resolveMediaUrl = (media: unknown): string => {
  * 🍞 Хлебные крошки в разметке Schema.org.
  * Повторяет визуальные крошки, поэтому rich snippet и страница не расходятся.
  */
-export function BreadcrumbStructuredData({ items }: { items: BreadcrumbJsonItem[] }) {
+export function BreadcrumbStructuredData({
+  items,
+  locale,
+}: {
+  items: BreadcrumbJsonItem[]
+  locale?: string
+}) {
   if (items.length === 0) return null
 
-  const itemList = [{ label: 'Главная', href: '/' }, ...items].map((item, index) => ({
+  const dict = getDictionary(locale)
+  const itemList = [{ label: dict.common.home, href: withLocale('/', locale) }, ...items].map((item, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     name: item.label,
@@ -51,7 +61,8 @@ export function BreadcrumbStructuredData({ items }: { items: BreadcrumbJsonItem[
 /**
  * 🏠 Сайт + действие поиска. Даёт знать поисковику, что это ресторан, а не блог.
  */
-export function WebSiteStructuredData() {
+export function WebSiteStructuredData({ locale }: { locale?: string }) {
+  const l = getLocale(locale)
   return (
     <JsonLd
       data={{
@@ -59,7 +70,7 @@ export function WebSiteStructuredData() {
         '@type': 'WebSite',
         name: SITE_NAME,
         url: siteUrl,
-        inLanguage: 'ru-RU',
+        inLanguage: INTL_LOCALE[l],
         publisher: { '@type': 'Organization', name: SITE_NAME, url: siteUrl },
       }}
     />
@@ -73,7 +84,9 @@ export function RestaurantStructuredData({
   site,
   links,
   workingHours,
+  locale,
 }: {
+  locale?: string
   site: { name: string; description?: string | null; cuisines?: string | null }
   links: {
     phone?: string | null
@@ -90,6 +103,8 @@ export function RestaurantStructuredData({
   }
   workingHours?: { daily?: { label?: string; hours?: string; highlighted?: boolean } | null } | null
 }) {
+  const l = getLocale(locale)
+  const dict = getDictionary(locale)
   const cuisines = clean(site.cuisines)
     .split(/[•·,]/)
     .map((item) => item.trim())
@@ -118,7 +133,7 @@ export function RestaurantStructuredData({
         ...(clean(links.googleMaps) ? { hasMap: clean(links.googleMaps) } : {}),
         address: {
           '@type': 'PostalAddress',
-          streetAddress: '97 Trần Hưng Đạo, 2 этаж (вход через Holiday Center)',
+          streetAddress: dict.seo.streetAddress,
           addressLocality: 'Dương Đông',
           addressRegion: 'Phú Quốc',
           addressCountry: 'VN',
@@ -152,7 +167,7 @@ export function RestaurantStructuredData({
           links.youtube,
           links.zalo,
         ].filter(Boolean),
-        ...(clean(links.menu) ? { hasMenu: `${siteUrl}/menu` } : {}),
+        ...(clean(links.menu) ? { hasMenu: `${siteUrl}${withLocale('/menu', l)}` } : {}),
       }}
     />
   )
@@ -164,7 +179,9 @@ export function RestaurantStructuredData({
 export function EventStructuredData({
   event,
   links,
+  locale,
 }: {
+  locale?: string
   event: Pick<
     EventType,
     | 'title'
@@ -179,7 +196,8 @@ export function EventStructuredData({
   >
   links?: { addressFull?: string | null; phoneHref?: string | null } | null
 }) {
-  const url = `${siteUrl}/events/${event.slug}`
+  const l = getLocale(locale)
+  const url = `${siteUrl}${withLocale(`/events/${event.slug}`, l)}`
 
   const rawDate = event.scheduleType === 'one-off' ? clean(event.specificDate) : clean(event.date)
 
@@ -240,8 +258,9 @@ export function EventStructuredData({
 /**
  * 📋 Меню по схеме Google для ресторанов.
  */
-export function MenuStructuredData({ menu }: { menu: MenuData }) {
-  const url = `${siteUrl}/menu/${menu.id}`
+export function MenuStructuredData({ menu, locale }: { menu: MenuData; locale?: string }) {
+  const l = getLocale(locale)
+  const url = `${siteUrl}${withLocale(`/menu/${menu.id}`, l)}`
 
   const sections = (menu.sections ?? [])
     .filter((section) => (section?.dishes ?? []).length > 0)
@@ -277,7 +296,7 @@ export function MenuStructuredData({ menu }: { menu: MenuData }) {
         name: menu.title,
         ...(clean(menu.subtitle) ? { description: clean(menu.subtitle) } : {}),
         url,
-        inLanguage: 'ru-RU',
+        inLanguage: INTL_LOCALE[l],
         ...(sections.length > 0 ? { hasMenuSection: sections } : {}),
       }}
     />
@@ -291,11 +310,14 @@ export function WebPageStructuredData({
   title,
   description,
   path,
+  locale,
 }: {
   title: string
   description?: string | null
   path: string
+  locale?: string
 }) {
+  const l = getLocale(locale)
   return (
     <JsonLd
       data={{
@@ -303,9 +325,9 @@ export function WebPageStructuredData({
         '@type': 'WebPage',
         name: title,
         description: clean(description) || undefined,
-        url: `${siteUrl}${path}`,
+        url: `${siteUrl}${withLocale(path, l)}`,
         isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: siteUrl },
-        inLanguage: 'ru-RU',
+        inLanguage: INTL_LOCALE[l],
       }}
     />
   )

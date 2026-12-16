@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import type { MenuData } from "@/data/menu"
+import { withLocale } from "@/lib/locale"
 import { Cloche, BowlSteam, Skewer, OrnamentSnowflake, OrnamentFlower, OrnamentGeometric, Star, Lotus, Glass, Bottle, Pretzel, Crescent, Hookah } from "@/components/icons"
 import { Egg, Salad, Soup, ChefHat, Pizza, ForkKnife, Beer, Sandwich, Hamburger, Coffee, CupSoda, Citrus, Martini, Wine, GlassWater } from "lucide-react"
 
@@ -35,9 +36,9 @@ const iconMap: Record<string, React.ComponentType<{ className?: string; style?: 
   "glass-water": GlassWater,
 }
 
-export function MenuCategoryCard({ item, icon, href, priority, index, large, showSubtitle }: { item: MenuData; icon: string; href?: string; priority?: boolean; index?: number; large?: boolean; showSubtitle?: boolean }) {
+export function MenuCategoryCard({ item, icon, href, priority, index, large, showSubtitle, dishCountSuffix = "", locale }: { item: MenuData; icon: string; href?: string; priority?: boolean; index?: number; large?: boolean; showSubtitle?: boolean; dishCountSuffix?: string; locale?: string }) {
   const Icon = iconMap[icon]
-  const link = href ?? `/menu/${item.id}`
+  const link = withLocale(href ?? `/menu/${item.id}`, locale)
   const dishCount = item.sections.reduce((acc, section) => acc + section.dishes.length, 0)
 
   return (
@@ -80,7 +81,7 @@ export function MenuCategoryCard({ item, icon, href, priority, index, large, sho
             <span className={`font-display uppercase tracking-widest text-white/65 border border-border-soft/40 rounded-sm px-1.5 py-0.5 bg-black/30 whitespace-nowrap ${
               large ? "text-xs" : "text-[10px]"
             }`}>
-              {dishCount} блюд
+              {dishCount} {dishCountSuffix}
             </span>
           )}
         </div>

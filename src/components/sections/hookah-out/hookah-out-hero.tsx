@@ -1,24 +1,28 @@
 import { Truck, Clock, Flame, Leaf } from "lucide-react"
 import { PageHero } from "@/components/ui/page-hero"
+import { getContent } from "@/i18n/content/get-content"
+import { withLocale } from "@/lib/locale"
 
-export function HookahOutHero() {
+export function HookahOutHero({ locale }: { locale?: string }) {
+  const c = getContent(locale).hookahOut
   return (
     <PageHero
-      breadcrumb={[{ label: "Кальяны", href: "/hookah" }, { label: "Выездной кальян" }]}
-      eyebrow="привезём и всё подготовим"
-      title="Выездной"
-      accent="кальян"
-      description="Привезём полностью готовый кальян в отель, на виллу или в апартаменты. Всё для вашего комфорта и отдыха!"
+      locale={locale}
+      breadcrumb={[{ label: c.breadcrumbParent, href: withLocale("/hookah", locale) }, { label: c.breadcrumb }]}
+      eyebrow={c.eyebrow}
+      title={c.title}
+      accent={c.accent}
+      description={c.description}
       facts={[
-        { icon: <Flame className="h-4 w-4" strokeWidth={1.75} />, label: "Табак", value: "Must Have, Darkside" },
-        { icon: <Leaf className="h-4 w-4" strokeWidth={1.75} />, label: "Вкусы", value: "40+" },
-        { icon: <Clock className="h-4 w-4" strokeWidth={1.75} />, label: "Готовность", value: "5–7 мин" },
-        { icon: <Truck className="h-4 w-4" strokeWidth={1.75} />, label: "Доставка", value: "45–60 мин" },
-        { icon: <Clock className="h-4 w-4" strokeWidth={1.75} />, label: "Работаем", value: "24/7" },
+        { icon: <Flame className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.tobacco, value: c.facts.tobaccoValue },
+        { icon: <Leaf className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.flavors, value: c.facts.flavorsValue },
+        { icon: <Clock className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.readiness, value: c.facts.readinessValue },
+        { icon: <Truck className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.delivery, value: c.facts.deliveryValue },
+        { icon: <Clock className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.hours, value: c.facts.hoursValue },
       ]}
       media={{
         src: "/images/hookah/delivery-cover.webp",
-        alt: "Выездной кальян",
+        alt: c.imageAlt,
         priority: true,
       }}
     />

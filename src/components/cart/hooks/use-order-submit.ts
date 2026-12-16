@@ -22,6 +22,7 @@ function toOrderItems(items: CartItem[]) {
   return items.map((item) => {
     const prices = getPrices(item.dish)
     return {
+      dishId: item.dish.id,
       name: item.dish.name,
       quantity: item.quantity,
       price: prices.final,

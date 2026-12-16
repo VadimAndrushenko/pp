@@ -9,6 +9,7 @@ import { ArrowRight } from "lucide-react"
 import type { EventItem } from "@/types"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
+import { useContent } from "@/components/providers/locale-provider"
 
 interface EventsPreviewProps {
   title?: string
@@ -19,12 +20,14 @@ interface EventsPreviewProps {
 }
 
 export function EventsPreview({
-  title = "Афиша мероприятий",
+  title,
   events,
   linkHref,
   linkLabel,
   cardVariant = "carousel",
 }: EventsPreviewProps) {
+  const content = useContent()
+  const heading = title ?? content.events.title
   const groupedByDay = useMemo(() => {
     const days: Array<{ events: EventItem[] }> = []
     for (const event of events) {
@@ -38,7 +41,7 @@ export function EventsPreview({
   return (
     <Section className="pt-0">
       <SectionHeading
-        title={title}
+        title={heading}
         action={
           linkLabel && linkHref ? (
             <Link

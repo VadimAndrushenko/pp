@@ -1,18 +1,21 @@
 import { BedDouble, Wifi, Coffee } from "lucide-react"
 import { PageHero } from "@/components/ui/page-hero"
+import { getContent } from "@/i18n/content/get-content"
 
-export function HotelHero() {
+export function HotelHero({ locale }: { locale?: string }) {
+  const c = getContent(locale).hotel
   return (
     <PageHero
-      breadcrumb={[{ label: "Отель" }]}
-      eyebrow="комфорт рядом с рестораном"
-      title="Отель"
-      accent="на Фукуоке"
-      description="Уютные номера в нескольких шагах от ресторана. Идеальное место, чтобы отдохнуть после насыщенного дня на острове."
+      locale={locale}
+      breadcrumb={[{ label: c.breadcrumb }]}
+      eyebrow={c.eyebrow}
+      title={c.title}
+      accent={c.accent}
+      description={c.description}
       facts={[
-        { icon: <BedDouble className="h-4 w-4" strokeWidth={1.75} />, label: "Номера", value: "Уютные" },
-        { icon: <Wifi className="h-4 w-4" strokeWidth={1.75} />, label: "Связь", value: "Wi-Fi" },
-        { icon: <Coffee className="h-4 w-4" strokeWidth={1.75} />, label: "Утро", value: "Завтрак" },
+        { icon: <BedDouble className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.rooms, value: c.facts.roomsValue },
+        { icon: <Wifi className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.connection, value: c.facts.connectionValue },
+        { icon: <Coffee className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.morning, value: c.facts.morningValue },
       ]}
     />
   )

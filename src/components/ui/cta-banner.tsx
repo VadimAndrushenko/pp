@@ -2,9 +2,14 @@ import Link from "next/link"
 import { Card } from "@/components/ui/card"
 import { Info, Send, MessageCircle } from "lucide-react"
 import { getSiteSettings } from "@/lib/data/settings"
+import { getContent } from "@/i18n/content/get-content"
+import { getLocale } from "@/i18n/config"
+import { withLocale } from "@/lib/locale"
 
-export async function CTABanner() {
-  const { links } = await getSiteSettings()
+export async function CTABanner({ locale }: { locale?: string }) {
+  const l = getLocale(locale)
+  const { links } = await getSiteSettings(l)
+  const c = getContent(l).hookah.cta
   return (
     <div className="section-py">
       <Card
@@ -33,7 +38,7 @@ export async function CTABanner() {
             <Info className="w-6 h-6 text-white" strokeWidth={2} />
           </div>
           <p className="text-sm sm:text-base lg:text-lg font-semibold text-white drop-shadow-lg">
-            Бронируй выездной кальян прямо сейчас — <span className="text-accent">доставим за 30 минут</span>
+            {c.text} <span className="text-accent">{c.accent}</span>
           </p>
         </div>
 
@@ -60,10 +65,10 @@ export async function CTABanner() {
           </div>
 
           <Link
-            href="/hookah/out"
+            href={withLocale("/hookah/out", l)}
             className="inline-flex items-center justify-center rounded-full border border-accent bg-accent px-10 py-4 shrink-0 whitespace-nowrap font-display text-base font-bold uppercase tracking-wider text-black shadow-[0_0_30px_color-mix(in_srgb,var(--color-accent)_50%,transparent)] transition-all duration-300 hover:scale-110 hover:bg-accent-hover hover:shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_70%,transparent)] animate-pulse hover:animate-none max-sm:px-8"
           >
-            Заказать
+            {c.button}
           </Link>
         </div>
       </Card>

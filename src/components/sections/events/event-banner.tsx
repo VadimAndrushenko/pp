@@ -1,9 +1,11 @@
 import { Mic, Music2, Sparkles } from "lucide-react"
 import { Section } from "@/components/ui/section"
+import { getContent } from "@/i18n/content/get-content"
 
 const EQUALIZER = [24, 42, 18, 56, 34, 68, 28, 48, 20, 60, 38, 52, 26, 44, 16, 58]
 
-export function EventBanner() {
+export function EventBanner({ locale }: { locale?: string }) {
+  const content = getContent(locale).eventDetail
   return (
     <Section className="pt-0">
       <div className="relative isolate overflow-hidden rounded-card border border-white/10 bg-[#080808]">
@@ -41,18 +43,18 @@ export function EventBanner() {
             </span>
 
             <p className="mt-4 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/45 sm:mt-6 sm:text-xs sm:tracking-[0.26em]">
-              После основной программы
+              {content.afterProgram}
             </p>
 
             <h2 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[0.88] tracking-tight text-white sm:text-5xl lg:text-7xl">
-              Караоке
+              {content.karaoke}
               <br />
-              <span className="text-accent">и танцы</span>
+              <span className="text-accent">{content.andDance}</span>
             </h2>
 
             <p className="mt-5 flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-white/85 sm:text-lg lg:text-xl">
               <Sparkles className="h-4 w-4 shrink-0 text-accent sm:h-5 sm:w-5" strokeWidth={2} />
-              До самого утра!
+              {content.untilMorning}
             </p>
           </div>
 

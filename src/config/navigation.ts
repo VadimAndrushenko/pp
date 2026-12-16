@@ -10,16 +10,15 @@ import {
 
 export interface MainLink {
   href: string
-  label: string
   icon: LucideIcon
 }
 
 /** Основная навигация сайта (desktop + mobile). */
 export const MAIN_LINKS: MainLink[] = [
-  { href: "/menu", label: "Меню", icon: UtensilsCrossed },
-  { href: "/events", label: "Афиша", icon: CalendarDays },
-  { href: "/hookah", label: "Кальяны", icon: Cigarette },
-  { href: "/delivery", label: "Доставка", icon: Truck },
-  { href: "/booking", label: "Бронь", icon: CalendarCheck },
-  { href: "/gallery", label: "Как у нас", icon: Camera },
+  { href: "/menu", icon: UtensilsCrossed },
+  { href: "/events", icon: CalendarDays },
+  { href: "/hookah", icon: Cigarette },
+  { href: "/delivery", icon: Truck },
+  { href: "/booking", icon: CalendarCheck },
+  { href: "/gallery", icon: Camera },
 ]

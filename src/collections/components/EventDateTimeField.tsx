@@ -9,6 +9,8 @@ import {
   computeDateForDayOfWeek,
   computePartsFromIsoDate,
   formatISODate,
+  localizeDayOfWeek,
+  localizeMonth,
 } from "./dateTimeUtils"
 
 const labelStyle: React.CSSProperties = {
@@ -76,10 +78,12 @@ export default function EventDateTimeField() {
       : null
 
   const shownDate = computedDate
-    ? `${computedDate.date} ${computedDate.month} (${computedDate.dayOfWeek})`
+    ? `${computedDate.date} ${localizeMonth(computedDate.month)} (${localizeDayOfWeek(computedDate.dayOfWeek)})`
     : (() => {
         const computed = computeDateForDayOfWeek(dayOfWeek)
-        return computed.date ? `${computed.date} ${computed.month}` : `${dateField.value || ""} ${monthField.value || ""}`.trim() || "—"
+        return computed.date
+          ? `${computed.date} ${localizeMonth(computed.month)}`
+          : `${dateField.value || ""} ${monthField.value || ""}`.trim() || "—"
       })()
 
   const handleTypeChange = (value: string) => {

@@ -1,4 +1,5 @@
 import { AtSign, Calendar, Clock, MessageSquare, User } from "lucide-react"
+import { useDictionary } from "@/components/providers/locale-provider"
 
 import {
   CONTACT_FIELD_CLS,
@@ -21,6 +22,7 @@ export function ContactFormFields({
   messagePlaceholder,
   messageOptional,
 }: ContactFormFieldsProps) {
+  const f = useDictionary().contactForm
   const showExtras = withDate || withTime
 
   return (
@@ -28,14 +30,14 @@ export function ContactFormFields({
       <label className="flex flex-col gap-1.5">
         <span className={CONTACT_LABEL_CLS}>
           <User className="h-3.5 w-3.5 text-accent" />
-          Ваше имя <span className={CONTACT_REQUIRED_CLS}>*</span>
+          {f.name} <span className={CONTACT_REQUIRED_CLS}>*</span>
         </span>
         <input
           required
           type="text"
           name="name"
           data-testid="contact-form-name"
-          placeholder="Иван Иванов"
+          placeholder={f.namePlaceholder}
           className={CONTACT_FIELD_CLS}
         />
       </label>
@@ -65,7 +67,7 @@ export function ContactFormFields({
             <label className="flex flex-col gap-1.5">
               <span className={CONTACT_LABEL_CLS}>
                 <Calendar className="h-3.5 w-3.5 text-accent" />
-                Желаемая дата
+                {f.desiredDate}
               </span>
               <input
                 type="date"
@@ -79,7 +81,7 @@ export function ContactFormFields({
             <label className="flex flex-col gap-1.5">
               <span className={CONTACT_LABEL_CLS}>
                 <Clock className="h-3.5 w-3.5 text-accent" />
-                Желаемое время
+                {f.desiredTime}
               </span>
               <input
                 type="time"

@@ -2,6 +2,8 @@ import { Card } from "./card"
 import { Badge } from "./badge"
 import type { EventItem } from "@/types"
 import { Clock, ChevronRight } from "lucide-react"
+import { useDictionary, useLocale } from "@/components/providers/locale-provider"
+import { withLocale } from "@/lib/locale"
 
 interface EventCardProps {
   event: EventItem
@@ -9,9 +11,12 @@ interface EventCardProps {
 }
 
 export function EventCard({ event, variant = "full" }: EventCardProps) {
+  const dict = useDictionary()
+  const locale = useLocale()
+  const day = dict.weekdays[event.dayOfWeek] ?? event.dayOfWeek
   if (variant === "compact") {
     return (
-      <Card as="a" href={`/events/${event.slug}`} className="flex flex-col gap-3 min-w-[200px]">
+      <Card as="a" href={withLocale(`/events/${event.slug}`, locale)} className="flex flex-col gap-3 min-w-[200px]">
         <div className="text-center">
           <div className="text-2xl font-display font-bold text-accent">{event.date}</div>
           <div className="text-xs text-white/45 uppercase">{event.month}</div>
@@ -30,7 +35,7 @@ export function EventCard({ event, variant = "full" }: EventCardProps) {
         <h4 className="text-sm font-display uppercase text-white">{event.title}</h4>
         <div className="flex items-center gap-1 text-xs text-white/45">
           <Clock className="w-3 h-3" />
-          <span>{event.dayOfWeek}, {event.time}</span>
+          <span>{day}, {event.time}</span>
         </div>
       </Card>
     )
@@ -39,7 +44,7 @@ export function EventCard({ event, variant = "full" }: EventCardProps) {
   if (variant === "carousel") {
     return (
       <a
-        href={`/events/${event.slug}`}
+        href={withLocale(`/events/${event.slug}`, locale)}
         className="group w-full border border-transparent transition-[translate,transform,box-shadow,border-color] duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] [@media(hover:hover)]:hover:border-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none rounded-card cursor-pointer"
       >
         <div className="relative w-full aspect-[4/5] rounded-card overflow-hidden bg-surface">
@@ -69,7 +74,7 @@ export function EventCard({ event, variant = "full" }: EventCardProps) {
           </h3>
           <div className="flex items-center justify-center gap-1 mt-1.5 text-xs text-white/45 uppercase tracking-wide">
             <Clock className="w-3 h-3 shrink-0" />
-            <span>{event.dayOfWeek}, {event.time}</span>
+            <span>{day}, {event.time}</span>
           </div>
         </div>
       </a>
@@ -78,7 +83,7 @@ export function EventCard({ event, variant = "full" }: EventCardProps) {
 
   /* FULL variant (events page) */
   return (
-    <Card as="a" href={`/events/${event.slug}`} className="grid grid-cols-[auto_1fr_auto] gap-4 max-md:grid-cols-[1fr_auto] items-start">
+    <Card as="a" href={withLocale(`/events/${event.slug}`, locale)} className="grid grid-cols-[auto_1fr_auto] gap-4 max-md:grid-cols-[1fr_auto] items-start">
       <div className="col-span-1 col-start-2 max-md:col-span-2 max-md:col-start-auto">
         <div className="w-full h-36 rounded-sm overflow-hidden mb-3 relative">
           {event.image && (
@@ -106,7 +111,7 @@ export function EventCard({ event, variant = "full" }: EventCardProps) {
           {event.admission === "free" && (
             <>
               <span>|</span>
-              <span className="font-display uppercase tracking-wider text-accent">Вход свободный</span>
+              <span className="font-display uppercase tracking-wider text-accent">{dict.eventsUi.freeEntry}</span>
             </>
           )}
         </div>
@@ -119,7 +124,7 @@ export function EventCard({ event, variant = "full" }: EventCardProps) {
           {event.date}
         </div>
         <div className="text-xl text-white uppercase mt-1 max-md:mt-0">{event.month}</div>
-        <div className="text-lg text-accent mt-1 max-md:mt-0">{event.dayOfWeek}</div>
+        <div className="text-lg text-accent mt-1 max-md:mt-0">{day}</div>
       </div>
 
       <ChevronRight

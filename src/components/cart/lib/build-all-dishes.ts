@@ -1,20 +1,26 @@
 import type { MenuData } from "@/data/menu"
 import type { AllDish } from "@/components/cart/cart.types"
 
-export function buildAllDishes(menuData: MenuData[]): AllDish[] {
+interface MenuGroupLabels {
+  alcohol: string
+  nonAlcohol: string
+  main: string
+}
+
+export function buildAllDishes(menuData: MenuData[], labels: MenuGroupLabels): AllDish[] {
   return menuData.flatMap((menu) =>
     menu.sections.flatMap((section) =>
       section.dishes.map((dish) => ({
-        key: `${menu.id}::${section.id}::${dish.name}`,
+        key: dish.id,
         dish,
         menuTitle: menu.title,
         sectionTitle: section.title,
         menuGroup:
           menu.group === "alcohol"
-            ? "Алкогольное меню"
+            ? labels.alcohol
             : menu.group === "non-alcohol"
-              ? "Безалкогольное меню"
-              : "Основное меню",
+              ? labels.nonAlcohol
+              : labels.main,
       })),
     ),
   )

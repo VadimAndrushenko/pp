@@ -1,10 +1,11 @@
 import type { CheckoutForm } from "./cart.types"
+import { INTL_LOCALE, getLocale } from "@/i18n/config"
 
 export const BADGE_FILTERS = [
-  { label: "Все", value: null },
-  { label: "Веганское", value: "веганское блюдо" },
-  { label: "Вегетарианское", value: "вегетарианское блюдо" },
-  { label: "Без сахара", value: "без добавленного сахара" },
+  { key: "all", value: null },
+  { key: "vegan", value: "веганское блюдо" },
+  { key: "vegetarian", value: "вегетарианское блюдо" },
+  { key: "noSugar", value: "без добавленного сахара" },
 ] as const
 
 export const DEFAULT_CHECKOUT_FORM: CheckoutForm = {
@@ -30,8 +31,8 @@ export const ICON_BTN_CLS =
 export const INITIAL_VISIBLE = 24
 export const VISIBLE_STEP = 60
 
-export const formatOrderDate = (iso: string) =>
-  new Date(iso).toLocaleString("ru-RU", {
+export const formatOrderDate = (iso: string, locale?: string) =>
+  new Date(iso).toLocaleString(INTL_LOCALE[getLocale(locale)], {
     day: "numeric",
     month: "short",
     hour: "2-digit",

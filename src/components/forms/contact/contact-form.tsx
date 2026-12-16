@@ -5,27 +5,36 @@ import { Loader2, Mail, Send } from "lucide-react"
 
 import { sendNotification } from "@/lib/notify/client"
 import { useSiteLinks } from "@/components/providers/site-links-provider"
+import { useDictionary } from "@/components/providers/locale-provider"
 import { ContactFormFields } from "./contact-form-fields"
 import { ContactFormSocials } from "./contact-form-socials"
 import { CONTACT_ERROR_CLS } from "./contact-form.constants"
 import type { ContactFormProps } from "./contact-form.types"
 
 export function ContactForm({
-  title = "Напишите нам",
+  title,
   showContactMeta = true,
   showSocials = true,
   withDate = false,
   withTime = false,
-  messageLabel = "Ваше сообщение",
-  messagePlaceholder = "Введите ваше сообщение...",
+  messageLabel,
+  messagePlaceholder,
   messageOptional = false,
-  submitLabel = "Отправить сообщение",
-  submittedLabel = "Отправлено!",
-  footerHint = "Мы ответим вам в ближайшее время!",
+  submitLabel,
+  submittedLabel,
+  footerHint,
   id,
   className,
 }: ContactFormProps) {
   const links = useSiteLinks()
+  const dict = useDictionary()
+  const form = dict.contactForm
+  const resolvedTitle = title ?? form.defaultTitle
+  const resolvedMessageLabel = messageLabel ?? form.message
+  const resolvedMessagePlaceholder = messagePlaceholder ?? form.messagePlaceholder
+  const resolvedSubmit = submitLabel ?? form.submit
+  const resolvedSubmitted = submittedLabel ?? form.submitted
+  const resolvedFooterHint = footerHint ?? form.footerHint
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle")
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -38,7 +47,7 @@ export function ContactForm({
     const result = await sendNotification({
       type: "contact_request",
       data: {
-        title,
+        title: resolvedTitle,
         name: val("name"),
         contact: val("contact"),
         date: withDate && val("date") ? val("date") : undefined,
@@ -67,12 +76,12 @@ export function ContactForm({
 
         <div className="relative mb-5 flex flex-wrap items-center justify-between gap-3">
           <h3 className="font-display text-2xl font-bold uppercase tracking-wide text-white">
-            {title}
+            {resolvedTitle}
           </h3>
           {showContactMeta && (
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/65">
               <a
-                href={`mailto:${links.email}?subject=${encodeURIComponent(title)}`}
+                href={`mailto:${links.email}?subject=${encodeURIComponent(resolvedTitle)}`}
                 className="flex items-center gap-1 transition-colors hover:text-accent"
               >
                 <Mail className="h-3.5 w-3.5 text-accent" /> {links.email}
@@ -89,14 +98,14 @@ export function ContactForm({
           <ContactFormFields
             withDate={withDate}
             withTime={withTime}
-            messageLabel={messageLabel}
-            messagePlaceholder={messagePlaceholder}
+            messageLabel={resolvedMessageLabel}
+            messagePlaceholder={resolvedMessagePlaceholder}
             messageOptional={messageOptional}
           />
 
           {status === "error" && (
             <p className={CONTACT_ERROR_CLS}>
-              Не удалось отправить сообщение в Telegram. Попробуйте ещё раз.
+              {form.error}
             </p>
           )}
 
@@ -111,11 +120,11 @@ export function ContactForm({
             ) : (
               <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             )}
-            {status === "sent" ? submittedLabel : submitLabel}
+            {status === "sent" ? resolvedSubmitted : resolvedSubmit}
           </button>
 
           <p className="text-center text-xs text-white/45 lg:col-span-2">
-            {footerHint}
+            {resolvedFooterHint}
           </p>
         </form>
 

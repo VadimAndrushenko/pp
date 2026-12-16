@@ -4,23 +4,6 @@ export const BOOKING_FIELD_CLS =
 export const BOOKING_LABEL_CLS =
   "mb-2 flex items-center gap-1.5 font-display text-xs font-medium uppercase tracking-widest text-white/70"
 
-export const BOOKING_ZONES = [
-  { value: "any", label: "Любая" },
-  { value: "window", label: "У окна" },
-  { value: "stage", label: "У сцены" },
-  { value: "hall", label: "В зале" },
-  { value: "terrace", label: "Терраса" },
-] as const
-
-export const BOOKING_OCCASIONS = [
-  { value: "just-dinner", label: "Просто поужинать" },
-  { value: "birthday", label: "День рождения" },
-  { value: "date", label: "Свидание" },
-  { value: "friends", label: "Друзья" },
-  { value: "corporate", label: "Корпоратив" },
-  { value: "event", label: "Событие" },
-] as const
-
 export const BOOKING_REQUIRED_FIELDS = [
   "guestName",
   "contact",

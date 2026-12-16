@@ -1,3 +1,5 @@
+import { stripLocale } from "@/lib/locale"
+
 /**
  * Единый список публичных маршрутов сайта.
  * Страницы, которых здесь нет, считаются отключёнными: ссылки на них
@@ -25,7 +27,7 @@ export const PUBLIC_ROUTES = [
 const publicRouteSet = new Set<string>(PUBLIC_ROUTES)
 
 const normalizePath = (href: string) => {
-  const path = href.split("?")[0].split("#")[0]
+  const path = stripLocale(href.split("?")[0].split("#")[0])
   if (path.length > 1 && path.endsWith("/")) return path.slice(0, -1)
   return path
 }

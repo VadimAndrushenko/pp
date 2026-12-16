@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { revalidateSite } from "@/lib/revalidate"
+import { ALL_CONTENT_CACHE_TAGS } from "@/lib/content-cache"
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -14,19 +15,19 @@ export const Media: CollectionConfig = {
   admin: {
     useAsTitle: 'filename',
     defaultColumns: ['thumbnail', 'filename', 'alt', 'updatedAt'],
-    description: 'Все изображения сайта. Загружайте сюда картинки для статей, разделов и обложек.',
+    description: "Все изображения сайта. Загружайте сюда картинки для статей, разделов и обложек.",
   },
 
   hooks: {
     afterChange: [
       async ({ doc }) => {
-        await revalidateSite()
+        await revalidateSite({ tags: ALL_CONTENT_CACHE_TAGS })
         return doc
       },
     ],
     afterDelete: [
       async ({ doc }) => {
-        await revalidateSite()
+        await revalidateSite({ tags: ALL_CONTENT_CACHE_TAGS })
         return doc
       },
     ],
@@ -83,12 +84,13 @@ export const Media: CollectionConfig = {
     {
       name: 'alt',
       type: 'text',
-      label: 'Альтернативный текст',
+      label: "Альтернативный текст",
+      localized: true,
       required: true,
       minLength: 3,
       maxLength: 200,
       admin: {
-        description: 'Текст для доступности и SEO. Опишите, что изображено на картинке. Например: "Пляж на острове Фукуок, закат"',
+        description: "Текст для доступности и SEO на языке текущей локали. Опишите, что изображено на картинке. Например: \"Пляж на острове Фукуок, закат\"",
       },
     },
   ],

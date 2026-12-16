@@ -1,6 +1,5 @@
 export interface DeliveryService {
   image: string
-  items: string[]
   href?: string
 }
 
@@ -8,11 +7,9 @@ export interface DeliveryService {
 export const DELIVERY_SERVICES: DeliveryService[] = [
   {
     image: "/images/delivery/food.webp",
-    items: ["Блюда", "Напитки", "Полуфабрикаты"],
   },
   {
     image: "/images/delivery/hookah.webp",
     href: "/hookah/out",
-    items: ["Выездной кальян", "Табак", "Кальян в аренду"],
   },
 ]

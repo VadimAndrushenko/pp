@@ -12,8 +12,11 @@
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
+    "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
-    "seed:services": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/seedHomeServices.ts",
+    "seed:menu-en": "cross-env NODE_OPTIONS=--no-deprecation tsx db/seed/seedMenuEnglish.ts",
+    "seed:content-en": "cross-env NODE_OPTIONS=--no-deprecation tsx db/seed/seedContentEnglish.ts",
+    "seed:media-en": "cross-env NODE_OPTIONS=--no-deprecation tsx db/seed/seedMediaEnglish.ts",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start"
   },
   "dependencies": {
@@ -21,6 +24,7 @@
     "@payloadcms/next": "3.90.2",
     "@payloadcms/richtext-lexical": "3.90.2",
     "@payloadcms/storage-vercel-blob": "3.90.2",
+    "@payloadcms/translations": "3.90.2",
     "@payloadcms/ui": "3.90.2",
     "@vercel/blob": "^2.8.0",
     "clsx": "^2.1.1",

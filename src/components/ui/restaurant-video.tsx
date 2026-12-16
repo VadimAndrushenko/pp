@@ -2,8 +2,10 @@
 
 import { useState } from "react"
 import { Play } from "lucide-react"
+import { useContent } from "@/components/providers/locale-provider"
 
 export function RestaurantVideo() {
+  const c = useContent().main
   const [isPlaying, setIsPlaying] = useState(false)
 
   return (
@@ -34,12 +36,12 @@ export function RestaurantVideo() {
             </div>
             <div className="text-center">
               <p className="text-2xl max-md:text-lg font-display uppercase tracking-wider text-white drop-shadow-lg">
-                Посмотрите наш ресторан
+                {c.videoEyebrow}
               </p>
               <p
                 className="text-sm font-display uppercase tracking-wider mt-1 drop-shadow-lg text-accent"
               >
-                Короткое видео о нас
+                {c.videoTitle}
               </p>
             </div>
           </div>

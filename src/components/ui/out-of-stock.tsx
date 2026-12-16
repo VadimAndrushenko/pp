@@ -1,6 +1,7 @@
-import { Ban } from "lucide-react"
+"use client"
 
-export const OUT_OF_STOCK_TEXT = "Временно отсутствует в наличии"
+import { Ban } from "lucide-react"
+import { useDictionary } from "@/components/providers/locale-provider"
 
 /**
  * Пометка недоступного блюда. Используется в меню и в корзине,
@@ -14,6 +15,7 @@ export function OutOfStockBadge({
   className?: string
   solid?: boolean
 }) {
+  const dict = useDictionary()
   return (
     <span
       className={`inline-flex items-center justify-center gap-2 rounded-full border border-neon-red/50 px-4 py-1.5 text-center font-display text-sm font-semibold uppercase leading-tight tracking-[0.12em] text-neon-red max-sm:px-3 max-sm:text-xs ${
@@ -21,7 +23,7 @@ export function OutOfStockBadge({
       } ${className}`}
     >
       <Ban className="h-3.5 w-3.5 shrink-0" strokeWidth={2.4} />
-      {OUT_OF_STOCK_TEXT}
+      {dict.outOfStock}
     </span>
   )
 }

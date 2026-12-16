@@ -1,23 +1,26 @@
 import { Flame, Leaf, Clock, Wallet } from "lucide-react"
 import { PageHero } from "@/components/ui/page-hero"
+import { getContent } from "@/i18n/content/get-content"
 
-export function HookahHero() {
+export function HookahHero({ locale }: { locale?: string }) {
+  const c = getContent(locale).hookah
   return (
     <PageHero
-      breadcrumb={[{ label: "Кальяны" }]}
-      eyebrow="более 40 вкусов"
-      title="Кальяны"
-      accent="в ресторане и с выездом"
-      description="Премиальные кальяны, авторские миксы и колба со льдом. Готовим за 5–7 минут — в зале, на террасе или у вас дома."
+      locale={locale}
+      breadcrumb={[{ label: c.breadcrumb }]}
+      eyebrow={c.eyebrow}
+      title={c.title}
+      accent={c.accent}
+      description={c.description}
       facts={[
-        { icon: <Flame className="h-4 w-4" strokeWidth={1.75} />, label: "Табак", value: "Must Have, Darkside" },
-        { icon: <Leaf className="h-4 w-4" strokeWidth={1.75} />, label: "Вкусы", value: "40+" },
-        { icon: <Clock className="h-4 w-4" strokeWidth={1.75} />, label: "Готовность", value: "5–7 мин" },
-        { icon: <Wallet className="h-4 w-4" strokeWidth={1.75} />, label: "Цена", value: "349–509k₫" },
+        { icon: <Flame className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.tobacco, value: c.facts.tobaccoValue },
+        { icon: <Leaf className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.flavors, value: c.facts.flavorsValue },
+        { icon: <Clock className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.readiness, value: c.facts.readinessValue },
+        { icon: <Wallet className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.price, value: c.facts.priceValue },
       ]}
       media={{
         src: "/images/hookah/shisha.webp",
-        alt: "Кальян",
+        alt: c.title,
         priority: true,
       }}
     />

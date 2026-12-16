@@ -1,6 +1,8 @@
 import type { GalleryReleaseType } from "@/types"
 import { formatDateLabel } from "@/collections/components/dateTimeUtils"
 import { resolveImageUrl } from "./resolveImageUrl"
+import { getContent } from "@/i18n/content/get-content"
+import { withLocale } from "@/lib/locale"
 import type { GalleryReport, GalleryVideo } from "@/types/payload-types"
 import type { GalleryPick } from "@/globals/components/galleryPicksShared"
 
@@ -18,13 +20,17 @@ function dateKeyFor(report: GalleryReport): string {
   return report.reportDate || ""
 }
 
-function dateLabelFor(report: GalleryReport): string {
-  if (report.reportDate) return formatDateLabel(report.reportDate)
+function dateLabelFor(report: GalleryReport, locale?: string): string {
+  if (report.reportDate) return formatDateLabel(report.reportDate, locale)
   if (!report.date && !report.month) return ""
   return `${report.date} ${report.month || ""}`.trim()
 }
 
-export function buildPhotoReleases(report: GalleryReport, picks: GalleryPick[]): GalleryReleaseItem[] {
+export function buildPhotoReleases(
+  report: GalleryReport,
+  picks: GalleryPick[],
+  locale?: string,
+): GalleryReleaseItem[] {
   const dateKey = dateKeyFor(report)
   if (!dateKey) return []
 
@@ -46,8 +52,11 @@ export function buildPhotoReleases(report: GalleryReport, picks: GalleryPick[]):
       title: photo.title || report.title,
       image: resolveImageUrl(photo.image, "", "card"),
       dateKey,
-      dateLabel: dateLabelFor(report),
-      href: `/gallery/photos?release=${encodeURIComponent(dateKey)}#album-${encodeURIComponent(dateKey)}`,
+      dateLabel: dateLabelFor(report, locale),
+      href: withLocale(
+        `/gallery/photos?release=${encodeURIComponent(dateKey)}#album-${encodeURIComponent(dateKey)}`,
+        locale,
+      ),
     }))
 }
 
@@ -56,7 +65,11 @@ function photoRowKey(rowId: string | null | undefined, index: number): string {
   return `idx-${index}`
 }
 
-export function buildVideoReleases(album: GalleryVideo, picks: GalleryPick[]): GalleryReleaseItem[] {
+export function buildVideoReleases(
+  album: GalleryVideo,
+  picks: GalleryPick[],
+  locale?: string,
+): GalleryReleaseItem[] {
   if (!album.dateKey) return []
 
   const videos = album.videos ?? []
@@ -74,13 +87,19 @@ export function buildVideoReleases(album: GalleryVideo, picks: GalleryPick[]): G
     .map(({ video, index }) => ({
       type: "video",
       id: `video-${album.id}-${index}`,
-      title: video.title || album.title || "Видеоотчёт",
+      title:
+        video.title ||
+        album.title ||
+        getContent(locale).gallery.videoReportFallback,
       image: video.videoId
         ? `https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`
         : "",
       dateKey: album.dateKey,
-      dateLabel: album.dateLabel || formatDateLabel(album.dateKey),
-      href: `/gallery/videos?release=${encodeURIComponent(album.dateKey)}#album-${encodeURIComponent(album.dateKey)}`,
+      dateLabel: formatDateLabel(album.dateKey, locale) || album.dateLabel,
+      href: withLocale(
+        `/gallery/videos?release=${encodeURIComponent(album.dateKey)}#album-${encodeURIComponent(album.dateKey)}`,
+        locale,
+      ),
     }))
 }
 
@@ -94,14 +113,16 @@ export const selectGalleryReleases = ({
   videos,
   photoPicks,
   videoPicks,
+  locale,
 }: {
   reports: GalleryReport[]
   videos: GalleryVideo[]
   photoPicks: GalleryPick[]
   videoPicks: GalleryPick[]
+  locale?: string
 }): GalleryReleaseItem[] => {
   const items: GalleryReleaseItem[] = []
-  for (const report of reports) items.push(...buildPhotoReleases(report, photoPicks))
-  for (const album of videos) items.push(...buildVideoReleases(album, videoPicks))
+  for (const report of reports) items.push(...buildPhotoReleases(report, photoPicks, locale))
+  for (const album of videos) items.push(...buildVideoReleases(album, videoPicks, locale))
   return items
 }

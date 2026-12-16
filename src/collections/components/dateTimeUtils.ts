@@ -1,3 +1,5 @@
+import { DEFAULT_LOCALE, INTL_LOCALE, getLocale } from "@/i18n/config"
+
 export const DAYS_OF_WEEK = [
   "Понедельник",
   "Вторник",
@@ -22,6 +24,34 @@ export const MONTHS_GENITIVE = [
   "НОЯБРЯ",
   "ДЕКАБРЯ",
 ] as const
+
+/** Переводит канонический русский месяц из БД в отображаемый на нужном языке. */
+export function localizeMonth(month: string, locale?: string): string {
+  if (!month) return month
+  const resolved = getLocale(locale)
+  if (resolved === DEFAULT_LOCALE) return month
+
+  const index = MONTHS_GENITIVE.indexOf(month.toUpperCase() as (typeof MONTHS_GENITIVE)[number])
+  if (index === -1) return month
+
+  return new Intl.DateTimeFormat(INTL_LOCALE[resolved], { month: "long" }).format(
+    new Date(2024, index, 1),
+  )
+}
+
+/** Переводит канонический русский день недели из БД в отображаемый. */
+export function localizeDayOfWeek(day: string, locale?: string): string {
+  if (!day) return day
+  const resolved = getLocale(locale)
+  if (resolved === DEFAULT_LOCALE) return day
+
+  const index = DAYS_OF_WEEK.indexOf(day as (typeof DAYS_OF_WEEK)[number])
+  if (index === -1) return day
+
+  return new Intl.DateTimeFormat(INTL_LOCALE[resolved], { weekday: "long" }).format(
+    new Date(2024, 0, 1 + index),
+  )
+}
 
 export const HOURS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"))
 export const MINUTES = ["00", "05", "10", "15", "20", "25", "30", "35", "40", "45", "50", "55"]
@@ -108,10 +138,18 @@ export function computePartsFromIsoDate(
   }
 }
 
-export function formatDateLabel(value: string): string {
+export function formatDateLabel(value: string, locale?: string): string {
   if (!value) return ""
   const target = parseISODate(value)
   if (Number.isNaN(target.getTime())) return ""
+
+  const resolved = getLocale(locale)
+  if (resolved !== DEFAULT_LOCALE) {
+    return new Intl.DateTimeFormat(INTL_LOCALE[resolved], {
+      day: "numeric",
+      month: "long",
+    }).format(target)
+  }
 
   const month = MONTHS_GENITIVE[target.getMonth()].toLowerCase()
   return `${target.getDate()} ${month}`

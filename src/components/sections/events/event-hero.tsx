@@ -1,6 +1,10 @@
 import { CalendarDays, Clock, Ticket } from "lucide-react"
 import type { EventItem } from "@/types"
 import { PageHero } from "@/components/ui/page-hero"
+import { getDictionary } from "@/i18n/get-dictionary"
+import { getContent } from "@/i18n/content/get-content"
+import { getLocale } from "@/i18n/config"
+import { withLocale } from "@/lib/locale"
 
 interface EventHeroProps {
   event: Pick<EventItem, "dayOfWeek" | "time" | "title" | "image" | "imageLarge" | "admission">
@@ -8,6 +12,7 @@ interface EventHeroProps {
   titleLine2?: string
   titleLine3?: string
   subtitle: string
+  locale?: string
 }
 
 export function EventHero({
@@ -16,11 +21,17 @@ export function EventHero({
   titleLine2,
   titleLine3,
   subtitle,
+  locale,
 }: EventHeroProps) {
+  const l = getLocale(locale)
+  const dict = getDictionary(l)
+  const eventDetail = getContent(l).eventDetail
+  const day = dict.weekdays[event.dayOfWeek] ?? event.dayOfWeek
   return (
     <PageHero
-      breadcrumb={[{ label: "События", href: "/events" }, { label: event.title }]}
-      eyebrow={`${event.dayOfWeek} · ${event.time}`}
+      locale={locale}
+      breadcrumb={[{ label: dict.eventsUi.allEvents, href: withLocale("/events", l) }, { label: event.title }]}
+      eyebrow={`${day} · ${event.time}`}
       title={
         <>
           {titleLine1}
@@ -44,12 +55,12 @@ export function EventHero({
         </span>
       }
       facts={[
-        { icon: <CalendarDays className="h-4 w-4" strokeWidth={1.75} />, label: "Когда", value: event.dayOfWeek },
-        { icon: <Clock className="h-4 w-4" strokeWidth={1.75} />, label: "Начало", value: event.time },
+        { icon: <CalendarDays className="h-4 w-4" strokeWidth={1.75} />, label: eventDetail.when, value: day },
+        { icon: <Clock className="h-4 w-4" strokeWidth={1.75} />, label: eventDetail.start, value: event.time },
         {
           icon: <Ticket className="h-4 w-4" strokeWidth={1.75} />,
-          label: "Вход",
-          value: event.admission === "free" ? "Свободный" : "Платный",
+          label: eventDetail.entry,
+          value: event.admission === "free" ? eventDetail.free : eventDetail.paid,
         },
       ]}
       media={{

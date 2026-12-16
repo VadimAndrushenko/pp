@@ -9,12 +9,14 @@ export function repeatOrder(
   addItem: (key: string, dish: MenuDish) => void,
 ): number {
   let added = 0
+  const byId = new Map(allDishes.map((entry) => [entry.dish.id, entry]))
+  const byName = new Map(allDishes.map((entry) => [entry.dish.name, entry]))
 
   for (const item of order.items) {
-    const entry = allDishes.find((d) => d.dish.name === item.name)
+    const entry = (item.dishId ? byId.get(item.dishId) : undefined) ?? byName.get(item.name)
     if (!entry) continue
     for (let i = 0; i < item.quantity; i++) {
-      addItem(item.name, entry.dish)
+      addItem(entry.dish.id, entry.dish)
       added++
     }
   }

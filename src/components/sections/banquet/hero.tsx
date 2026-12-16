@@ -1,18 +1,21 @@
 import { CalendarHeart, Mic2, Users } from "lucide-react"
 import { PageHero } from "@/components/ui/page-hero"
+import { getContent } from "@/i18n/content/get-content"
 
-export function BanquetHero() {
+export function BanquetHero({ locale }: { locale?: string }) {
+  const c = getContent(locale).banquet
   return (
     <PageHero
-      breadcrumb={[{ label: "Аренда и выступления" }]}
-      eyebrow="аренда · выступления · мероприятия"
-      title="Ваш вечер —"
-      accent="на нашей сцене"
-      description="Зал, сцена, свет, звук и банкетное меню — всё под ключ. Вам остаётся только начать вечер."
+      locale={locale}
+      breadcrumb={[{ label: c.breadcrumb }]}
+      eyebrow={c.eyebrow}
+      title={c.title}
+      accent={c.accent}
+      description={c.description}
       facts={[
-        { icon: <Users className="h-4 w-4" strokeWidth={1.75} />, label: "Зал", value: "До 50 гостей" },
-        { icon: <Mic2 className="h-4 w-4" strokeWidth={1.75} />, label: "Сцена", value: "Свет и звук" },
-        { icon: <CalendarHeart className="h-4 w-4" strokeWidth={1.75} />, label: "Форматы", value: "Любые события" },
+        { icon: <Users className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.hall, value: c.facts.hallValue },
+        { icon: <Mic2 className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.stage, value: c.facts.stageValue },
+        { icon: <CalendarHeart className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.formats, value: c.facts.formatsValue },
       ]}
 
     />

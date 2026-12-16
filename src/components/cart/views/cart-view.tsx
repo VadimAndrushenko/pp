@@ -3,6 +3,7 @@ import { ShoppingBag } from "lucide-react"
 import type { CartItem } from "@/components/cart/cart-context"
 import { CartItemCard } from "./cart-item"
 import { CartSummary } from "./cart-summary"
+import { useDictionary } from "@/components/providers/locale-provider"
 
 interface CartViewProps {
   items: CartItem[]
@@ -21,6 +22,7 @@ export function CartView({
   onRemoveItem,
   onCheckout,
 }: CartViewProps) {
+  const cart = useDictionary().cart
   if (items.length === 0) {
     return (
       <div className="animate-fade-up flex-1 flex flex-col items-center justify-center gap-4 px-6 text-center">
@@ -29,10 +31,10 @@ export function CartView({
         </div>
         <div>
           <h3 className="font-display uppercase tracking-widest text-lg text-white mb-1">
-            Корзина пуста
+            {cart.empty}
           </h3>
           <p className="text-sm text-white/45">
-            Выбирайте блюда из меню — нажимайте на плюс, и они появятся здесь. Или найдите блюдо через поиск
+            {cart.emptyHint}
           </p>
         </div>
       </div>

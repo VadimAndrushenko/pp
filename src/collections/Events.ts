@@ -5,6 +5,7 @@ import {
 } from "./components/dateTimeUtils"
 import { slugify } from "./components/slugify"
 import { revalidateSite } from "@/lib/revalidate"
+import { CONTENT_CACHE_TAGS } from "@/lib/content-cache"
 
 function resolveSchedule(siblingData: Record<string, unknown>) {
   const scheduleType = siblingData?.scheduleType as string | undefined
@@ -36,13 +37,19 @@ export const Events: CollectionConfig = {
   hooks: {
     afterChange: [
       async ({ doc }) => {
-        await revalidateSite([`/events/${doc.slug}`])
+        await revalidateSite({
+          extraPaths: [`/events/${doc.slug}`],
+          tags: [CONTENT_CACHE_TAGS.events],
+        })
         return doc
       },
     ],
     afterDelete: [
       async ({ doc }) => {
-        await revalidateSite([`/events/${doc.slug}`])
+        await revalidateSite({
+          extraPaths: [`/events/${doc.slug}`],
+          tags: [CONTENT_CACHE_TAGS.events],
+        })
         return doc
       },
     ],
@@ -50,6 +57,7 @@ export const Events: CollectionConfig = {
   fields: [
     {
       name: "title",
+      localized: true,
       type: "text",
       label: "Название",
       required: true,
@@ -78,6 +86,7 @@ export const Events: CollectionConfig = {
     },
     {
       name: "cardSubtitle",
+      localized: true,
       type: "text",
       label: "Описание на карточке",
       required: true,
@@ -88,6 +97,7 @@ export const Events: CollectionConfig = {
     },
     {
       name: "category",
+      localized: true,
       type: "text",
       label: "Категория",
       required: true,
@@ -239,6 +249,7 @@ export const Events: CollectionConfig = {
                   fields: [
                     {
                       name: "line",
+                      localized: true,
                       type: "text",
                       label: "Строка",
                       required: true,
@@ -250,6 +261,7 @@ export const Events: CollectionConfig = {
                 },
                 {
                   name: "heroSubtitle",
+                  localized: true,
                   type: "text",
                   label: "Подзаголовок события",
                   required: true,
@@ -260,6 +272,7 @@ export const Events: CollectionConfig = {
                 },
                 {
                   name: "description",
+                  localized: true,
                   type: "textarea",
                   label: "Описание",
                   required: true,
@@ -270,6 +283,7 @@ export const Events: CollectionConfig = {
                 },
                 {
                   name: "programHeading",
+                  localized: true,
                   type: "text",
                   label: "Заголовок программы",
                   required: true,
@@ -299,6 +313,7 @@ export const Events: CollectionConfig = {
                     },
                     {
                       name: "title",
+                      localized: true,
                       type: "text",
                       label: "Название",
                       admin: {
@@ -307,6 +322,7 @@ export const Events: CollectionConfig = {
                     },
                     {
                       name: "desc",
+                      localized: true,
                       type: "text",
                       label: "Описание",
                       admin: {
@@ -327,6 +343,7 @@ export const Events: CollectionConfig = {
           fields: [
             {
               name: "seoTitle",
+              localized: true,
               type: "text",
               label: "Title страницы",
               required: true,
@@ -345,6 +362,7 @@ export const Events: CollectionConfig = {
             },
             {
               name: "seoDescription",
+              localized: true,
               type: "textarea",
               label: "Description страницы",
               required: true,
@@ -362,6 +380,7 @@ export const Events: CollectionConfig = {
             },
             {
               name: "seoKeywords",
+              localized: true,
               type: "text",
               label: "Ключевые слова",
               required: true,
@@ -371,9 +390,12 @@ export const Events: CollectionConfig = {
               },
               hooks: {
                 beforeValidate: [
-                  ({ siblingData, value }) =>
-                    (value as string) ||
-                    `${(siblingData?.title as string) || "событие"}, POIDEM POZHREM, Фукуок`,
+                  ({ siblingData, value, req }) => {
+                    if (value) return value as string
+                    const isEn = req.locale === "en"
+                    const title = (siblingData?.title as string) || (isEn ? "event" : "событие")
+                    return `${title}, POIDEM POZHREM, ${isEn ? "Phu Quoc" : "Фукуок"}`
+                  },
                 ],
               },
             },

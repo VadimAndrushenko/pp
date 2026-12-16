@@ -3,22 +3,26 @@ import { ArrowUpRight, Clock, ExternalLink, MapPin } from "lucide-react"
 import { getSiteSettings } from "@/lib/data/settings"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
+import { getContent } from "@/i18n/content/get-content"
+import { withLocale } from "@/lib/locale"
 
-export async function ContactsVisit() {
-  const { links, workingHours } = await getSiteSettings()
+export async function ContactsVisit({ locale }: { locale?: string }) {
+  const c = getContent(locale).contacts
+  const { links, workingHours } = await getSiteSettings(locale)
+  const findUsHref = withLocale("/find-us", locale)
 
   return (
     <Section className="pt-0">
       <SectionHeading
-        eyebrow="приходите в гости"
-        title="Как нас"
-        accent="найти"
+        eyebrow={c.visitEyebrow}
+        title={c.visitTitle}
+        accent={c.visitAccent}
         action={
           <Link
-            href="/find-us"
+            href={findUsHref}
             className="inline-flex items-center gap-2 rounded-full border border-border-soft px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-wider text-white/70 transition-colors hover:border-accent hover:text-accent"
           >
-            Пошаговый маршрут
+            {c.routeTitle}
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         }
@@ -27,7 +31,7 @@ export async function ContactsVisit() {
 
       <div className="grid grid-cols-2 gap-3 lg:gap-4">
         <Link
-          href="/find-us"
+          href={findUsHref}
           className="group relative flex min-h-[11rem] flex-col justify-between overflow-hidden rounded-card border border-border-soft bg-surface/50 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-card-glow-hover sm:p-5"
         >
           <span
@@ -43,15 +47,15 @@ export async function ContactsVisit() {
           </span>
 
           <span className="relative mt-3 block sm:mt-6">
-            <span className="eyebrow block text-[9px] tracking-[0.2em] sm:text-[11px] sm:tracking-[0.35em]">страница</span>
+            <span className="eyebrow block text-[9px] tracking-[0.2em] sm:text-[11px] sm:tracking-[0.35em]">{c.pageLabel}</span>
             <span className="mt-1 block font-display text-sm font-bold uppercase leading-tight tracking-wide text-white transition-colors group-hover:text-accent sm:text-xl">
-              Как нас найти
+              {c.pageTitle}
             </span>
             <span className="mt-1 block text-[9px] leading-snug text-white/50 sm:mt-2 sm:text-xs sm:leading-relaxed">
-              {links.address} · Holiday Center, 2 этаж
+              {links.address} · {c.facts.addressValue}
             </span>
             <span className="mt-1.5 inline-flex items-center gap-1 text-[9px] font-semibold uppercase tracking-wide text-accent sm:mt-3 sm:gap-1.5 sm:text-xs">
-              Открыть страницу
+              {c.openPage}
               <ArrowUpRight className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" />
             </span>
           </span>
@@ -66,7 +70,7 @@ export async function ContactsVisit() {
           <div className="relative flex items-center gap-2 text-accent">
             <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={1.75} />
             <span className="font-display text-[9px] font-bold uppercase tracking-wide sm:text-xs sm:tracking-widest">
-              Режим работы
+              {c.hoursTitle}
             </span>
           </div>
 
@@ -80,14 +84,14 @@ export async function ContactsVisit() {
           </div>
 
           <p className="relative mt-2.5 border-t border-border-soft pt-2 text-[9px] text-white/50 sm:mt-4 sm:pt-3 sm:text-xs">
-            Кухня и бар работают без выходных.
+            {c.kitchenNote}
           </p>
         </div>
 
         <div className="relative min-h-[20rem] overflow-hidden rounded-card border border-border-soft bg-surface/40 sm:min-h-[22rem] col-span-2">
           <iframe
             src={links.googleMapsEmbed}
-            title="Карта расположения POIDEM POZHREM"
+            title={c.mapTitle}
             className="absolute inset-0 h-full w-full"
             style={{ border: 0 }}
             allowFullScreen
@@ -112,7 +116,7 @@ export async function ContactsVisit() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 bg-black/60 px-3.5 py-2 font-display text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent sm:text-xs"
             >
-              Яндекс Карты
+              {c.yandexMaps}
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>

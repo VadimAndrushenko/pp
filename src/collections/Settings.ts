@@ -1,5 +1,6 @@
 import type { GlobalConfig } from "payload"
 import { revalidateSite } from "@/lib/revalidate"
+import { CONTENT_CACHE_TAGS } from "@/lib/content-cache"
 
 export const Settings: GlobalConfig = {
   slug: "settings",
@@ -9,7 +10,7 @@ export const Settings: GlobalConfig = {
   hooks: {
     afterChange: [
       async ({ doc }) => {
-        await revalidateSite()
+        await revalidateSite({ tags: [CONTENT_CACHE_TAGS.settings] })
         return doc
       },
     ],
@@ -25,7 +26,7 @@ export const Settings: GlobalConfig = {
             { name: "phoneHref", type: "text", label: "Телефон (ссылка)", defaultValue: "tel:+84783779879", admin: { description: "Ссылка для звонка. Формат: tel:+цифры без пробелов" } },
             { name: "email", type: "email", label: "Email", defaultValue: "poidempozhrem@gmail.com", admin: { description: "Почта для связи." } },
             { name: "address", type: "text", label: "Адрес", defaultValue: "97 Trần Hưng Đạo, Dương Đông, Phú Quốc", admin: { description: "Короткий адрес для шапки и футера." } },
-            { name: "addressFull", type: "textarea", label: "Полный адрес", defaultValue: "97 Trần Hưng Đạo, Дương Đông, Phú Quốc, 2 этаж (вход через Holiday Center)", admin: { description: "Подробное описание, как добраться." } },
+            { name: "addressFull", type: "textarea", label: "Полный адрес", localized: true, defaultValue: "97 Trần Hưng Đạo, Дương Đông, Phú Quốc, 2 этаж (вход через Holiday Center)", admin: { description: "Подробное описание, как добраться." } },
           ],
         },
         {
@@ -61,7 +62,7 @@ export const Settings: GlobalConfig = {
                 description: "Режим работы ресторана — показывается в контактах.",
               },
               fields: [
-                { name: "label", type: "text", label: "Метка", defaultValue: "Ежедневно", admin: { description: "Текст слева. Например: «Ежедневно»" } },
+                { name: "label", type: "text", label: "Метка", localized: true, defaultValue: "Ежедневно", admin: { description: "Текст слева. Например: «Ежедневно»" } },
                 { name: "hours", type: "text", label: "Часы", defaultValue: "24/7", admin: { description: "Время работы. Например: «с 12:00 до 02:00»" } },
                 { name: "highlighted", type: "checkbox", label: "Выделить", defaultValue: true, admin: { description: "Отметить, чтобы выделить часы работы на сайте." } },
               ],

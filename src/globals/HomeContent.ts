@@ -1,5 +1,6 @@
 import type { GlobalConfig } from "payload"
 import { revalidateSite } from "@/lib/revalidate"
+import { CONTENT_CACHE_TAGS } from "@/lib/content-cache"
 
 export const HomeContent: GlobalConfig = {
   slug: "home-content",
@@ -10,7 +11,7 @@ export const HomeContent: GlobalConfig = {
   hooks: {
     afterChange: [
       async ({ doc }) => {
-        await revalidateSite()
+        await revalidateSite({ tags: [CONTENT_CACHE_TAGS.home] })
         return doc
       },
     ],
@@ -32,6 +33,7 @@ export const HomeContent: GlobalConfig = {
               fields: [
                 {
                   name: "text",
+                  localized: true,
                   type: "text",
                   label: "Текст",
                   defaultValue: "Ресторан на Фукуоке, где каждый день",
@@ -41,6 +43,7 @@ export const HomeContent: GlobalConfig = {
                 },
                 {
                   name: "accent",
+                  localized: true,
                   type: "text",
                   label: "Акцент (цветной)",
                   defaultValue: "что-то происходит!",
@@ -52,6 +55,7 @@ export const HomeContent: GlobalConfig = {
             },
             {
               name: "cuisines",
+              localized: true,
               type: "text",
               label: "Кухни",
               defaultValue: "РУССКАЯ • КАВКАЗСКАЯ • ВОСТОЧНАЯ • ЕВРОПЕЙСКАЯ • АЗИАТСКАЯ КУХНЯ",
@@ -67,10 +71,10 @@ export const HomeContent: GlobalConfig = {
                 description: "Светящаяся строка на главной из 3 коротких слов + подзаголовок.",
               },
               fields: [
-                { name: "line1", type: "text", label: "Строка 1", defaultValue: "Я ВЫБИРАЮ", admin: { description: "Первое слово слогана. Например: «Я ВЫБИРАЮ»" } },
-                { name: "accent1", type: "text", label: "Акцент 1", defaultValue: "ВКУСНО", admin: { description: "Второе слово, обычно цветное. Например: «ВКУСНО»" } },
-                { name: "accent2", type: "text", label: "Акцент 2", defaultValue: "ЖИТЬ!", admin: { description: "Третье слово. Например: «ЖИТЬ!»" } },
-                { name: "subtitle", type: "text", label: "Подзаголовок", defaultValue: "И ЭТО ЛУЧШЕЕ РЕШЕНИЕ СЕГОДНЯ", admin: { description: "Фраза под неоновыми словами." } },
+                { name: "line1", type: "text", label: "Строка 1", localized: true, defaultValue: "Я ВЫБИРАЮ", admin: { description: "Первое слово слогана. Например: «Я ВЫБИРАЮ»" } },
+                { name: "accent1", type: "text", label: "Акцент 1", localized: true, defaultValue: "ВКУСНО", admin: { description: "Второе слово, обычно цветное. Например: «ВКУСНО»" } },
+                { name: "accent2", type: "text", label: "Акцент 2", localized: true, defaultValue: "ЖИТЬ!", admin: { description: "Третье слово. Например: «ЖИТЬ!»" } },
+                { name: "subtitle", type: "text", label: "Подзаголовок", localized: true, defaultValue: "И ЭТО ЛУЧШЕЕ РЕШЕНИЕ СЕГОДНЯ", admin: { description: "Фраза под неоновыми словами." } },
               ],
             },
           ],
@@ -101,8 +105,8 @@ export const HomeContent: GlobalConfig = {
                     description: "Выберите иконку из списка.",
                   },
                 },
-                { name: "label", type: "text", label: "Текст", required: true, admin: { description: "Например: «Что сегодня?»" } },
-                { name: "desc", type: "text", label: "Подтекст", required: true, admin: { description: "Пояснение. Например: «Каждый день — мероприятия»" } },
+                { name: "label", type: "text", label: "Текст", localized: true, required: true, admin: { description: "Например: «Что сегодня?»" } },
+                { name: "desc", type: "text", label: "Подтекст", localized: true, required: true, admin: { description: "Пояснение. Например: «Каждый день — мероприятия»" } },
                 { name: "href", type: "text", label: "Ссылка", required: true, admin: { description: "Куда ведёт плитка. Пример: /menu, /events" } },
               ],
             },
@@ -161,8 +165,8 @@ export const HomeContent: GlobalConfig = {
                     description: "Выберите иконку из списка.",
                   },
                 },
-                { name: "title", type: "text", label: "Название", required: true, admin: { description: "Например: «Наше меню»" } },
-                { name: "description", type: "text", label: "Описание", required: true, admin: { description: "Коротко о разделе. Например: «Кавказская и азиатская кухня»" } },
+                { name: "title", type: "text", label: "Название", localized: true, required: true, admin: { description: "Например: «Наше меню»" } },
+                { name: "description", type: "text", label: "Описание", localized: true, required: true, admin: { description: "Коротко о разделе. Например: «Кавказская и азиатская кухня»" } },
                 { name: "href", type: "text", label: "Ссылка", required: true, admin: { description: "Куда ведёт плитка. Пример: /menu, /events" } },
               ],
             },
@@ -173,6 +177,7 @@ export const HomeContent: GlobalConfig = {
           fields: [
             {
               name: "menuTitle",
+              localized: true,
               type: "text",
               label: "Заголовок «Меню»",
               defaultValue: "МЕНЮ",
@@ -182,6 +187,7 @@ export const HomeContent: GlobalConfig = {
             },
             {
               name: "eventsTitle",
+              localized: true,
               type: "text",
               label: "Заголовок «Расписание на неделю»",
               defaultValue: "РАСПИСАНИЕ НА НЕДЕЛЮ",
@@ -191,6 +197,7 @@ export const HomeContent: GlobalConfig = {
             },
             {
               name: "galleryTitle",
+              localized: true,
               type: "text",
               label: "Заголовок «Фото и видеоотчёты»",
               defaultValue: "ФОТО И ВИДЕООТЧЁТЫ",
@@ -208,6 +215,7 @@ export const HomeContent: GlobalConfig = {
           fields: [
             {
               name: "seoTitle",
+              localized: true,
               type: "text",
               label: "Title главной",
               required: true,
@@ -219,6 +227,7 @@ export const HomeContent: GlobalConfig = {
             },
             {
               name: "seoDescription",
+              localized: true,
               type: "textarea",
               label: "Description главной",
               required: true,
@@ -251,6 +260,7 @@ export const HomeContent: GlobalConfig = {
             },
             {
               name: "seoKeywords",
+              localized: true,
               type: "text",
               label: "Ключевые слова",
               required: true,

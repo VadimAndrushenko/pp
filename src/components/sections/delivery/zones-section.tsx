@@ -1,26 +1,8 @@
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
+import { getContent } from "@/i18n/content/get-content"
 
-const zones = [
-  {
-    key: "center",
-    title: "Центр (Дуонг Донг)",
-    price: "50.000 – 90.000",
-    time: "≈ 45–60 мин",
-  },
-  {
-    key: "north",
-    title: "Север острова",
-    price: "150.000",
-    time: "≈ 90–120 мин",
-  },
-  {
-    key: "south",
-    title: "Юг острова",
-    price: "150.000",
-    time: "≈ 90–120 мин",
-  },
-] as const
+
 
 function PinShape({ opacity = 1 }: { opacity?: number }) {
   return (
@@ -67,13 +49,15 @@ function RouteIcon() {
   )
 }
 
-export function DeliveryZones() {
+export function DeliveryZones({ locale }: { locale?: string }) {
+  const c = getContent(locale).delivery
+  const zones = c.zones.map((zone, index) => ({ ...zone, key: ['center', 'north', 'south'][index] ?? String(index) }))
   return (
     <Section className="pt-0">
       <SectionHeading
-        eyebrow="куда привезём"
-        title="Зоны доставки"
-        accent="и стоимость"
+        eyebrow={c.zonesEyebrow}
+        title={c.zonesTitle}
+        accent={c.zonesAccent}
         className="mb-5 lg:mb-6"
       />
 
