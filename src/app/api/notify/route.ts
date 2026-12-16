@@ -3,6 +3,7 @@ import { notify } from "@/lib/notify";
 import { getNotifySecret, rateLimitConfig } from "@/lib/notify/config";
 import { getClientIp, rateLimit } from "@/lib/notify/rate-limit";
 import type { NotificationEvent, OrderItemData } from "@/lib/notify/types";
+import { getLocale } from "@/i18n/config";
 
 export const runtime = "nodejs";
 
@@ -141,7 +142,7 @@ function buildEvent(
           date: optionalStr(data.date, 40),
           time: optionalStr(data.time, 40),
           message: optionalStr(data.message, 2000),
-          locale: data.locale === "en" ? "en" : "ru",
+          locale: getLocale(typeof data.locale === "string" ? data.locale : null),
         },
       },
     };
@@ -176,7 +177,7 @@ function buildEvent(
           zone: str(data.zone, 80),
           occasion: str(data.occasion, 80),
           comment: optionalStr(data.comment, 2000),
-          locale: data.locale === "en" ? "en" : "ru",
+          locale: getLocale(typeof data.locale === "string" ? data.locale : null),
         },
       },
     };
@@ -222,7 +223,7 @@ function buildEvent(
           items,
           deliveryFee,
           total,
-          locale: data.locale === "en" ? "en" : "ru",
+          locale: getLocale(typeof data.locale === "string" ? data.locale : null),
         },
       },
     };

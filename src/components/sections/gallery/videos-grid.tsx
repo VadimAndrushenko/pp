@@ -8,6 +8,7 @@ import { VideoLightbox } from "@/components/ui/video-lightbox"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
 import { Play } from "lucide-react"
+import { useContent } from "@/components/providers/locale-provider"
 
 interface AlbumGroup {
   dateKey: string
@@ -61,6 +62,7 @@ function VideoThumb({ video, onClick }: { video: GalleryVideo; onClick: () => vo
 }
 
 export function VideoAlbums({ videos }: { videos: GalleryVideo[] }) {
+  const c = useContent().gallery
   const [activeAlbum, setActiveAlbum] = useState<{ videos: GalleryVideo[]; index: number } | null>(null)
   const albums = useMemo(() => groupByDate(videos), [videos])
   const deepLinkHandled = useRef(false)
@@ -89,10 +91,10 @@ export function VideoAlbums({ videos }: { videos: GalleryVideo[] }) {
   return (
     <Section id="videos" className="scroll-mt-24">
       <SectionHeading
-        eyebrow="архив мероприятий"
-        title="Видео"
-        accent="отчёты"
-        description="Все видеозаписи с наших событий — по датам и альбомам."
+        eyebrow={c.photoAlbumsEyebrow}
+        title={c.videoAlbumsTitle}
+        accent={c.videoAlbumsAccent}
+        description={c.videoAlbumsDescription}
       />
 
       <div className="flex flex-col gap-10">

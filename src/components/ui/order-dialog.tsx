@@ -6,6 +6,8 @@ import Link from "next/link"
 import type { CSSProperties, ComponentType } from "react"
 import { ArrowRight, ArrowUpRight, UtensilsCrossed, X } from "lucide-react"
 import { useSiteLinks } from "@/components/providers/site-links-provider"
+import { useDictionary, useLocale } from "@/components/providers/locale-provider"
+import { withLocale } from "@/lib/locale"
 import {
   CHAT_CONTACTS,
   PHONE_CONTACT,
@@ -56,9 +58,14 @@ const SOCIAL_ICONS: Record<SocialId, IconComponent> = {
 
 export function OrderDialog({
   onClose,
-  title = "Заказать",
-  description = "Выберите удобный способ связи — ответим и поможем с заказом.",
+  title,
+  description,
 }: OrderDialogProps) {
+  const dict = useDictionary()
+  const locale = useLocale()
+  const dialog = dict.orderDialog
+  const resolvedTitle = title ?? dialog.title
+  const resolvedDescription = description ?? dialog.description
   const links = useSiteLinks()
 
   useEffect(() => {
@@ -92,7 +99,7 @@ export function OrderDialog({
       icon: Icon,
     })),
     {
-      label: PHONE_CONTACT.label,
+      label: dialog.call,
       value: links.phone,
       href: links.phoneHref,
       brand: PHONE_CONTACT.color,
@@ -115,7 +122,7 @@ export function OrderDialog({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-label={resolvedTitle}
         className="relative w-full max-w-2xl animate-modal-enter overflow-hidden rounded-card border border-accent/35 bg-surface shadow-[0_0_80px_-20px_color-mix(in_srgb,var(--color-accent)_45%,transparent)]"
         onClick={(event) => event.stopPropagation()}
       >
@@ -132,19 +139,19 @@ export function OrderDialog({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Закрыть"
+          aria-label={dict.a11y.close}
           className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/30 text-white/65 transition-all duration-200 hover:rotate-90 hover:border-accent/50 hover:text-accent sm:right-4 sm:top-4"
         >
           <X className="h-4 w-4" strokeWidth={2} />
         </button>
 
         <div className="relative p-4 pt-6 sm:p-7 sm:pt-8">
-          <p className="eyebrow mb-2 sm:mb-3">связаться с нами</p>
+          <p className="eyebrow mb-2 sm:mb-3">{dialog.contactUs}</p>
           <h2 className="pr-10 font-display text-2xl font-bold uppercase leading-none tracking-tight text-white sm:text-4xl">
-            {title}
+            {resolvedTitle}
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/60 sm:mt-3 sm:text-base">
-            {description}
+            {resolvedDescription}
           </p>
 
           <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:gap-2.5">
@@ -187,7 +194,7 @@ export function OrderDialog({
             })}
 
             <Link
-              href="/menu"
+              href={withLocale("/menu", locale)}
               className="group relative col-span-2 flex items-center gap-3 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-white/[0.06] hover:shadow-accent-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:gap-3.5 sm:p-3.5"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent sm:h-11 sm:w-11">
@@ -196,10 +203,10 @@ export function OrderDialog({
 
               <span className="min-w-0 flex-1">
                 <span className="block font-display text-[11px] font-bold uppercase tracking-wider text-white sm:text-sm">
-                  Перейти в меню
+                  {dialog.goToMenu}
                 </span>
                 <span className="mt-0.5 block truncate text-[10px] text-white/50 sm:text-sm">
-                  Блюда, напитки и кальяны
+                  {dialog.menuHint}
                 </span>
               </span>
 
@@ -208,7 +215,7 @@ export function OrderDialog({
           </div>
 
           <div className="mt-4 border-t border-white/10 pt-4 sm:mt-6 sm:pt-5">
-            <p className="eyebrow mb-3">мы в соцсетях</p>
+            <p className="eyebrow mb-3">{dialog.socials}</p>
             <div className="flex flex-wrap gap-2.5">
               {socials.map((social) => {
                 const Icon = social.icon

@@ -1,17 +1,23 @@
 import { AppIcon } from "@/components/ui/app-icon"
 import { Section } from "@/components/ui/section"
+import { getDictionary } from "@/i18n/get-dictionary"
+import { getLocale } from "@/i18n/config"
 
 interface EventInfoProps {
   time: string
   dayOfWeek: string
+  locale?: string
 }
 
-export function EventInfo({ time, dayOfWeek }: EventInfoProps) {
+export function EventInfo({ time, dayOfWeek, locale }: EventInfoProps) {
+  const l = getLocale(locale)
+  const dict = getDictionary(l)
+  const day = dict.weekdays[dayOfWeek] ?? dayOfWeek
   const items = [
-    { icon: "clock", label: "Старт", value: time },
-    { icon: "calendar", label: "День", value: dayOfWeek.toUpperCase() },
-    { icon: "map-pin", label: "Место", value: "POIDEM POZHREM" },
-    { icon: "shield-check", label: "Возраст", value: "18+" },
+    { icon: "clock", label: dict.eventsUi.start, value: time },
+    { icon: "calendar", label: dict.eventsUi.day, value: day.toUpperCase() },
+    { icon: "map-pin", label: dict.eventsUi.place, value: "POIDEM POZHREM" },
+    { icon: "shield-check", label: dict.eventsUi.age, value: "18+" },
   ]
 
   return (
@@ -43,7 +49,7 @@ export function EventInfo({ time, dayOfWeek }: EventInfoProps) {
 
               <p
                 className={`mt-3 font-display font-extrabold uppercase leading-tight text-white ${
-                  item.label === "Место"
+                  item.icon === "map-pin"
                     ? "text-[12px] sm:text-[13px] lg:text-base"
                     : "text-base sm:text-lg lg:text-xl"
                 }`}

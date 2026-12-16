@@ -1,6 +1,7 @@
 import type { CollectionConfig } from "payload"
 import { slugify } from "./components/slugify"
 import { revalidateSite } from "@/lib/revalidate"
+import { CONTENT_CACHE_TAGS } from "@/lib/content-cache"
 
 export const MenuCategories: CollectionConfig = {
   slug: "menu-categories",
@@ -12,13 +13,19 @@ export const MenuCategories: CollectionConfig = {
   hooks: {
     afterChange: [
       async ({ doc }) => {
-        await revalidateSite([`/menu/${doc.slug}`])
+        await revalidateSite({
+          extraPaths: [`/menu/${doc.slug}`],
+          tags: [CONTENT_CACHE_TAGS.menu],
+        })
         return doc
       },
     ],
     afterDelete: [
       async ({ doc }) => {
-        await revalidateSite([`/menu/${doc.slug}`])
+        await revalidateSite({
+          extraPaths: [`/menu/${doc.slug}`],
+          tags: [CONTENT_CACHE_TAGS.menu],
+        })
         return doc
       },
     ],
@@ -51,6 +58,7 @@ export const MenuCategories: CollectionConfig = {
             },
             {
               name: "title",
+              localized: true,
               type: "text",
               label: "Название",
               required: true,
@@ -60,6 +68,7 @@ export const MenuCategories: CollectionConfig = {
             },
             {
               name: "subtitle",
+              localized: true,
               type: "text",
               label: "Подзаголовок",
               required: true,
@@ -114,6 +123,7 @@ export const MenuCategories: CollectionConfig = {
               fields: [
                 {
                   name: "title",
+                  localized: true,
                   type: "text",
                   label: "Название секции",
                   required: true,
@@ -124,6 +134,7 @@ export const MenuCategories: CollectionConfig = {
                 },
                 {
                   name: "subtitle",
+                  localized: true,
                   type: "text",
                   label: "Подзаголовок",
                   admin: {
@@ -140,6 +151,7 @@ export const MenuCategories: CollectionConfig = {
                       name: "name",
                       type: "text",
                       label: "Название",
+                      localized: true,
                       required: true,
                       admin: {
                         description: "Название блюда. Например: «Люля-кебаб из баранины»",
@@ -147,6 +159,7 @@ export const MenuCategories: CollectionConfig = {
                     },
                     {
                       name: "description",
+                      localized: true,
                       type: "textarea",
                       label: "Описание",
                       admin: {
@@ -156,6 +169,7 @@ export const MenuCategories: CollectionConfig = {
                     },
                     {
                       name: "subtitle",
+                      localized: true,
                       type: "text",
                       label: "Подзаголовок",
                       admin: {
@@ -164,6 +178,7 @@ export const MenuCategories: CollectionConfig = {
                     },
                     {
                       name: "base",
+                      localized: true,
                       type: "text",
                       label: "Основа / Подача",
                       admin: {
@@ -172,6 +187,7 @@ export const MenuCategories: CollectionConfig = {
                     },
                     {
                       name: "composition",
+                      localized: true,
                       type: "textarea",
                       label: "Состав",
                       admin: {
@@ -181,6 +197,7 @@ export const MenuCategories: CollectionConfig = {
                     },
                     {
                       name: "weight",
+                      localized: true,
                       type: "text",
                       label: "Вес / Объём",
                       admin: {
@@ -252,6 +269,7 @@ export const MenuCategories: CollectionConfig = {
           fields: [
             {
               name: "seoTitle",
+              localized: true,
               type: "text",
               label: "Title страницы",
               required: true,
@@ -270,6 +288,7 @@ export const MenuCategories: CollectionConfig = {
             },
             {
               name: "seoDescription",
+              localized: true,
               type: "textarea",
               label: "Description страницы",
               required: true,
@@ -287,6 +306,7 @@ export const MenuCategories: CollectionConfig = {
             },
             {
               name: "seoKeywords",
+              localized: true,
               type: "text",
               label: "Ключевые слова",
               required: true,
@@ -296,9 +316,12 @@ export const MenuCategories: CollectionConfig = {
               },
               hooks: {
                 beforeValidate: [
-                  ({ siblingData, value }) =>
-                    (value as string) ||
-                    `${(siblingData?.title as string) || "меню"}, POIDEM POZHREM, Фукуок`,
+                  ({ siblingData, value, req }) => {
+                    if (value) return value as string
+                    const isEn = req.locale === "en"
+                    const title = (siblingData?.title as string) || (isEn ? "menu" : "меню")
+                    return `${title}, POIDEM POZHREM, ${isEn ? "Phu Quoc" : "Фукуок"}`
+                  },
                 ],
               },
             },

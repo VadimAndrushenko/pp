@@ -2,18 +2,20 @@ import Image from "next/image"
 import { Card } from "@/components/ui/card"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
+import { getContent } from "@/i18n/content/get-content"
 import { Gem, Cherry } from "lucide-react"
 import Slider from "@/components/ui/Slider"
 
 const hookahPrice = ["/images/hookah/light.webp", "/images/hookah/medium.webp", "/images/hookah/strong.webp"]
 
-export function HookahPrices() {
+export function HookahPrices({ locale }: { locale?: string }) {
+  const c = getContent(locale).hookah.prices
   return (
     <Section className="pt-0">
       <SectionHeading
-        eyebrow="цены"
-        title="Стоимость"
-        accent="кальянa"
+        eyebrow={c.eyebrow}
+        title={c.title}
+        accent={c.accent}
         className="mb-5 lg:mb-6"
       />
 
@@ -21,7 +23,7 @@ export function HookahPrices() {
         <Slider title="" cols={{ base: 1, sm: 2, lg: 3 }} className="w-full">
           {hookahPrice.map((src) => (
             <div key={src} className="overflow-hidden rounded-card border border-border-soft">
-              <Image src={src} alt="Кальян" width={400} height={400} className="h-auto w-full" />
+              <Image src={src} alt={c.title} width={400} height={400} className="h-auto w-full" />
             </div>
           ))}
         </Slider>
@@ -31,14 +33,14 @@ export function HookahPrices() {
         <Card className="flex items-center gap-4 p-5">
           <Gem className="h-8 w-8 shrink-0 text-accent" strokeWidth={1.5} />
           <div>
-            <p className="font-display text-sm uppercase tracking-wider text-white">Колба со льдом</p>
+            <p className="font-display text-sm uppercase tracking-wider text-white">{c.coldFlask}</p>
             <p className="font-display text-2xl font-bold text-accent">+150.000₫</p>
           </div>
         </Card>
         <Card className="flex items-center gap-4 p-5">
           <Cherry className="h-8 w-8 shrink-0 text-accent" strokeWidth={1.5} />
           <div>
-            <p className="font-display text-sm uppercase tracking-wider text-white">Фруктовая чаша</p>
+            <p className="font-display text-sm uppercase tracking-wider text-white">{c.fruitBowl}</p>
             <p className="font-display text-2xl font-bold text-accent">+200.000₫</p>
           </div>
         </Card>

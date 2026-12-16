@@ -3,8 +3,11 @@
 import { ShoppingCart, Truck } from "lucide-react"
 import { useCart } from "@/components/cart/cart-context"
 import { getDelivery } from "@/lib/delivery"
+import { useDictionary } from "@/components/providers/locale-provider"
 
 export function CartButton() {
+  const dict = useDictionary()
+  const cart = dict.cart
   const { isOpen, openCart, totalCount, totalAmount } = useCart()
 
   const delivery = getDelivery(totalAmount)
@@ -27,17 +30,17 @@ export function CartButton() {
         />
         {delivery.free ? (
           <span className="text-xs font-display uppercase tracking-wider text-success truncate">
-            Доставка за наш счёт
+            {cart.freeDeliveryFrom.replace("{amount}", "").trim()}
           </span>
         ) : (
           <span className="text-xs font-display uppercase tracking-wider text-accent truncate">
-            Ещё {(delivery.remaining).toLocaleString("de-DE")} VND — доставка бесплатно
+            {cart.freeDeliveryRemaining.replace("{amount}", (delivery.remaining).toLocaleString("de-DE"))}
           </span>
         )}
       </div>
       <button
         onClick={openCart}
-        aria-label="Открыть корзину"
+        aria-label={dict.header.openCart}
         className={`fixed bottom-5 right-5 z-[70] flex h-14 items-center gap-3 rounded-full bg-gradient-to-br from-accent to-accent-hover pl-[1.15rem] pr-[1.15rem] text-black shadow-[0_0_30px_color-mix(in_srgb,var(--color-accent)_50%,transparent)] transition-all duration-300 ease-out hover:shadow-[0_0_45px_color-mix(in_srgb,var(--color-accent)_75%,transparent)] active:scale-95 ${
           isOpen ? "pointer-events-none opacity-0 translate-y-3 scale-90" : "opacity-100 translate-y-0 scale-100"
         }`}

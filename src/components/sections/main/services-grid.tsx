@@ -1,16 +1,15 @@
 import { ServiceCard } from "@/components/ui/service-card"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
-import { services as servicesFallback } from "@/config/services"
 import { filterEnabledServices } from "@/config/routes"
 import type { ServiceItem } from "@/types"
 
 interface ServicesGridProps {
-  services?: ServiceItem[]
+  services: ServiceItem[]
   title?: string
 }
 
-export function ServicesGrid({ services = servicesFallback, title }: ServicesGridProps) {
+export function ServicesGrid({ services, title }: ServicesGridProps) {
   const visibleServices = filterEnabledServices(services)
 
   return (

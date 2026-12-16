@@ -3,6 +3,7 @@ import { MapPin, MapPinned, User } from "lucide-react"
 import { FIELD_CLS, LABEL_CLS } from "@/components/cart/cart.constants"
 import type { CheckoutForm } from "@/components/cart/cart.types"
 import { CHAT_CONTACTS } from "@/config/contact-methods"
+import { useDictionary } from "@/components/providers/locale-provider"
 
 interface CheckoutFormFieldsProps {
   form: CheckoutForm
@@ -21,11 +22,12 @@ export function CheckoutFormFields({
   mapNotice,
   onToggleMapNotice,
 }: CheckoutFormFieldsProps) {
+  const cart = useDictionary().cart
   return (
     <>
       <div>
         <label htmlFor="checkout-name" className={LABEL_CLS}>
-          Имя
+          {cart.name}
         </label>
         <div className="relative">
           <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-accent pointer-events-none" strokeWidth={2} />
@@ -33,7 +35,7 @@ export function CheckoutFormFields({
             id="checkout-name"
             value={form.name}
             onChange={(e) => updateForm({ name: e.target.value })}
-            placeholder="Как к вам обращаться?"
+            placeholder={cart.namePlaceholder}
             autoComplete="name"
             className={`${FIELD_CLS} pl-10`}
           />
@@ -43,7 +45,7 @@ export function CheckoutFormFields({
       <div>
         <div className="flex items-center justify-between">
           <label htmlFor="checkout-address" className={LABEL_CLS}>
-            Адрес доставки
+            {cart.address}
           </label>
           <button
             type="button"
@@ -51,7 +53,7 @@ export function CheckoutFormFields({
             className="flex items-center gap-1.5 mb-2 text-xs font-display uppercase tracking-wider text-accent hover:text-accent-hover transition-colors duration-150"
           >
             <MapPinned className="w-3.5 h-3.5" strokeWidth={2} />
-            На карте
+            {cart.onMap}
           </button>
         </div>
         <div className="relative">
@@ -60,33 +62,33 @@ export function CheckoutFormFields({
             id="checkout-address"
             value={form.address}
             onChange={(e) => updateForm({ address: e.target.value })}
-            placeholder="Ваш адрес или ссылка из Google Maps"
+            placeholder={cart.addressPlaceholder}
             className={`${FIELD_CLS} pl-10`}
           />
         </div>
         {mapNotice && (
           <p className="mt-1.5 text-sm text-white/45 animate-fade-up">
-            Пока в разработке
+            {cart.inDevelopment}
           </p>
         )}
       </div>
 
       <div>
         <label htmlFor="checkout-comment" className={LABEL_CLS}>
-          Комментарий курьеру
+          {cart.comment}
         </label>
         <textarea
           id="checkout-comment"
           value={form.comment}
           onChange={(e) => updateForm({ comment: e.target.value })}
-          placeholder="Код домофона, этаж, ориентиры…"
+          placeholder={cart.commentPlaceholder}
           rows={2}
           className={`${FIELD_CLS} resize-none`}
         />
       </div>
 
       <div>
-        <span className={LABEL_CLS}>Способ связи</span>
+        <span className={LABEL_CLS}>{cart.contactMethod}</span>
         <div className="grid grid-cols-3 gap-2">
           {CHAT_CONTACTS.map(({ id, label, Icon }) => (
             <button
@@ -105,7 +107,7 @@ export function CheckoutFormFields({
         </div>
         <div>
           <p className={`${LABEL_CLS} mt-3 mb-1.5`}>
-            {form.contact === "telegram" ? "Ник в Telegram" : "Номер телефона"}
+            {form.contact === "telegram" ? cart.telegramNick : cart.phoneNumber}
           </p>
           {form.contact === "telegram" ? (
             <>
@@ -119,7 +121,7 @@ export function CheckoutFormFields({
               />
               {form.telegram.trim() !== "" && !tgValid && (
                 <p className="mt-1.5 text-sm text-neon-red">
-                  Ник должен начинаться с @ и содержать минимум 3 символа
+                  {cart.telegramError}
                 </p>
               )}
             </>
@@ -134,11 +136,11 @@ export function CheckoutFormFields({
               />
               {form.phone.trim() !== "" && !phoneValid ? (
                 <p className="mt-1.5 text-sm text-neon-red">
-                  Номер должен начинаться с кода страны: +84, +7, +998…
+                  {cart.phoneError}
                 </p>
               ) : (
                 <p className="mt-1.5 text-sm text-white/45">
-                  Укажите номер с кодом страны: +84, +7, +998…
+                  {cart.phoneHint}
                 </p>
               )}
             </>

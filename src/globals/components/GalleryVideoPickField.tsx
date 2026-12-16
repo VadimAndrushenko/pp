@@ -75,7 +75,9 @@ export default function GalleryVideoPickField({ path }: { path: string }) {
     <div>
       {loading && <div style={loadWrapStyle}>Загружаю видео из отчётов…</div>}
       {!loading && error && (
-        <div style={loadWrapStyle}>Не удалось загрузить видеоотчёты: {error}</div>
+        <div style={loadWrapStyle}>
+          Не удалось загрузить видеоотчёты: {error}
+        </div>
       )}
       {!loading && !error && (
         <>

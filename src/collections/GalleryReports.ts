@@ -2,6 +2,7 @@ import type { CollectionConfig } from "payload"
 import { computePartsFromIsoDate } from "./components/dateTimeUtils"
 import { slugify } from "./components/slugify"
 import { revalidateSite } from "@/lib/revalidate"
+import { CONTENT_CACHE_TAGS } from "@/lib/content-cache"
 
 function resolveDate(siblingData: Record<string, unknown>) {
   const reportDate = siblingData?.reportDate as string | undefined
@@ -23,13 +24,19 @@ export const GalleryReports: CollectionConfig = {
   hooks: {
     afterChange: [
       async ({ doc }) => {
-        await revalidateSite([`/gallery/photos`])
+        await revalidateSite({
+          extraPaths: [`/gallery/photos`],
+          tags: [CONTENT_CACHE_TAGS.gallery],
+        })
         return doc
       },
     ],
     afterDelete: [
       async ({ doc }) => {
-        await revalidateSite([`/gallery/photos`])
+        await revalidateSite({
+          extraPaths: [`/gallery/photos`],
+          tags: [CONTENT_CACHE_TAGS.gallery],
+        })
         return doc
       },
     ],
@@ -37,6 +44,7 @@ export const GalleryReports: CollectionConfig = {
   fields: [
     {
       name: "title",
+      localized: true,
       type: "text",
       label: "Название",
       required: true,
@@ -67,6 +75,7 @@ export const GalleryReports: CollectionConfig = {
     },
     {
       name: "description",
+      localized: true,
       type: "textarea",
       label: "Описание",
       defaultValue: "",
@@ -171,6 +180,7 @@ export const GalleryReports: CollectionConfig = {
       fields: [
         {
           name: "title",
+          localized: true,
           type: "text",
           label: "Подпись",
           admin: {

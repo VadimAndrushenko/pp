@@ -6,6 +6,8 @@ import { ArrowRight, Play, Calendar } from "lucide-react"
 import type { GalleryReleaseItem } from "@/lib/transformData/galleryReleasesTransform"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
+import { useContent, useLocale } from "@/components/providers/locale-provider"
+import { INTL_LOCALE, getLocale } from "@/i18n/config"
 
 interface GalleryReleasesPreviewProps {
   title?: string
@@ -14,29 +16,38 @@ interface GalleryReleasesPreviewProps {
   linkLabel?: string
 }
 
-function splitDateKey(dateKey: string) {
-  const [, m, d] = dateKey.split("-")
-  const months = ["", "ЯНВ", "ФЕВ", "МАР", "АПР", "МАЯ", "ИЮН", "ИЮЛ", "АВГ", "СЕН", "ОКТ", "НОЯ", "ДЕК"]
-  return { day: d || dateKey, month: months[Number(m)] || m || "" }
+function splitDateKey(dateKey: string, locale: string) {
+  const date = new Date(`${dateKey}T00:00:00`)
+  if (Number.isNaN(date.getTime())) return { day: dateKey, month: "" }
+  const day = String(date.getDate()).padStart(2, "0")
+  const month = date
+    .toLocaleDateString(INTL_LOCALE[getLocale(locale)], { month: "short" })
+    .replace(/\./g, "")
+    .toUpperCase()
+  return { day, month }
 }
 
 export function GalleryReleasesPreview({
-  title = "Фото и видеоотчёты",
+  title,
   items,
   linkHref,
-  linkLabel = "Смотреть всё",
+  linkLabel,
 }: GalleryReleasesPreviewProps) {
+  const content = useContent().main
+  const locale = useLocale()
+  const heading = title ?? content.galleryTitle
+  const linkText = linkLabel ?? content.viewAll
   return (
     <Section className="pt-0">
       <SectionHeading
-        title={title}
+        title={heading}
         action={
           linkHref ? (
             <Link
               href={linkHref}
               className="link-underline inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-display text-xs uppercase tracking-wider text-accent"
             >
-              {linkLabel}
+              {linkText}
               <ArrowRight className="h-3 w-3" />
             </Link>
           ) : undefined
@@ -46,7 +57,7 @@ export function GalleryReleasesPreview({
 
       <Slider cols={{ base: 1, [410]: 2, sm: 2, md: 3, lg: 4, xl: 5 }} gap="1rem">
         {items.map((item) => {
-          const { day, month } = splitDateKey(item.dateKey)
+          const { day, month } = splitDateKey(item.dateKey, locale)
           return (
             <a
               key={item.id}

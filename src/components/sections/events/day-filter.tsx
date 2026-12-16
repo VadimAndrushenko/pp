@@ -2,6 +2,7 @@ import { Fragment } from "react"
 
 import { DAY_FILTERS } from "@/config/events"
 import { Section } from "@/components/ui/section"
+import { useDictionary, useContent } from "@/components/providers/locale-provider"
 
 interface DayFilterProps {
   activeParam: string
@@ -9,6 +10,8 @@ interface DayFilterProps {
 }
 
 export function DayFilter({ activeParam, onSelect }: DayFilterProps) {
+  const dict = useDictionary()
+  const content = useContent()
   return (
     <Section className="pb-0 pt-0">
       <div className="relative w-full overflow-hidden rounded-card border border-white/10 bg-gradient-to-br from-white/[0.06] via-surface/45 to-surface/20 px-2 py-1.5 pb-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-md sm:px-2.5 sm:py-2 sm:pb-2.5">
@@ -19,10 +22,11 @@ export function DayFilter({ activeParam, onSelect }: DayFilterProps) {
 
         <div
           role="group"
-          aria-label="Фильтр событий по дням"
+          aria-label={dict.eventsUi.dayFilterAria}
           className="flex snap-x snap-mandatory gap-1 overflow-x-auto overscroll-x-contain scroll-smooth pb-1.5 pr-1 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.12)_transparent] [&::-webkit-scrollbar]:h-0.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/10 [&::-webkit-scrollbar-thumb:hover]:bg-accent/30 sm:gap-2 sm:pb-2 lg:gap-2.5"
         >
           {DAY_FILTERS.map(({ param, label }, index) => {
+            const displayLabel = param === "all" ? content.events.dayFilterAll : (dict.weekdays[label] ?? label)
             const active = param === activeParam
             return (
               <Fragment key={param}>
@@ -45,7 +49,7 @@ export function DayFilter({ activeParam, onSelect }: DayFilterProps) {
                         : "border-transparent text-white/55 hover:bg-white/[0.06] hover:text-white",
                   ].join(" ")}
                 >
-                  {label}
+                  {displayLabel}
                 </button>
               </Fragment>
             )

@@ -2,75 +2,68 @@ import type { MetadataRoute } from 'next'
 import { getEvents } from '@/lib/payload/events'
 import { getMenuCategories } from '@/lib/payload/menu'
 import { siteUrl } from '@/lib/seo/config'
+import { LOCALES } from '@/i18n/config'
+import { localeAlternates, withLocale } from '@/lib/locale'
+import { CONTENT_ROUTES } from '@/lib/routing/site-routes'
+
+export const revalidate = 5400
 
 type ChangeFrequency = MetadataRoute.Sitemap[number]['changeFrequency']
 
-interface StaticEntry {
-  path: string
-  changeFrequency: ChangeFrequency
-  priority: number
-}
+/** Строит записи sitemap сразу для всех языков + hreflang-альтернативы. */
+function localizedEntries(
+  path: string,
+  lastModified: Date,
+  changeFrequency: ChangeFrequency,
+  priority: number,
+): MetadataRoute.Sitemap {
+  const languages = Object.fromEntries(
+    Object.entries(localeAlternates(path)).map(([code, href]) => [code, `${siteUrl}${href}`]),
+  )
 
-const STATIC_ROUTES: StaticEntry[] = [
-  { path: '/', changeFrequency: 'daily', priority: 1 },
-  { path: '/menu', changeFrequency: 'daily', priority: 0.9 },
-  { path: '/events', changeFrequency: 'daily', priority: 0.9 },
-  { path: '/contacts', changeFrequency: 'monthly', priority: 0.8 },
-  { path: '/booking', changeFrequency: 'monthly', priority: 0.8 },
-  { path: '/find-us', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/banquet', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/delivery', changeFrequency: 'weekly', priority: 0.7 },
-  { path: '/today', changeFrequency: 'daily', priority: 0.7 },
-  { path: '/hookah', changeFrequency: 'weekly', priority: 0.7 },
-  { path: '/gallery', changeFrequency: 'weekly', priority: 0.6 },
-  { path: '/gallery/photos', changeFrequency: 'weekly', priority: 0.6 },
-  { path: '/gallery/videos', changeFrequency: 'weekly', priority: 0.6 },
-  { path: '/hotel', changeFrequency: 'monthly', priority: 0.6 },
-  { path: '/promotions', changeFrequency: 'weekly', priority: 0.6 },
-]
+  return LOCALES.map((locale) => ({
+    url: `${siteUrl}${withLocale(path, locale)}`,
+    lastModified,
+    changeFrequency,
+    priority,
+    alternates: { languages },
+  }))
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
 
-  const urls: MetadataRoute.Sitemap = STATIC_ROUTES.map(({ path, changeFrequency, priority }) => ({
-    url: `${siteUrl}${path}`,
-    lastModified: now,
-    changeFrequency,
-    priority,
-  }))
+  const urls: MetadataRoute.Sitemap = CONTENT_ROUTES.flatMap(
+    ({ path, changeFrequency, priority }) =>
+      localizedEntries(path, now, changeFrequency, priority),
+  )
 
-  try {
-    const events = await getEvents()
+  const events = await getEvents()
+  for (const event of events) {
+    if (!event.slug) continue
 
-    for (const event of events) {
-      if (!event.slug) continue
-
-      urls.push({
-        url: `${siteUrl}/events/${event.slug}`,
-        lastModified: event.updatedAt ? new Date(event.updatedAt) : now,
-        changeFrequency: 'weekly',
-        priority: 0.7,
-      })
-    }
-  } catch (error) {
-    console.error('❌ Ошибка добавления событий в sitemap:', error)
+    urls.push(
+      ...localizedEntries(
+        `/events/${event.slug}`,
+        event.updatedAt ? new Date(event.updatedAt) : now,
+        'weekly',
+        0.7,
+      ),
+    )
   }
 
-  try {
-    const categories = await getMenuCategories()
+  const categories = await getMenuCategories()
+  for (const category of categories) {
+    if (!category.slug) continue
 
-    for (const category of categories) {
-      if (!category.slug) continue
-
-      urls.push({
-        url: `${siteUrl}/menu/${category.slug}`,
-        lastModified: category.updatedAt ? new Date(category.updatedAt) : now,
-        changeFrequency: 'weekly',
-        priority: 0.8,
-      })
-    }
-  } catch (error) {
-    console.error('❌ Ошибка добавления меню в sitemap:', error)
+    urls.push(
+      ...localizedEntries(
+        `/menu/${category.slug}`,
+        category.updatedAt ? new Date(category.updatedAt) : now,
+        'weekly',
+        0.8,
+      ),
+    )
   }
 
   return urls

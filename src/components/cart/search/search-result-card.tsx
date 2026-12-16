@@ -4,9 +4,11 @@ import { memo } from "react"
 import { ChevronDown } from "lucide-react"
 
 import { AddToCartControl } from "@/components/cart/add-to-cart-control"
+import { hasDishDetails } from "@/components/cart/lib/has-dish-details"
 import { OutOfStockOverlay } from "@/components/ui/out-of-stock"
 import type { MenuDish } from "@/data/menu"
 import { getPrices } from "@/lib/pricing"
+import { useDictionary } from "@/components/providers/locale-provider"
 
 interface SearchResultCardProps {
   dish: MenuDish
@@ -23,8 +25,11 @@ export const SearchResultCard = memo(function SearchResultCard({
   expanded,
   onToggle,
 }: SearchResultCardProps) {
+  const dict = useDictionary()
+  const cart = dict.cart
   const prices = getPrices(dish)
   const outOfStock = !!dish.outOfStock
+  const hasDetails = hasDishDetails(dish)
 
   return (
     <div
@@ -34,14 +39,17 @@ export const SearchResultCard = memo(function SearchResultCard({
     >
       {prices.hasDiscount && !outOfStock && (
         <span className="absolute -top-2.5 -left-2.5 z-20 -rotate-[8deg] flex items-center px-2 py-0.5 bg-gradient-to-r from-success to-[#57e389] shadow-[0_0_16px_rgba(62,207,110,0.6)] font-display text-[10px] font-bold uppercase tracking-wider text-black whitespace-nowrap">
-          Скидка {dish.discount}%
+          {cart.discount} {dish.discount}%
         </span>
       )}
       <div className="flex items-center gap-3 p-3.5">
         <button
-          onClick={onToggle}
-          aria-label={`Подробнее о «${dish.name}»`}
-          className="min-w-0 flex-1 text-left"
+          type="button"
+          onClick={hasDetails ? onToggle : undefined}
+          disabled={!hasDetails}
+          aria-expanded={hasDetails ? expanded : undefined}
+          aria-label={hasDetails ? `${cart.detailsAbout} «${dish.name}»` : undefined}
+          className={`min-w-0 flex-1 text-left ${hasDetails ? "" : "cursor-default"}`}
         >
           <span className="flex items-start gap-2">
             <span
@@ -51,12 +59,14 @@ export const SearchResultCard = memo(function SearchResultCard({
             >
               {dish.name}
             </span>
-            <ChevronDown
-              className={`w-4 h-4 mt-0.5 shrink-0 text-accent transition-transform duration-300 ${
-                expanded ? "rotate-180" : ""
-              }`}
-              strokeWidth={2.2}
-            />
+            {hasDetails && (
+              <ChevronDown
+                className={`w-4 h-4 mt-0.5 shrink-0 text-accent transition-transform duration-300 ${
+                  expanded ? "rotate-180" : ""
+                }`}
+                strokeWidth={2.2}
+              />
+            )}
           </span>
           <span className="flex items-center gap-2 mt-1 flex-wrap">
             <span className="px-1.5 py-0.5 rounded-sm text-[9px] font-display uppercase tracking-wider bg-accent/15 text-accent border border-accent/30">
@@ -79,7 +89,7 @@ export const SearchResultCard = memo(function SearchResultCard({
                     : "text-success border-success/50 bg-success/10"
                 }`}
               >
-                {b}
+                {dict.badges[b] ?? b}
               </span>
             ))}
           </span>
@@ -99,12 +109,12 @@ export const SearchResultCard = memo(function SearchResultCard({
           </div>
         </div>
       </div>
-      {expanded && (
+      {hasDetails && expanded && (
         <div className="animate-fade-up px-3.5 pb-3.5 space-y-2 border-t border-border-soft/20 mt-3 pt-3 text-sm leading-relaxed">
           {dish.description && (
             <p>
               <span className="font-display uppercase tracking-wider text-accent text-xs">
-                Описание:{" "}
+                {cart.description}{" "}
               </span>
               <span className="text-white/45 text-sm">{dish.description}</span>
             </p>
@@ -112,7 +122,7 @@ export const SearchResultCard = memo(function SearchResultCard({
           {dish.subtitle && (
             <p>
               <span className="font-display uppercase tracking-wider text-accent text-xs">
-                На выбор:{" "}
+                {cart.choice}{" "}
               </span>
               <span className="text-white/45 text-sm">{dish.subtitle}</span>
             </p>
@@ -120,7 +130,7 @@ export const SearchResultCard = memo(function SearchResultCard({
           {dish.base && (
             <p>
               <span className="font-display uppercase tracking-wider text-accent text-xs">
-                Основа на выбор:{" "}
+                {cart.base}{" "}
               </span>
               <span className="text-white/45 text-sm">{dish.base}</span>
             </p>
@@ -128,7 +138,7 @@ export const SearchResultCard = memo(function SearchResultCard({
           {dish.composition && (
             <p>
               <span className="font-display uppercase tracking-wider text-accent text-xs">
-                Состав:{" "}
+                {cart.composition}{" "}
               </span>
               <span className="text-white/45 text-sm">{dish.composition}</span>
             </p>

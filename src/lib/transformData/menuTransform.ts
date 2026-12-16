@@ -5,6 +5,7 @@ import { resolveImageUrl } from "./resolveImageUrl"
 const transformDish = (
   dish: NonNullable<NonNullable<MenuCategory["sections"]>[number]["dishes"]>[number],
 ): MenuDish => ({
+  id: dish.id ?? dish.name,
   name: dish.name,
   description: dish.description ?? undefined,
   subtitle: dish.subtitle ?? undefined,

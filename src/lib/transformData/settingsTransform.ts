@@ -1,6 +1,8 @@
 import type { Setting } from "@/types/payload-types"
 import { site as siteFallback } from "@/config/site"
 import { links as linksFallback, workingHours as workingHoursFallback } from "@/config/links"
+import { getContent } from "@/i18n/content/get-content"
+import { getDictionary } from "@/i18n/get-dictionary"
 
 export interface SiteSettings {
   site: {
@@ -66,14 +68,21 @@ const toInternalPath = (url: string): string => {
   }
 }
 
-export const transformSettings = (setting: Setting | null): SiteSettings => ({
+export const transformSettings = (
+  setting: Setting | null,
+  locale?: string,
+): SiteSettings => {
+  const content = getContent(locale)
+  const dict = getDictionary(locale)
+
+  return {
   site: {
     name: siteFallback.name,
-    tagline: siteFallback.tagline,
-    description: siteFallback.description,
-    footerHeart: siteFallback.footerHeart,
-    cuisines: siteFallback.cuisines,
-    neonSlogan: { ...siteFallback.neonSlogan },
+    tagline: content.site.tagline,
+    description: content.site.description,
+    footerHeart: content.site.footerHeart,
+    cuisines: content.site.cuisines,
+    neonSlogan: { ...content.site.neonSlogan },
   },
   links: {
     googleMaps: setting?.googleMaps || linksFallback.googleMaps,
@@ -97,14 +106,15 @@ export const transformSettings = (setting: Setting | null): SiteSettings => ({
     phone: setting?.phone || linksFallback.phone,
     phoneHref: setting?.phoneHref || linksFallback.phoneHref,
     address: setting?.address || linksFallback.address,
-    addressFull: setting?.addressFull || linksFallback.addressFull,
+    addressFull: setting?.addressFull || content.site.addressFull,
   },
   workingHours: {
     daily: {
-      label: setting?.workingHours?.label || workingHoursFallback.daily.label,
+      label: setting?.workingHours?.label || dict.common.workingDaily,
       hours: setting?.workingHours?.hours || workingHoursFallback.daily.hours,
       highlighted:
         setting?.workingHours?.highlighted ?? workingHoursFallback.daily.highlighted,
     },
   },
-})
+  }
+}

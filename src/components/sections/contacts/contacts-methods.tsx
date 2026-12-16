@@ -4,6 +4,7 @@ import type { ComponentType } from "react"
 import { getSiteSettings } from "@/lib/data/settings"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
+import { getContent } from "@/i18n/content/get-content"
 
 interface Method {
   icon: ComponentType<{ className?: string; strokeWidth?: number }>
@@ -19,15 +20,16 @@ const telegramHandle = (url: string, fallback: string) => {
   return match ? `@${match[1]}` : fallback
 }
 
-export async function ContactsMethods() {
-  const { links } = await getSiteSettings()
+export async function ContactsMethods({ locale }: { locale?: string }) {
+  const c = getContent(locale).contacts
+  const { links } = await getSiteSettings(locale)
 
   const CONTACT_METHODS: Method[] = [
     {
       icon: Phone,
-      label: "Телефон",
+      label: c.methodPhone,
       value: links.phone,
-      hint: "Звоните нам",
+      hint: c.methodPhoneHint,
       href: links.phoneHref,
       color: "#FF3B30",
     },
@@ -35,7 +37,7 @@ export async function ContactsMethods() {
       icon: MessageCircle,
       label: "WhatsApp",
       value: links.phone,
-      hint: "Напишите нам",
+      hint: c.methodChatHint,
       href: links.whatsapp,
       color: "#25D366",
     },
@@ -43,7 +45,7 @@ export async function ContactsMethods() {
       icon: Send,
       label: "Telegram",
       value: telegramHandle(links.telegram, "@poidem_po_zhrem"),
-      hint: "Напишите нам",
+      hint: c.methodChatHint,
       href: links.telegram,
       color: "#229ED9",
     },
@@ -51,7 +53,7 @@ export async function ContactsMethods() {
       icon: MessageSquare,
       label: "Zalo",
       value: links.phone,
-      hint: "Напишите нам",
+      hint: c.methodChatHint,
       href: links.zalo,
       color: "#0068FF",
     },
@@ -60,9 +62,9 @@ export async function ContactsMethods() {
   return (
     <Section className="pt-0">
       <SectionHeading
-        eyebrow="всегда на связи"
-        title="Свяжитесь"
-        accent="с нами"
+        eyebrow={c.methodsEyebrow}
+        title={c.methodsTitle}
+        accent={c.methodsAccent}
         className="mb-5 lg:mb-6"
       />
 

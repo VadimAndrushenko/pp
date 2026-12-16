@@ -8,12 +8,21 @@ import { Card } from "@/components/ui/card"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
 import { DELIVERY_SERVICES } from "@/config/delivery"
+import { useContent, useLocale } from "@/components/providers/locale-provider"
+import { withLocale } from "@/lib/locale"
 import {
   DeliveryMethodDialog,
   type DeliveryDialogPhase,
 } from "./delivery-method-dialog"
 
 export function ServicesSection() {
+  const c = useContent().delivery
+  const locale = useLocale()
+  const services = DELIVERY_SERVICES.map((service, index) => ({
+    ...service,
+    items: c.serviceItems[index],
+    href: service.href ? withLocale(service.href, locale) : undefined,
+  }))
   const [phase, setPhase] = useState<DeliveryDialogPhase>("idle")
   const [orderOpen, setOrderOpen] = useState(false)
 
@@ -48,13 +57,13 @@ export function ServicesSection() {
   return (
     <Section className="pt-0">
       <SectionHeading
-        eyebrow="выберите формат"
-        title="Заказать"
-        accent="доставку"
+        eyebrow={c.servicesEyebrow}
+        title={c.servicesTitle}
+        accent={c.servicesAccent}
         className="mb-5 lg:mb-6"
       />
       <div className="grid grid-cols-2 gap-11 max-lg:gap-6 max-sm:gap-3">
-        {DELIVERY_SERVICES.map((service) => (
+        {services.map((service) => (
           <div key={service.image}>
             <Card
               as={service.href ? "a" : "div"}

@@ -5,6 +5,7 @@ import { Leaf, CandyOff, Star } from "lucide-react"
 import { AddToCartControl } from "@/components/cart/add-to-cart-control"
 import { OutOfStockOverlay } from "@/components/ui/out-of-stock"
 import { getPrices } from "@/lib/pricing"
+import { useDictionary } from "@/components/providers/locale-provider"
 
 type BadgeIcon = React.ComponentType<{ className?: string; strokeWidth?: number }>
 
@@ -31,8 +32,8 @@ const badgeConfig: Record<string, { Icon: BadgeIcon; className: string }> = {
   },
 }
 
-function MenuDishBadge({ label }: { label: string }) {
-  const config = badgeConfig[label.toLowerCase()]
+function MenuDishBadge({ value, label }: { value: string; label: string }) {
+  const config = badgeConfig[value.toLowerCase()]
   const Icon = config?.Icon
   return (
     <span
@@ -49,6 +50,7 @@ function MenuDishBadge({ label }: { label: string }) {
 }
 
 export function MenuDishRow({ dish, index }: { dish: MenuDish; index?: number }) {
+  const dict = useDictionary()
   const { original, final, hasDiscount } = getPrices(dish)
   const outOfStock = !!dish.outOfStock
 
@@ -62,7 +64,7 @@ export function MenuDishRow({ dish, index }: { dish: MenuDish; index?: number })
     >
       {hasDiscount && !outOfStock && (
         <span className="absolute -top-3 -left-3 z-30 -rotate-[8deg] flex items-center px-3 py-1 bg-gradient-to-r from-success to-[#57e389] shadow-[0_0_22px_rgba(62,207,110,0.65)] font-display text-sm font-bold uppercase tracking-wider text-black whitespace-nowrap">
-          Скидка {dish.discount}%
+          {dict.cart.discount} {dish.discount}%
         </span>
       )}
       <div>
@@ -138,28 +140,28 @@ export function MenuDishRow({ dish, index }: { dish: MenuDish; index?: number })
         <div className="lg:w-[70%] max-lg:w-full space-y-2.5">
           {dish.description && (
             <p className="max-sm:text-sm leading-relaxed lg:leading-loose">
-              <span className="font-display uppercase tracking-wider text-accent text-base max-sm:text-sm">Описание: </span>
+              <span className="font-display uppercase tracking-wider text-accent text-base max-sm:text-sm">{dict.cart.description} </span>
               <span className="text-white/45 text-base max-sm:text-sm">{dish.description}</span>
             </p>
           )}
 
           {dish.subtitle && (
             <p className="max-sm:text-sm leading-relaxed lg:leading-loose">
-              <span className="font-display uppercase tracking-wider text-accent text-base max-sm:text-sm">На выбор: </span>
+              <span className="font-display uppercase tracking-wider text-accent text-base max-sm:text-sm">{dict.cart.choice} </span>
               <span className="text-white/45 text-base max-sm:text-sm">{dish.subtitle}</span>
             </p>
           )}
 
           {dish.base && (
             <p className="max-sm:text-sm leading-relaxed lg:leading-loose">
-              <span className="font-display uppercase tracking-wider text-accent text-base max-sm:text-sm">Основа на выбор: </span>
+              <span className="font-display uppercase tracking-wider text-accent text-base max-sm:text-sm">{dict.cart.base} </span>
               <span className="text-white/45 text-base max-sm:text-sm">{dish.base}</span>
             </p>
           )}
 
           {dish.composition && (
             <p className="max-sm:text-sm leading-relaxed lg:leading-loose">
-              <span className="font-display uppercase tracking-wider text-accent text-base max-sm:text-sm">Состав: </span>
+              <span className="font-display uppercase tracking-wider text-accent text-base max-sm:text-sm">{dict.cart.composition} </span>
               <span className="text-white/45 text-base max-sm:text-sm">{dish.composition}</span>
             </p>
           )}
@@ -174,7 +176,7 @@ export function MenuDishRow({ dish, index }: { dish: MenuDish; index?: number })
       {dish.badges && dish.badges.length > 0 && (
         <div className="mt-6 pt-4 border-t border-border-soft/30 pr-16 flex flex-wrap gap-2.5">
           {dish.badges.map((badge) => (
-            <MenuDishBadge key={badge} label={badge} />
+            <MenuDishBadge key={badge} value={badge} label={dict.badges[badge] ?? badge} />
           ))}
         </div>
       )}

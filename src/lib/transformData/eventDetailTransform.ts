@@ -1,4 +1,5 @@
 import type { Event } from "@/types/payload-types"
+import { getContent } from "@/i18n/content/get-content"
 
 export interface EventProgramItem {
   icon: string
@@ -15,8 +16,12 @@ export interface EventDetail {
   features: EventProgramItem[]
 }
 
-export const transformEventDetail = (event: Event | null): EventDetail | null => {
+export const transformEventDetail = (
+  event: Event | null,
+  locale?: string,
+): EventDetail | null => {
   if (!event) return null
+  const content = getContent(locale)
 
   const lines = (event.heroLines || [])
     .map((item) => item.line?.trim())
@@ -27,7 +32,7 @@ export const transformEventDetail = (event: Event | null): EventDetail | null =>
     titleLine2: lines[1],
     titleLine3: lines[2],
     subtitle: event.heroSubtitle || "",
-    featuresHeading: event.programHeading || "В ПРОГРАММЕ",
+    featuresHeading: event.programHeading || content.eventDetail.programFallback,
     features: (event.features || [])
       .filter((feature) => feature.title || feature.desc)
       .map((feature) => ({

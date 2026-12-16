@@ -4,19 +4,23 @@ import { EventsPreview } from "./events-preview"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
 import type { EventItem } from "@/types"
+import { getDictionary } from "@/i18n/get-dictionary"
+import { getLocale } from "@/i18n/config"
+import { withLocale } from "@/lib/locale"
 
 interface EventDayScheduleProps {
   events: EventItem[]
   currentSlug: string
+  locale?: string
 }
 
-const pluralEvents = (n: number) => {
-  if (n === 1) return "событие"
-  if (n >= 2 && n <= 4) return "события"
-  return "событий"
-}
-
-export function EventDaySchedule({ events, currentSlug }: EventDayScheduleProps) {
+export function EventDaySchedule({ events, currentSlug, locale }: EventDayScheduleProps) {
+  const l = getLocale(locale)
+  const dict = getDictionary(l)
+  const pluralEvents = (n: number) => {
+    const rule = new Intl.PluralRules(l).select(n)
+    return dict.eventsUi.eventPlural[rule as keyof typeof dict.eventsUi.eventPlural] ?? dict.eventsUi.eventPlural.other ?? ""
+  }
   const current = events.find((event) => event.slug === currentSlug)
   if (!current) return null
 
@@ -30,7 +34,7 @@ export function EventDaySchedule({ events, currentSlug }: EventDayScheduleProps)
       {hasMoreToday && (
         <Section className="pt-0">
           <SectionHeading
-            title={`Ещё в ${first.dayOfWeek}`}
+            title={`${dict.eventsUi.moreOnDay} ${dict.weekdays[first.dayOfWeek] ?? first.dayOfWeek}`}
             action={
               <span className="flex items-center gap-2 font-display text-xs uppercase tracking-wider text-white/45">
                 <CalendarDays className="h-4 w-4 text-accent" strokeWidth={2} />
@@ -58,11 +62,11 @@ export function EventDaySchedule({ events, currentSlug }: EventDayScheduleProps)
                     </span>
                     {event.admission === "free" && (
                       <span className="hidden shrink-0 rounded-sm border border-accent/30 px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-accent sm:inline-flex">
-                        Вход свободный
+                        {dict.eventsUi.freeEntry}
                       </span>
                     )}
                     <span className="ml-auto shrink-0 rounded-sm bg-accent px-2 py-0.5 font-display text-[9px] font-bold uppercase tracking-wider text-black">
-                      Вы смотрите
+                      {dict.eventsUi.youAreViewing}
                     </span>
                   </div>
                 )
@@ -71,7 +75,7 @@ export function EventDaySchedule({ events, currentSlug }: EventDayScheduleProps)
               return (
                 <Link
                   key={event.id}
-                  href={`/events/${event.slug}`}
+                  href={withLocale(`/events/${event.slug}`, l)}
                   className="group/chip flex items-center gap-3 rounded-xl border border-border-soft/60 bg-black/30 px-3 py-3 transition-colors duration-200 hover:border-accent/60 hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
                 >
                   <span className="shrink-0 font-display text-xs font-semibold uppercase tracking-wider text-accent">
@@ -82,7 +86,7 @@ export function EventDaySchedule({ events, currentSlug }: EventDayScheduleProps)
                   </span>
                   {event.admission === "free" && (
                     <span className="hidden shrink-0 rounded-sm border border-accent/30 px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-accent sm:inline-flex">
-                      Вход свободный
+                      {dict.eventsUi.freeEntry}
                     </span>
                   )}
                   <ChevronRight
@@ -98,7 +102,7 @@ export function EventDaySchedule({ events, currentSlug }: EventDayScheduleProps)
 
       {restOfWeek.length > 0 && (
         <EventsPreview
-          title="Вся афиша недели"
+          title={dict.eventsUi.allWeek}
           events={restOfWeek}
           cardVariant="cell"
         />

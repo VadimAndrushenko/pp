@@ -1,5 +1,7 @@
 import Link from "next/link"
 import { ExternalLink, MapPin, MessageCircle, Phone } from "lucide-react"
+import { getContent } from "@/i18n/content/get-content"
+import { withLocale } from "@/lib/locale"
 
 interface BookingContactAsideProps {
   whatsapp: string
@@ -8,6 +10,7 @@ interface BookingContactAsideProps {
   phoneHref: string
   addressFull: string
   googleMaps: string
+  locale?: string
 }
 
 export function BookingContactAside({
@@ -17,15 +20,17 @@ export function BookingContactAside({
   phoneHref,
   addressFull,
   googleMaps,
+  locale,
 }: BookingContactAsideProps) {
+  const c = getContent(locale).booking
   return (
     <aside className="flex flex-col gap-4">
       <div className="rounded-card border border-border-soft bg-surface/60 p-6 backdrop-blur-sm">
         <h2 className="font-display text-lg font-bold uppercase tracking-wide text-white">
-          Не ждать звонка
+          {c.asideTitle}
         </h2>
         <p className="mt-2 text-sm text-white/60">
-          Напишите нам — ответим в том же мессенджере.
+          {c.asideText}
         </p>
 
         <div className="mt-5 flex flex-col gap-3">
@@ -67,7 +72,7 @@ export function BookingContactAside({
 
       <div className="rounded-card border border-border-soft bg-surface/60 p-6 backdrop-blur-sm">
         <h2 className="font-display text-lg font-bold uppercase tracking-wide text-white">
-          Где мы находимся
+          {c.asideAddress}
         </h2>
         <p className="mt-3 flex items-start gap-2.5 text-sm text-white/65">
           <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={1.75} />
@@ -75,10 +80,10 @@ export function BookingContactAside({
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <Link
-            href="/find-us"
+            href={withLocale("/find-us", locale)}
             className="group inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:bg-accent/15 hover:shadow-[0_0_22px_-6px_var(--color-accent)] active:translate-y-0"
           >
-            Как добраться
+            {c.asideRoute}
             <MapPin
               className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               strokeWidth={2}
@@ -91,7 +96,7 @@ export function BookingContactAside({
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-1.5 rounded-full border border-border-soft px-3 py-1.5 text-xs font-semibold text-white/70 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.04] hover:text-white active:translate-y-0"
           >
-            Google Карты
+            {c.asideMaps}
             <ExternalLink
               className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               strokeWidth={2}

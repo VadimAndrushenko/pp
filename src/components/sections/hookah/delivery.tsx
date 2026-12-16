@@ -1,17 +1,19 @@
 import Image from "next/image"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
+import { getContent } from "@/i18n/content/get-content"
 
 const deliveryImages = ["/images/hookah/delivery-1.webp", "/images/hookah/delivery-2.webp"]
 
-export function HookahDelivery() {
+export function HookahDelivery({ locale }: { locale?: string }) {
+  const c = getContent(locale).hookah.delivery
   return (
     <Section className="pt-0">
       <SectionHeading
-        eyebrow="выездной кальян"
-        title="На дом или"
-        accent="мероприятие"
-        description="Привезём, соберём и запустим кальян на месте. Работаем по всему острову."
+        eyebrow={c.eyebrow}
+        title={c.title}
+        accent={c.accent}
+        description={c.description}
         className="mb-5 lg:mb-6"
       />
 
@@ -19,7 +21,7 @@ export function HookahDelivery() {
         {deliveryImages.map((src) => (
           <div key={src} className="overflow-hidden rounded-card border border-border-soft">
             <div className="relative w-full">
-              <Image src={src} alt="Выездной кальян" width={400} height={400} className="h-auto w-full" />
+              <Image src={src} alt={c.imageAlt} width={400} height={400} className="h-auto w-full" />
             </div>
           </div>
         ))}

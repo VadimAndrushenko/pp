@@ -94,7 +94,7 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('ru' | 'en') | ('ru' | 'en')[];
   globals: {
     settings: Setting;
     'home-content': HomeContent;
@@ -105,7 +105,7 @@ export interface Config {
     'home-content': HomeContentSelect<false> | HomeContentSelect<true>;
     'gallery-content': GalleryContentSelect<false> | GalleryContentSelect<true>;
   };
-  locale: null;
+  locale: 'ru' | 'en';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -256,7 +256,7 @@ export interface Event {
 export interface Media {
   id: number;
   /**
-   * Текст для доступности и SEO. Опишите, что изображено на картинке. Например: "Пляж на острове Фукуок, закат"
+   * Текст для доступности и SEO на языке текущей локали. Опишите, что изображено на картинке. Например: "Пляж на острове Фукуок, закат"
    */
   alt: string;
   _objectKey?: string | null;

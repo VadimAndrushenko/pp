@@ -15,8 +15,10 @@ import { OrderHistoryView } from "@/components/cart/views/order-history-view"
 import { OrderSuccessView } from "@/components/cart/views/order-success-view"
 import type { CartStep } from "@/components/cart/cart.types"
 import { getDelivery } from "@/lib/delivery"
+import { useDictionary } from "@/components/providers/locale-provider"
 
 export function CartDrawer() {
+  const dict = useDictionary()
   const {
     items,
     isOpen,
@@ -32,7 +34,11 @@ export function CartDrawer() {
     menuData,
   } = useCart()
 
-  const allDishes = useMemo(() => buildAllDishes(menuData), [menuData])
+  const allDishes = useMemo(() => buildAllDishes(menuData, dict.cart.menuGroups), [menuData, dict.cart.menuGroups])
+  const dishById = useMemo(
+    () => new Map(allDishes.map(({ dish }) => [dish.id, dish])),
+    [allDishes],
+  )
   const { form, updateForm, tgValid, phoneValid, contactHandle, canSubmit } = useCheckoutForm()
 
   const [searchOpen, setSearchOpen] = useState(false)
@@ -140,6 +146,7 @@ export function CartDrawer() {
               {historyOpen ? (
                 <OrderHistoryView
                   orders={orders}
+                  dishById={dishById}
                   confirmClear={confirmClear}
                   onRepeat={handleRepeatOrder}
                   onClear={handleClearHistory}

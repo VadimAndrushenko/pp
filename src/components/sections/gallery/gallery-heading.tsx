@@ -1,14 +1,17 @@
 import { PageHero } from "@/components/ui/page-hero"
+import { getContent } from "@/i18n/content/get-content"
 
-export function GalleryHeading({ title }: { title: string }) {
+export function GalleryHeading({ title, locale }: { title: string; locale?: string }) {
+  const c = getContent(locale).gallery
   return (
     <PageHero
+      locale={locale}
       titleFont="body"
-      breadcrumb={[{ label: "Как у нас" }]}
-      eyebrow="жизнь ресторана на Фукуоке"
+      breadcrumb={[{ label: c.breadcrumb }]}
+      eyebrow={c.eyebrow}
       title={title}
-      accent="ресторана"
-      description="Караоке, вечеринки, живая музыка и тёплые вечера. Смотрите фото и видеоотчёты — и почувствуйте атмосферу ещё до визита."
+      accent={c.accent}
+      description={c.description}
     />
   )
 }

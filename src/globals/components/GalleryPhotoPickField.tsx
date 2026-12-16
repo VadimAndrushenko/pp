@@ -69,7 +69,9 @@ export default function GalleryPhotoPickField({ path }: { path: string }) {
     <div>
       {loading && <div style={loadWrapStyle}>Загружаю фото из отчётов…</div>}
       {!loading && error && (
-        <div style={loadWrapStyle}>Не удалось загрузить фотоотчёты: {error}</div>
+        <div style={loadWrapStyle}>
+          Не удалось загрузить фотоотчёты: {error}
+        </div>
       )}
       {!loading && !error && (
         <>

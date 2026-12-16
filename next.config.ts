@@ -7,6 +7,14 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // Neon отвечает с большой задержкой; даём страницам больше времени на пререндер.
+  staticPageGenerationTimeout: 180,
+  experimental: {
+    // Ограничиваем параллелизм пререндера, чтобы не упираться в лимит подключений Neon.
+    staticGenerationRetryCount: 2,
+    staticGenerationMaxConcurrency: 2,
+    staticGenerationMinPagesPerWorker: 100,
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 2592000,

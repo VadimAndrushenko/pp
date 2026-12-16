@@ -2,9 +2,10 @@ import type { HomeContent } from "@/types/payload-types"
 import type { ServiceItem } from "@/types"
 import type { GalleryPick } from "@/globals/components/galleryPicksShared"
 import type { SeoFields } from "@/lib/seo/metadata"
-import { site as siteFallback } from "@/config/site"
 import { filterEnabledServices } from "@/config/routes"
 import { resolveImageUrlNullable } from "./resolveImageUrl"
+import { getContent } from "@/i18n/content/get-content"
+import { withLocale } from "@/lib/locale"
 
 export interface QuickNavItemData {
   icon: string
@@ -54,45 +55,40 @@ const picksOf = (value: unknown): GalleryPick[] => {
   return []
 }
 
-const quickNavFallback: QuickNavItemData[] = [
-  {
-    icon: "soup",
-    label: "МЕНЮ",
-    desc: "Русская, кавказская, восточная, европейская и азиатская кухни",
-    href: "/menu",
-  },
-  {
-    icon: "calendar-check",
-    label: "ЧТО СЕГОДНЯ?",
-    desc: "Каждый день — мероприятия",
-    href: "/today",
-  },
-  {
-    icon: "cigarette",
-    label: "ДОСТАВКА",
-    desc: "Премиальные кальяны",
-    href: "/delivery",
-  },
-  {
-    icon: "camera",
-    label: "КАК У НАС",
-    desc: "Фото- и видеоотчёты",
-    href: "/gallery",
-  },
-]
-
-export const transformHomeContent = (home: HomeContent | null): HomeContentData => ({
-  services: filterEnabledServices(
+export const transformHomeContent = (
+  home: HomeContent | null,
+  locale?: string,
+): HomeContentData => {
+  const content = getContent(locale)
+  const services = filterEnabledServices(
     home && home.services && home.services.length > 0
       ? home.services.map((service) => ({
           id: String(service.id),
           icon: service.icon || "",
           title: service.title,
           description: service.description,
-          href: service.title === "Забронировать стол" ? "/booking" : service.href,
+          href: service.href?.startsWith("/") ? service.href : "/booking",
         }))
       : [],
-  ),
+  ).map((service) => ({
+    ...service,
+    href: withLocale(service.href, locale),
+  }))
+
+  const quickNav = filterEnabledServices(
+    (home?.quickNav ?? []).map((item) => ({
+      icon: item.icon || "circle",
+      label: item.label,
+      desc: item.desc || "",
+      href: item.href === "/events" ? "/today" : item.href,
+    })),
+  ).map((item) => ({
+    ...item,
+    href: withLocale(item.href, locale),
+  }))
+
+  return ({
+  services,
   seo: {
     seoTitle: home?.seoTitle || "",
     seoDescription: home?.seoDescription || "",
@@ -104,38 +100,25 @@ export const transformHomeContent = (home: HomeContent | null): HomeContentData 
     seoFaviconUrl: resolveImageUrlNullable(home?.seoFavicon),
   },
   sectionTitles: {
-    menu: home?.menuTitle || "МЕНЮ",
-    events: home?.eventsTitle || "РАСПИСАНИЕ НА НЕДЕЛЮ",
-    gallery: home?.galleryTitle || "ФОТО И ВИДЕООТЧЁТЫ",
+    menu: home?.menuTitle || content.main.menuTitle.toUpperCase(),
+    events: home?.eventsTitle || content.main.eventsTitle.toUpperCase(),
+    gallery: home?.galleryTitle || content.main.galleryTitle.toUpperCase(),
   },
   hero: {
     title: {
-      text: home?.title?.text || "Ресторан на Фукуоке, где каждый день",
-      accent: home?.title?.accent || "что-то происходит!",
+      text: home?.title?.text || content.site.tagline.replace("!", ""),
+      accent: home?.title?.accent || "",
     },
-    cuisines: home?.cuisines || siteFallback.cuisines,
+    cuisines: home?.cuisines || content.site.cuisines,
     neonSlogan: {
-      line1: home?.neonSlogan?.line1 || siteFallback.neonSlogan.line1,
-      accent1: home?.neonSlogan?.accent1 || siteFallback.neonSlogan.accent1,
-      accent2: home?.neonSlogan?.accent2 || siteFallback.neonSlogan.accent2,
-      subtitle: home?.neonSlogan?.subtitle || siteFallback.neonSlogan.subtitle,
+      line1: home?.neonSlogan?.line1 || content.site.neonSlogan.line1,
+      accent1: home?.neonSlogan?.accent1 || content.site.neonSlogan.accent1,
+      accent2: home?.neonSlogan?.accent2 || content.site.neonSlogan.accent2,
+      subtitle: home?.neonSlogan?.subtitle || content.site.neonSlogan.subtitle,
     },
   },
-  quickNav: filterEnabledServices(
-    home && home.quickNav && home.quickNav.length > 0
-      ? home.quickNav.map((item) => ({
-          icon: item.icon || "circle",
-          label: item.label,
-          desc: item.desc || "",
-          href:
-            item.href === "/events" ||
-            item.href === "/today" ||
-            /сегодня/i.test(item.label ?? "")
-              ? "/today"
-              : item.href,
-        }))
-      : quickNavFallback,
-  ),
+  quickNav,
   galleryPhotoPicks: picksOf(home?.galleryPhotoPicks),
   galleryVideoPicks: picksOf(home?.galleryVideoPicks),
-})
+  })
+}

@@ -1,25 +1,24 @@
 import { Card } from "@/components/ui/card"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
+import { getContent } from "@/i18n/content/get-content"
 import { Info, MapPin } from "lucide-react"
 
-const zones = [
-  { label: "Центр города", price: "1.490.000₫" },
-  { label: "Север острова", price: "1.690.000₫" },
-]
 
-export function HookahOutPricing() {
+
+export function HookahOutPricing({ locale }: { locale?: string }) {
+  const c = getContent(locale).hookahOut.pricing
   return (
     <Section className="pt-0">
       <SectionHeading
-        eyebrow="стоимость"
-        title="Доставка"
-        accent="по зонам"
+        eyebrow={c.eyebrow}
+        title={c.title}
+        accent={c.accent}
         className="mb-5 lg:mb-6"
       />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-        {zones.map(({ label, price }) => (
+        {c.zones.map(({ label, price }) => (
           <Card
             key={label}
             className="group relative overflow-hidden p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent sm:p-6"
@@ -47,7 +46,7 @@ export function HookahOutPricing() {
       <div className="mt-5 flex justify-center">
         <p className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-accent/25 bg-accent/[0.08] px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-accent sm:w-auto sm:text-sm">
           <Info className="h-4 w-4 shrink-0" strokeWidth={2} />
-          Цены указаны за один кальян на компанию
+          {c.note}
         </p>
       </div>
     </Section>

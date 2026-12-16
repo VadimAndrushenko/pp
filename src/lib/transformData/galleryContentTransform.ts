@@ -1,7 +1,8 @@
 import type { GalleryContent } from "@/types/payload-types"
 import type { SeoFields } from "@/lib/seo/metadata"
-import { galleryContentFallbacks as fallback } from "@/config/gallery-content"
-import { resolveImageUrl, resolveImageUrlNullable } from "./resolveImageUrl"
+import { resolveImageUrlNullable } from "./resolveImageUrl"
+import { getContent } from "@/i18n/content/get-content"
+import { getDictionary } from "@/i18n/get-dictionary"
 
 type SeoFallback = {
   title: string
@@ -41,27 +42,32 @@ const seoOf = (
 
 export const transformGalleryContent = (
   content: GalleryContent | null,
-): GalleryContentData => ({
-  gallery: {
-    heading: content?.heading || fallback.gallery.heading,
-    reportsTitle: content?.reports?.title || fallback.gallery.reportsTitle,
-    reportsSubtitle: content?.reports?.subtitle || fallback.gallery.reportsSubtitle,
-    photoCard: {
-      title: content?.photoCard?.title || fallback.gallery.photoCard.title,
-      image: resolveImageUrl(
-        content?.photoCard?.image,
-        fallback.gallery.photoCard.image,
-        "hero",
-      ),
+  locale?: string,
+): GalleryContentData => {
+  const local = getContent(locale)
+  const gallery = local.gallery
+  const dict = getDictionary(locale)
+
+  const seoDefaults: SeoFallback = {
+    title: `${gallery.title} ${gallery.accent} — ${dict.seo.siteName}`,
+    description: gallery.description,
+    keywords: `${gallery.breadcrumb}, ${dict.seo.restaurantSuffix}`,
+  }
+
+  return {
+    gallery: {
+      heading: content?.heading || gallery.title,
+      reportsTitle: content?.reports?.title || gallery.photoAlbumsTitle,
+      reportsSubtitle: content?.reports?.subtitle || gallery.photoAlbumsDescription,
+      photoCard: {
+        title: content?.photoCard?.title || gallery.photoAlbumsTitle,
+        image: resolveImageUrlNullable(content?.photoCard?.image, "hero") ?? "",
+      },
+      videoCard: {
+        title: content?.videoCard?.title || gallery.videoAlbumsTitle,
+        image: resolveImageUrlNullable(content?.videoCard?.image, "hero") ?? "",
+      },
+      seo: seoOf(content?.gallerySeo, seoDefaults),
     },
-    videoCard: {
-      title: content?.videoCard?.title || fallback.gallery.videoCard.title,
-      image: resolveImageUrl(
-        content?.videoCard?.image,
-        fallback.gallery.videoCard.image,
-        "hero",
-      ),
-    },
-    seo: seoOf(content?.gallerySeo, fallback.gallery.seo),
-  },
-})
+  }
+}

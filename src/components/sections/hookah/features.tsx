@@ -1,6 +1,7 @@
 import { FeatureCard } from "@/components/ui/feature-card"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
+import { getContent } from "@/i18n/content/get-content"
 import { Gem, Leaf, Snowflake, Clock, RefreshCw, ShieldCheck, type LucideIcon } from "lucide-react"
 
 interface Feature {
@@ -9,22 +10,17 @@ interface Feature {
   description: string
 }
 
-const features: Feature[] = [
-  { icon: Gem, title: "Премиальный табак", description: "Must Have, Darkside, Black Burn и другие" },
-  { icon: Leaf, title: "Более 40 вкусов", description: "Классика и авторские миксы" },
-  { icon: Snowflake, title: "Колба со льдом", description: "Прохладный дым и мягкая тяга" },
-  { icon: Clock, title: "Готовность 5–7 минут", description: "Быстро и без долгого ожидания" },
-  { icon: RefreshCw, title: "Замена в первые 3 минуты", description: "Если вкус не подошёл — бесплатно" },
-  { icon: ShieldCheck, title: "Чистота и гигиена", description: "Одноразовые мундштуки, чистые принадлежности" },
-]
+const featureIcons: LucideIcon[] = [Gem, Leaf, Snowflake, Clock, RefreshCw, ShieldCheck]
 
-export function HookahFeatures() {
+export function HookahFeatures({ locale }: { locale?: string }) {
+  const c = getContent(locale).hookah.features
+  const features: Feature[] = c.items.map((item, index) => ({ ...item, icon: featureIcons[index] }))
   return (
     <Section className="pt-0">
       <SectionHeading
-        eyebrow="наши принципы"
-        title="Почему у нас"
-        accent="лучшие кальяны"
+        eyebrow={c.eyebrow}
+        title={c.title}
+        accent={c.accent}
         className="mb-5 lg:mb-6"
       />
 

@@ -5,6 +5,7 @@ import type { CheckoutForm } from "@/components/cart/cart.types"
 import { CHAT_CONTACTS } from "@/config/contact-methods"
 import { CheckoutFormFields } from "./checkout/checkout-form-fields"
 import { OrderSummary } from "./checkout/order-summary"
+import { useDictionary } from "@/components/providers/locale-provider"
 
 interface CheckoutViewProps {
   items: CartItem[]
@@ -39,6 +40,7 @@ export function CheckoutView({
   freeDelivery,
   onSubmit,
 }: CheckoutViewProps) {
+  const cart = useDictionary().cart
   return (
     <>
       <div className="animate-fade-in flex-1 overflow-y-auto px-5 py-5 space-y-4">
@@ -64,11 +66,10 @@ export function CheckoutView({
           </span>
           <div>
             <p className="font-display uppercase tracking-widest text-sm font-bold text-accent mb-1.5">
-              Важно!
+              {cart.important}
             </p>
             <p className="text-base text-white leading-relaxed">
-              Наличие блюд, итоговую стоимость и точное время доставки менеджер
-              подтвердит после получения заказа.
+              {cart.importantText}
             </p>
           </div>
         </div>
@@ -77,7 +78,7 @@ export function CheckoutView({
       <div className="px-5 py-4 border-t border-border-soft/30 bg-bg/40">
         {sendError && (
           <p className="mb-3 rounded-xl border border-neon-red/50 bg-neon-red/10 px-4 py-3 text-sm text-neon-red">
-            Не удалось отправить заказ в Telegram. Попробуйте ещё раз.
+            {cart.sendError}
           </p>
         )}
         <button
@@ -89,10 +90,10 @@ export function CheckoutView({
               : "opacity-40 cursor-not-allowed"
           }`}
         >
-          {sending ? "Отправляем..." : "Отправить заказ"}
+          {sending ? cart.sending : cart.sendOrder}
         </button>
         <p className="text-center text-xs text-white/45 mt-2.5">
-          Заказ будет отправлен оператору в {CHAT_CONTACTS.find((c) => c.id === form.contact)?.label}
+          {cart.orderSentTo} {CHAT_CONTACTS.find((c) => c.id === form.contact)?.label}
         </p>
       </div>
     </>

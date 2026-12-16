@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card"
 import { Lightbox } from "@/components/ui/lightbox"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
+import { useContent } from "@/components/providers/locale-provider"
 
 interface AlbumGroup {
   dateKey: string
@@ -51,6 +52,7 @@ function PhotoThumb({ photo, onOpen }: { photo: GalleryPhoto; onOpen: () => void
 }
 
 export function PhotoAlbums({ photos }: { photos: GalleryPhoto[] }) {
+  const c = useContent().gallery
   const [activeAlbum, setActiveAlbum] = useState<{ photos: GalleryPhoto[]; index: number } | null>(null)
   const albums = useMemo(() => groupByDate(photos), [photos])
   const deepLinkHandled = useRef(false)
@@ -79,10 +81,10 @@ export function PhotoAlbums({ photos }: { photos: GalleryPhoto[] }) {
   return (
     <Section id="photos" className="scroll-mt-24">
       <SectionHeading
-        eyebrow="архив мероприятий"
-        title="Фото"
-        accent="отчёты"
-        description="Все фотографии с наших событий — по датам и альбомам."
+        eyebrow={c.photoAlbumsEyebrow}
+        title={c.photoAlbumsTitle}
+        accent={c.photoAlbumsAccent}
+        description={c.photoAlbumsDescription}
       />
 
       <div className="flex flex-col gap-10">

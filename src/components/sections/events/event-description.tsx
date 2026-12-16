@@ -1,9 +1,12 @@
 import { Sparkles } from "lucide-react"
 import { cn } from "@/lib/cn"
 import { Section } from "@/components/ui/section"
+import { getContent } from "@/i18n/content/get-content"
+import { getLocale } from "@/i18n/config"
 
 interface EventDescriptionProps {
   description: string
+  locale?: string
 }
 
 function splitSentences(text: string) {
@@ -64,7 +67,8 @@ function ClosingCallout({ children, className }: { children: string; className?:
   )
 }
 
-export function EventDescription({ description }: EventDescriptionProps) {
+export function EventDescription({ description, locale }: EventDescriptionProps) {
+  const content = getContent(getLocale(locale)).eventDetail
   const sentences = splitSentences(description)
 
   if (sentences.length === 0) return null
@@ -94,14 +98,14 @@ export function EventDescription({ description }: EventDescriptionProps) {
 
         <div className="relative z-10 grid gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
           <div>
-            <p className="eyebrow">сюжет вечера</p>
+            <p className="eyebrow">{content.descriptionEyebrow}</p>
             <h2 className="section-title mt-3 text-white">
-              Что тебя
+              {content.descriptionTitle}
               <br />
-              <span className="text-accent">ждёт</span>
+              <span className="text-accent">{content.descriptionAccent}</span>
             </h2>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-white md:text-base">
-              Без спойлеров — только то, что заставит остаться до конца.
+              {content.descriptionSubtitle}
             </p>
           </div>
 

@@ -1,25 +1,28 @@
 import { Clock, MapPin, Phone } from "lucide-react"
 import { PageHero } from "@/components/ui/page-hero"
 import { getSiteSettings } from "@/lib/data/settings"
+import { getContent } from "@/i18n/content/get-content"
 
-export async function ContactsHero() {
-  const { links, workingHours } = await getSiteSettings()
+export async function ContactsHero({ locale }: { locale?: string }) {
+  const c = getContent(locale).contacts
+  const { links, workingHours } = await getSiteSettings(locale)
 
   return (
     <PageHero
-      breadcrumb={[{ label: "Контакты" }]}
-      eyebrow="на связи 24/7"
-      title="Контакты"
-      accent="POIDEM POZHREM"
-      description="Позвоните, напишите в мессенджер или просто приходите в гости. Мы работаем круглосуточно и всегда рады помочь."
+      locale={locale}
+      breadcrumb={[{ label: c.breadcrumb }]}
+      eyebrow={c.eyebrow}
+      title={c.title}
+      accent={c.accent}
+      description={c.description}
       facts={[
-        { icon: <Clock className="h-4 w-4" strokeWidth={1.75} />, label: "Работаем", value: workingHours.daily.hours },
-        { icon: <MapPin className="h-4 w-4" strokeWidth={1.75} />, label: "Адрес", value: "Holiday Center, 2 этаж" },
-        { icon: <Phone className="h-4 w-4" strokeWidth={1.75} />, label: "Телефон", value: links.phone },
+        { icon: <Clock className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.hours, value: workingHours.daily.hours },
+        { icon: <MapPin className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.address, value: c.facts.addressValue },
+        { icon: <Phone className="h-4 w-4" strokeWidth={1.75} />, label: c.facts.phone, value: links.phone },
       ]}
       media={{
         src: "/images/contacts/facade.webp",
-        alt: "Ресторан POIDEM POZHREM в Holiday Center",
+        alt: c.imageAlt,
         priority: true,
       }}
     />

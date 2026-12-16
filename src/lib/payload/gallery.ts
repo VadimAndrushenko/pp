@@ -1,44 +1,62 @@
 import type { GalleryReport, GalleryVideo } from "@/types/payload-types"
 import { cache } from "react"
+import { unstable_cache } from "next/cache"
+
+import { CONTENT_CACHE_TAGS, CONTENT_REVALIDATE_SECONDS } from "@/lib/content-cache"
+import { type Locale, getLocale } from "@/i18n/config"
 import { getPayloadClient } from "./payload"
 
-export const getGalleryVideos = cache(async (): Promise<GalleryVideo[]> => {
-  try {
+const loadGalleryVideos = unstable_cache(
+  async (locale: Locale): Promise<GalleryVideo[]> => {
     const payload = await getPayloadClient()
 
     const { docs } = await payload.find({
       collection: "gallery-videos",
       sort: "order",
-      limit: 200,
+      pagination: false,
       draft: false,
+      locale,
     })
 
     return docs as GalleryVideo[]
-  } catch (error) {
-    console.error("❌ Ошибка getGalleryVideos:", error)
-    return []
-  }
-})
+  },
+  ["gallery-videos"],
+  {
+    revalidate: CONTENT_REVALIDATE_SECONDS,
+    tags: [CONTENT_CACHE_TAGS.gallery],
+  },
+)
 
-export const getGalleryReports = cache(async (): Promise<GalleryReport[]> => {
-  try {
+const loadGalleryReports = unstable_cache(
+  async (locale: Locale): Promise<GalleryReport[]> => {
     const payload = await getPayloadClient()
 
     const { docs } = await payload.find({
       collection: "gallery-reports",
       sort: "order",
-      limit: 100,
+      pagination: false,
       draft: false,
       depth: 1,
+      locale,
     })
 
     return docs as GalleryReport[]
-  } catch (error) {
-    console.error("❌ Ошибка getGalleryReports:", error)
-    return []
-  }
+  },
+  ["gallery-reports"],
+  {
+    revalidate: CONTENT_REVALIDATE_SECONDS,
+    tags: [CONTENT_CACHE_TAGS.gallery],
+  },
+)
+
+export const getGalleryVideos = cache((locale?: string): Promise<GalleryVideo[]> => {
+  return loadGalleryVideos(getLocale(locale))
 })
 
-export const getGalleryPhotos = cache(async (): Promise<GalleryReport[]> => {
-  return getGalleryReports()
+export const getGalleryReports = cache((locale?: string): Promise<GalleryReport[]> => {
+  return loadGalleryReports(getLocale(locale))
+})
+
+export const getGalleryPhotos = cache((locale?: string): Promise<GalleryReport[]> => {
+  return getGalleryReports(locale)
 })

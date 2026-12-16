@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { getContent } from "@/i18n/content/get-content"
 
 interface QrCardProps {
   href: string
@@ -6,9 +7,11 @@ interface QrCardProps {
   dotColor: string
   src: string
   alt: string
+  locale?: string
 }
 
-export function QrCard({ href, label, dotColor, src, alt }: QrCardProps) {
+export function QrCard({ href, label, dotColor, src, alt, locale }: QrCardProps) {
+  const c = getContent(locale).findUs
   return (
     <a
       href={href}
@@ -29,7 +32,7 @@ export function QrCard({ href, label, dotColor, src, alt }: QrCardProps) {
         <div className="flex items-center gap-1.5 lg:gap-2">
           <span className="h-1.5 w-1.5 rounded-full lg:h-2 lg:w-2" style={{ backgroundColor: dotColor }} />
           <span className="text-[9px] uppercase tracking-widest text-white/60 lg:text-xs">
-            сканируй
+            {c.qrScan}
           </span>
         </div>
         <span className="mt-0.5 break-words text-center text-[11px] font-bold uppercase leading-tight text-white transition-colors group-hover:text-accent sm:text-sm lg:text-left lg:text-base">

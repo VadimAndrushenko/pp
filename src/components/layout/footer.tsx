@@ -5,6 +5,9 @@ import { Calendar, Clock, MapPin, Phone } from "lucide-react"
 import { site as siteFallback } from "@/config/site"
 import { links as linksFallback, workingHours as workingHoursFallback } from "@/config/links"
 import type { SiteSettings } from "@/lib/transformData"
+import { getDictionary } from "@/i18n/get-dictionary"
+import { withLocale } from "@/lib/locale"
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/config"
 
 import { FooterSocials } from "@/components/layout/footer-socials"
 
@@ -15,13 +18,17 @@ interface FooterProps {
   site?: SiteSettings["site"]
   links?: SiteSettings["links"]
   workingHours?: SiteSettings["workingHours"]
+  locale?: Locale
 }
 
 export function Footer({
   site: _site = siteFallback,
   links = linksFallback,
   workingHours = workingHoursFallback,
+  locale = DEFAULT_LOCALE,
 }: FooterProps) {
+  const dict = getDictionary(locale)
+
   return (
     <footer
       className="relative border-t border-border-soft"
@@ -46,7 +53,8 @@ export function Footer({
 
           <BookingButton
             href={links.bookingForm || links.whatsapp}
-            label="Забронировать столик"
+            locale={locale}
+            label={dict.footer.bookTable}
             icon={<Calendar className="h-6 w-6 shrink-0" strokeWidth={2} />}
             size="lg"
             className="w-full flex-1 justify-center max-lg:text-lg text-xl py-5 max-sm:py-2.5 max-sm:text-xs "
@@ -55,7 +63,7 @@ export function Footer({
 
         {/* ─────────── Блок B — Quick Nav Grid ─────────── */}
         <div className="mt-4 sm:mt-8 lg:mt-10">
-          <FooterQuickGrid links={links} />
+          <FooterQuickGrid links={links} locale={locale} />
         </div>
 
         {/* ─────────── Блок C — Info Strip ─────────── */}
@@ -66,13 +74,13 @@ export function Footer({
           {/* Колонка 1 — Лого */}
           <div className="flex min-w-0 items-center sm:justify-center gap-2 lg:pr-8 max-sm:items-start">
             <Link
-              href="/"
-              aria-label="POIDEM POZHREM — на главную"
+              href={withLocale("/", locale)}
+              aria-label={dict.footer.homeAria}
               className="hover-glow-accent inline-flex max-w-full"
             >
               <Image
                 src="/logo.png"
-                alt="POIDEM POZHREM — ресторан, бар, караоке, клуб"
+                alt={dict.footer.logoAlt}
                 width={260}
                 height={110}
                 className="h-auto w-40 max-w-full object-contain sm:w-36 md:w-40 lg:h-24 lg:w-auto max-sm:w-40"

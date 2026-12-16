@@ -3,18 +3,22 @@ import Link from "next/link"
 import { CalendarDays, ChevronRight, Clock, Ticket } from "lucide-react"
 
 import type { EventItem } from "@/types"
+import { useDictionary, useLocale } from "@/components/providers/locale-provider"
+import { withLocale } from "@/lib/locale"
 
 /** Общий вид бейджей: крупно на десктопе, постепенно мельче к мобильному */
 const CHIP =
   "px-2.5 py-1 max-sm:px-1.5 max-sm:py-0.5 text-[11px] max-lg:text-[10px] max-md:text-[9px] max-sm:text-[8px] font-bold uppercase tracking-widest whitespace-nowrap backdrop-blur-md transition-all duration-300 ease-out group-hover:scale-[1.06] group-hover:brightness-125"
 
 export function EventListCard({ event }: { event: EventItem }) {
+  const dict = useDictionary()
+  const locale = useLocale()
   // Цвет из админки, иначе — фирменный из CSS-переменной --color-accent
   const accent = event.accentColor?.trim() || "var(--color-accent)"
 
   return (
     <Link
-      href={`/events/${event.slug}`}
+      href={withLocale(`/events/${event.slug}`, locale)}
       className="group relative flex h-full flex-col overflow-hidden rounded-card border border-border-soft bg-surface/40 transition-[translate,transform,box-shadow,border-color] duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[var(--accent-border)]"
       style={
         {
@@ -60,11 +64,11 @@ export function EventListCard({ event }: { event: EventItem }) {
             <span
               className={`rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 ${CHIP}`}
             >
-              Вход свободный
+              {dict.eventsUi.freeEntry}
             </span>
           ) : (
             <span className={`rounded-full bg-surface/60 border border-border-soft text-white ${CHIP}`}>
-              <Ticket className="mr-1 max-sm:mr-0.5 inline h-3.5 w-3.5 max-sm:h-3 max-sm:w-3" /> Платно
+              <Ticket className="mr-1 max-sm:mr-0.5 inline h-3.5 w-3.5 max-sm:h-3 max-sm:w-3" /> {dict.eventsUi.paidShort}
             </span>
           )}
         </div>
@@ -73,10 +77,10 @@ export function EventListCard({ event }: { event: EventItem }) {
         <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
           <div className="min-w-0">
             <div className="text-white/60 text-[10px] max-sm:text-[8px] uppercase tracking-[0.25em] whitespace-nowrap">
-              {event.scheduleType === "recurring" ? "Каждый" : "Разово"}
+              {event.scheduleType === "recurring" ? dict.eventsUi.every : dict.eventsUi.once}
             </div>
             <div className="mt-1 text-white text-xl max-sm:text-base font-bold uppercase leading-none truncate">
-              {event.dayOfWeek}
+              {dict.weekdays[event.dayOfWeek] ?? event.dayOfWeek}
             </div>
           </div>
           <div
@@ -117,7 +121,7 @@ export function EventListCard({ event }: { event: EventItem }) {
             style={{ color: accent }}
           >
             <span className="relative after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out group-hover:after:scale-x-100">
-              Подробнее
+              {dict.eventsUi.more}
             </span>
             <ChevronRight className="h-3.5 w-3.5 max-sm:h-3 max-sm:w-3 transition-transform duration-300 ease-out group-hover:translate-x-1" />
           </span>

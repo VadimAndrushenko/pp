@@ -28,6 +28,7 @@ interface PageHeroProps {
   className?: string
   titleClassName?: string
   titleFont?: "display" | "body"
+  locale?: string
 }
 
 export function PageHero({
@@ -42,6 +43,7 @@ export function PageHero({
   className,
   titleClassName,
   titleFont = "display",
+  locale,
 }: PageHeroProps) {
   const centered = align === "center"
   const split = Boolean(media) && !centered
@@ -141,7 +143,7 @@ export function PageHero({
           <div className="absolute inset-0 z-10 bg-gradient-to-t from-bg via-bg/0 to-transparent" />
 
           <div className="container relative z-10 pt-8 lg:pt-12">
-            {breadcrumb && <Breadcrumb items={breadcrumb} />}
+            {breadcrumb && <Breadcrumb items={breadcrumb} locale={locale} />}
 
             <div className="flex min-h-[20rem] items-center lg:min-h-[27rem]">
               {content}
@@ -162,7 +164,7 @@ export function PageHero({
         <div className="absolute -right-24 top-10 h-52 w-52 rounded-full bg-accent/[0.05] blur-3xl" />
       </div>
 
-      {breadcrumb && <Breadcrumb items={breadcrumb} />}
+      {breadcrumb && <Breadcrumb items={breadcrumb} locale={locale} />}
 
       <div className={cn("relative", centered && "text-center")}>{content}</div>
     </section>

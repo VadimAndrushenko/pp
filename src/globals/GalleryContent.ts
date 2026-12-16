@@ -1,6 +1,6 @@
 import type { GlobalConfig, GroupField } from "payload"
-import { galleryContentFallbacks as fallback } from "@/config/gallery-content"
 import { revalidateSite } from "@/lib/revalidate"
+import { CONTENT_CACHE_TAGS } from "@/lib/content-cache"
 
 const seoGroup = (
   name: string,
@@ -15,6 +15,7 @@ const seoGroup = (
   fields: [
     {
       name: "title",
+      localized: true,
       type: "text",
       label: "Title",
       required: true,
@@ -26,6 +27,7 @@ const seoGroup = (
     },
     {
       name: "description",
+      localized: true,
       type: "textarea",
       label: "Description",
       required: true,
@@ -47,6 +49,7 @@ const seoGroup = (
     },
     {
       name: "keywords",
+      localized: true,
       type: "text",
       label: "Ключевые слова",
       required: true,
@@ -70,7 +73,7 @@ export const GalleryContent: GlobalConfig = {
   hooks: {
     afterChange: [
       async ({ doc }) => {
-        await revalidateSite()
+        await revalidateSite({ tags: [CONTENT_CACHE_TAGS.gallery] })
         return doc
       },
     ],
@@ -84,9 +87,10 @@ export const GalleryContent: GlobalConfig = {
           fields: [
             {
               name: "heading",
+              localized: true,
               type: "text",
               label: "Заголовок страницы",
-              defaultValue: fallback.gallery.heading,
+              defaultValue: "Атмосфера",
               admin: {
                 description: "Главный заголовок страницы «Как у нас».",
               },
@@ -98,18 +102,20 @@ export const GalleryContent: GlobalConfig = {
               fields: [
                 {
                   name: "title",
+                  localized: true,
                   type: "text",
                   label: "Заголовок блока",
-                  defaultValue: fallback.gallery.reportsTitle,
+                  defaultValue: "Фото и видеоотчёты",
                   admin: {
                     description: "Заголовок перед карточками отчётов.",
                   },
                 },
                 {
                   name: "subtitle",
+                  localized: true,
                   type: "text",
                   label: "Подзаголовок",
-                  defaultValue: fallback.gallery.reportsSubtitle,
+                  defaultValue: "Что происходит в нашем ресторане",
                   admin: {
                     description: "Текст под заголовком блока.",
                   },
@@ -123,9 +129,10 @@ export const GalleryContent: GlobalConfig = {
               fields: [
                 {
                   name: "title",
+                  localized: true,
                   type: "text",
                   label: "Название карточки",
-                  defaultValue: fallback.gallery.photoCard.title,
+                  defaultValue: "Фото отчёты",
                   admin: {
                     description: "Текст на карточке-ссылке на фотоотчёты.",
                   },
@@ -149,9 +156,10 @@ export const GalleryContent: GlobalConfig = {
               fields: [
                 {
                   name: "title",
+                  localized: true,
                   type: "text",
                   label: "Название карточки",
-                  defaultValue: fallback.gallery.videoCard.title,
+                  defaultValue: "Видео отчёты",
                   admin: {
                     description: "Текст на карточке-ссылке на видеоотчёты.",
                   },
@@ -168,7 +176,13 @@ export const GalleryContent: GlobalConfig = {
                 },
               ],
             },
-            seoGroup("gallerySeo", fallback.gallery.seo),
+            seoGroup("gallerySeo", {
+              title: "Как у нас — фото и видеоотчёты POIDEM POZHREM на Фукуоке",
+              description:
+                "Фото и видео с мероприятий ресторана POIDEM POZHREM на Фукуоке: караоке, вечеринки, живая музыка и атмосфера каждый день.",
+              keywords:
+                "как у нас, фотоотчёты фукуок, видеоотчёты фукуок, ресторан фукуок, мероприятия фукуок",
+            }),
           ],
         },
       ],

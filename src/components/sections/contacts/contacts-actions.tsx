@@ -4,43 +4,33 @@ import { getSiteSettings } from "@/lib/data/settings"
 import { OrderTrigger } from "@/components/ui/order-button"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
+import { getContent } from "@/i18n/content/get-content"
+import { withLocale } from "@/lib/locale"
 
-export async function ContactsActions() {
-  const { links } = await getSiteSettings()
+export async function ContactsActions({ locale }: { locale?: string }) {
+  const c = getContent(locale).contacts
+  const { links } = await getSiteSettings(locale)
 
-  const actions = [
-    {
-      href: links.bookingForm,
-      icon: Calendar,
-      kicker: "бронирование",
-      title: "Забронировать столик",
-      description: "Оставьте заявку — подтвердим бронь в мессенджере.",
-      order: false,
-    },
-    {
-      href: links.delivery,
-      icon: Truck,
-      kicker: "доставка",
-      title: "Заказать доставку",
-      description: "Еда, напитки и кальяны по всему острову.",
-      order: true,
-    },
-    {
-      href: "/find-us",
-      icon: MapPin,
-      kicker: "маршрут",
-      title: "Как нас найти",
-      description: "Holiday Center, 2 этаж — покажем дорогу по шагам.",
-      order: false,
-    },
+  const actionIcons = [Calendar, Truck, MapPin]
+  const actionHrefs = [
+    withLocale(links.bookingForm, locale),
+    withLocale(links.delivery, locale),
+    withLocale("/find-us", locale),
   ]
+
+  const actions = c.actions.map((item, index) => ({
+    ...item,
+    icon: actionIcons[index],
+    href: actionHrefs[index],
+    order: index === 1,
+  }))
 
   return (
     <Section className="pt-0">
       <SectionHeading
-        eyebrow="быстрые действия"
-        title="Что хотите"
-        accent="сделать?"
+        eyebrow={c.actionsEyebrow}
+        title={c.actionsTitle}
+        accent={c.actionsAccent}
         className="mb-5 lg:mb-6"
       />
 
@@ -79,7 +69,7 @@ export async function ContactsActions() {
               key={title}
               className={className}
               dialogTitle={title}
-              dialogDescription="Выберите удобный мессенджер — уточним адрес, состав заказа и время доставки."
+              dialogDescription={c.deliveryDialogDescription}
             >
               {content}
             </OrderTrigger>

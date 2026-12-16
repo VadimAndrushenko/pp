@@ -2,6 +2,7 @@ import type { CollectionConfig } from "payload"
 import { formatDateLabel } from "./components/dateTimeUtils"
 import { extractYouTubeVideoId } from "./components/youtubeUtils"
 import { revalidateSite } from "@/lib/revalidate"
+import { CONTENT_CACHE_TAGS } from "@/lib/content-cache"
 
 function resolveYoutubeId(siblingData: Record<string, unknown>) {
   const videoUrl = siblingData?.videoUrl as string | undefined
@@ -32,13 +33,19 @@ export const GalleryVideos: CollectionConfig = {
   hooks: {
     afterChange: [
       async ({ doc }) => {
-        await revalidateSite([`/gallery/videos`])
+        await revalidateSite({
+          extraPaths: [`/gallery/videos`],
+          tags: [CONTENT_CACHE_TAGS.gallery],
+        })
         return doc
       },
     ],
     afterDelete: [
       async ({ doc }) => {
-        await revalidateSite([`/gallery/videos`])
+        await revalidateSite({
+          extraPaths: [`/gallery/videos`],
+          tags: [CONTENT_CACHE_TAGS.gallery],
+        })
         return doc
       },
     ],
@@ -46,6 +53,7 @@ export const GalleryVideos: CollectionConfig = {
   fields: [
     {
       name: "title",
+      localized: true,
       type: "text",
       label: "Название отчёта",
       required: true,
@@ -65,6 +73,7 @@ export const GalleryVideos: CollectionConfig = {
       fields: [
         {
           name: "title",
+          localized: true,
           type: "text",
           label: "Название ролика",
           admin: {
@@ -82,7 +91,9 @@ export const GalleryVideos: CollectionConfig = {
           },
           validate: (value: string | null | undefined) => {
             if (!value) return true
-            return extractYouTubeVideoId(value) ? true : "Введите корректную ссылку YouTube"
+            return extractYouTubeVideoId(value)
+              ? true
+              : "Введите корректную ссылку YouTube"
           },
         },
         {

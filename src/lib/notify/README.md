@@ -83,9 +83,7 @@ curl -X POST http://localhost:3000/api/notify \
 
 ## Куда уходит
 
-`TELEGRAM_CHAT_IDS` — получатели через запятую (админ, группа, менеджер). Добавили chat_id в env — сообщение ушло ещё и туда, код менять не нужно.
-
-Старые `NEXT_PUBLIC_TELEGRAM_BOT_TOKEN` и `NEXT_PUBLIC_TELEGRAM_CHAT_ID` поддерживаются для совместимости, но лучше использовать серверные `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_IDS`.
+`TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_IDS` — только серверные переменные: токен и chat_id никогда не попадают в клиентский бандл. `TELEGRAM_CHAT_IDS` — получатели через запятую (админ, группа, менеджер). Добавили chat_id в env — сообщение ушло ещё и туда, код менять не нужно.
 
 ## Как добавить канал
 

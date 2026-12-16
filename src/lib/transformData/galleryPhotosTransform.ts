@@ -5,11 +5,14 @@ import { resolveImageUrl } from "./resolveImageUrl"
 
 const monthLower = (month: string) => (month ? month.toLowerCase() : "")
 
-export const transformGalleryPhotos = (reports: GalleryReport[]): GalleryPhoto[] =>
+export const transformGalleryPhotos = (
+  reports: GalleryReport[],
+  locale?: string,
+): GalleryPhoto[] =>
   reports.flatMap((report) => {
     const dateKey = report.reportDate || `legacy-${report.id}`
     const dateLabel = report.reportDate
-      ? formatDateLabel(report.reportDate)
+      ? formatDateLabel(report.reportDate, locale)
       : `${report.date} ${monthLower(report.month)}`.trim()
 
     const items =

@@ -4,16 +4,41 @@ import { createContext, useContext, useEffect, useMemo, useReducer, useState } f
 import type { MenuData, MenuDish } from "@/data/menu"
 import { getPrices } from "@/lib/pricing"
 
-function buildDishIndex(menuData: MenuData[]): Map<string, MenuDish> {
-  const index = new Map<string, MenuDish>()
+interface DishIndexes {
+  byId: Map<string, MenuDish>
+  byName: Map<string, MenuDish>
+}
+
+function buildDishIndexes(menuData: MenuData[]): DishIndexes {
+  const byId = new Map<string, MenuDish>()
+  const byName = new Map<string, MenuDish>()
   for (const menu of menuData) {
     for (const section of menu.sections) {
       for (const dish of section.dishes) {
-        index.set(dish.name, dish)
+        byId.set(dish.id, dish)
+        byName.set(dish.name, dish)
       }
     }
   }
-  return index
+  return { byId, byName }
+}
+
+function resolveDishId(
+  indexes: DishIndexes,
+  legacyDishNames: Record<string, string> | undefined,
+  candidates: { id?: string; key?: string; name?: string },
+): string | undefined {
+  for (const id of [candidates.id, candidates.key]) {
+    if (id && indexes.byId.has(id)) return id
+  }
+  for (const name of [candidates.name, candidates.key]) {
+    if (!name) continue
+    const localDish = indexes.byName.get(name)
+    if (localDish) return localDish.id
+    const legacyId = legacyDishNames?.[name]
+    if (legacyId && indexes.byId.has(legacyId)) return legacyId
+  }
+  return undefined
 }
 
 export interface CartItem {
@@ -23,6 +48,7 @@ export interface CartItem {
 }
 
 export interface OrderHistoryItem {
+  dishId?: string
   name: string
   quantity: number
   price: number
@@ -123,9 +149,11 @@ const CartContext = createContext<CartContextValue | null>(null)
 export function CartProvider({
   children,
   menuData,
+  legacyDishNames,
 }: {
   children: React.ReactNode
   menuData: MenuData[]
+  legacyDishNames?: Record<string, string>
 }) {
   const [state, dispatch] = useReducer(cartReducer, { items: [] })
   const [isOpen, setIsOpen] = useState(false)
@@ -134,24 +162,51 @@ export function CartProvider({
 
   useEffect(() => {
     try {
+      const indexes = buildDishIndexes(menuData)
       const raw = window.localStorage.getItem(STORAGE_KEY)
       if (raw) {
         const parsed = JSON.parse(raw) as CartItem[]
         if (Array.isArray(parsed)) {
-          const index = buildDishIndex(menuData)
-          const merged = parsed.map((item) => {
-            const fresh = index.get(item.key)
-            return fresh ? { ...item, dish: fresh } : item
-          })
-          dispatch({ type: "hydrate", items: merged })
+          const mergedById = new Map<string, CartItem>()
+          const unresolved: CartItem[] = []
+          for (const item of parsed) {
+            const dishId = resolveDishId(indexes, legacyDishNames, {
+              id: item.dish?.id,
+              key: item.key,
+              name: item.dish?.name,
+            })
+            const fresh = dishId ? indexes.byId.get(dishId) : undefined
+            if (!fresh) {
+              unresolved.push(item)
+              continue
+            }
+            const existing = mergedById.get(fresh.id)
+            mergedById.set(
+              fresh.id,
+              existing
+                ? { ...existing, quantity: existing.quantity + item.quantity }
+                : { ...item, key: fresh.id, dish: fresh },
+            )
+          }
+          dispatch({ type: "hydrate", items: [...mergedById.values(), ...unresolved] })
         }
       }
       const ordersRaw = window.localStorage.getItem(ORDERS_STORAGE_KEY)
       if (ordersRaw) {
         const parsedOrders = JSON.parse(ordersRaw) as OrderRecord[]
         if (Array.isArray(parsedOrders)) {
+          const normalized = parsedOrders.map((order) => ({
+            ...order,
+            items: order.items.map((item) => {
+              const dishId = resolveDishId(indexes, legacyDishNames, {
+                id: item.dishId,
+                name: item.name,
+              })
+              return dishId ? { ...item, dishId } : item
+            }),
+          }))
           // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration from localStorage
-          setOrders(parsedOrders)
+          setOrders(normalized)
         }
       }
     } catch {
@@ -159,7 +214,7 @@ export function CartProvider({
     }
      
     setHydrated(true)
-  }, [menuData])
+  }, [menuData, legacyDishNames])
 
   useEffect(() => {
     if (!hydrated) return

@@ -9,23 +9,19 @@ import {
 import { FeatureCard } from "@/components/ui/feature-card"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
+import { getContent } from "@/i18n/content/get-content"
 
-const items = [
-  { icon: HookahIcon, label: "Кальян" },
-  { icon: TobaccoJarIcon, label: "Премиальный табак" },
-  { icon: CoalCubesIcon, label: "Уголь и розжиг" },
-  { icon: DeliveryTruckIcon, label: "Доставка" },
-  { icon: ToolsIcon, label: "Установка и сборка" },
-  { icon: ChatPersonIcon, label: "Инструктаж и советы" },
-]
+const icons = [HookahIcon, TobaccoJarIcon, CoalCubesIcon, DeliveryTruckIcon, ToolsIcon, ChatPersonIcon]
 
-export function HookahOutIncluded() {
+export function HookahOutIncluded({ locale }: { locale?: string }) {
+  const c = getContent(locale).hookahOut.included
+  const items = c.items.map((label, index) => ({ icon: icons[index], label }))
   return (
     <Section className="pt-0">
       <SectionHeading
-        eyebrow="полный комплект"
-        title="Что входит"
-        accent="в услугу"
+        eyebrow={c.eyebrow}
+        title={c.title}
+        accent={c.accent}
         className="mb-5 lg:mb-6"
       />
 
